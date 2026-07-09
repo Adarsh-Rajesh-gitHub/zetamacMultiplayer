@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arithmetic</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9E%97%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===================== SETTINGS / HOME ===================== -->
+    <section id="screen-settings" class="screen">
+      <h1 class="site-title">Arithmetic</h1>
+
+      <form id="settings-form" class="settings">
+        <div class="setting-row">
+          <label class="op-label"><input type="checkbox" id="add-on" checked /> Addition</label>
+          <span class="range">
+            <input type="number" id="add-a-min" value="2" /> to <input type="number" id="add-a-max" value="100" />
+            <span class="plus">+</span>
+            <input type="number" id="add-b-min" value="2" /> to <input type="number" id="add-b-max" value="100" />
+          </span>
+        </div>
+
+        <div class="setting-row">
+          <label class="op-label"><input type="checkbox" id="sub-on" checked /> Subtraction</label>
+          <span class="range muted">Same as addition problems, in reverse.</span>
+        </div>
+
+        <div class="setting-row">
+          <label class="op-label"><input type="checkbox" id="mul-on" checked /> Multiplication</label>
+          <span class="range">
+            <input type="number" id="mul-a-min" value="2" /> to <input type="number" id="mul-a-max" value="12" />
+            <span class="plus">&times;</span>
+            <input type="number" id="mul-b-min" value="2" /> to <input type="number" id="mul-b-max" value="100" />
+          </span>
+        </div>
+
+        <div class="setting-row">
+          <label class="op-label"><input type="checkbox" id="div-on" checked /> Division</label>
+          <span class="range muted">Same as multiplication problems, in reverse.</span>
+        </div>
+
+        <div class="setting-row">
+          <label class="op-label" for="duration">Duration (seconds):</label>
+          <select id="duration">
+            <option value="30">30</option>
+            <option value="60">60</option>
+            <option value="120" selected>120</option>
+            <option value="300">300</option>
+            <option value="600">600</option>
+          </select>
+        </div>
+
+        <div class="setting-row start-row">
+          <button type="submit" id="start-solo" class="start-btn">Start</button>
+        </div>
+      </form>
+
+      <!-- Multiplayer add-on -->
+      <div class="mp-panel">
+        <h2>Play with friends</h2>
+        <div class="mp-row">
+          <label for="name-input">Your name</label>
+          <input type="text" id="name-input" maxlength="16" placeholder="Name" />
+        </div>
+        <div class="mp-actions">
+          <button type="button" id="btn-create">Create room</button>
+          <span class="or">or</span>
+          <input type="text" id="join-code" maxlength="4" placeholder="CODE" class="code-input" />
+          <button type="button" id="btn-join">Join</button>
+        </div>
+        <p id="mp-error" class="mp-error"></p>
+      </div>
+    </section>
+
+    <!-- ===================== LOBBY ===================== -->
+    <section id="screen-lobby" class="screen hidden">
+      <div class="lobby-head">
+        <h1 class="site-title">Room <span id="lobby-code" class="code-badge"></span></h1>
+        <button type="button" id="btn-copy" class="link-btn">Copy invite link</button>
+        <button type="button" id="btn-leave" class="link-btn">Leave</button>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="panel">
+          <h2>Players</h2>
+          <ul id="lobby-players" class="player-list"></ul>
+          <div id="host-controls" class="host-controls hidden">
+            <p class="hint">You are the host. Adjust settings on the left, then start.</p>
+            <button type="button" id="btn-start-race" class="start-btn">Start race</button>
+          </div>
+          <p id="waiting-note" class="hint hidden">Waiting for the host to start the race&hellip;</p>
+        </div>
+
+        <div class="panel">
+          <h2>Standings</h2>
+          <table class="standings">
+            <thead>
+              <tr><th>#</th><th>Player</th><th>Pts</th><th>Wins</th><th>Best</th></tr>
+            </thead>
+            <tbody id="standings-body"></tbody>
+          </table>
+          <p class="hint">Points: 1st place earns the most; they add up across races.</p>
+        </div>
+      </div>
+
+      <div class="panel lobby-settings">
+        <h2>Game settings</h2>
+        <div id="lobby-settings-view" class="settings-view"></div>
+        <p class="hint">The host controls settings using the panel on the home screen&rsquo;s form values.</p>
+      </div>
+    </section>
+
+    <!-- ===================== GAME ===================== -->
+    <section id="screen-game" class="screen hidden">
+      <div id="mp-scoreboard" class="mp-scoreboard hidden"></div>
+
+      <div id="countdown" class="countdown hidden"><span id="countdown-num">3</span></div>
+
+      <div class="game-box" id="game-box">
+        <div class="game-top">
+          <div class="score">Score: <span id="score">0</span></div>
+          <div class="timer">Seconds left: <span id="time-left">120</span></div>
+        </div>
+        <div class="problem-area">
+          <span id="problem" class="problem"></span>
+          <input type="text" id="answer" class="answer" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section id="screen-results" class="screen hidden">
+      <h1 class="site-title">Results</h1>
+      <div class="panel results-panel">
+        <table class="results-table">
+          <thead><tr><th>Place</th><th>Player</th><th>Score</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <div class="results-actions">
+        <button type="button" id="btn-back-lobby" class="start-btn">Back to room</button>
+        <button type="button" id="btn-play-again" class="start-btn hidden">Play again</button>
+      </div>
+      <p id="solo-again" class="hidden"><button type="button" id="btn-solo-again" class="link-btn">Play again</button> &middot; <button type="button" id="btn-solo-home" class="link-btn">Home</button></p>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
