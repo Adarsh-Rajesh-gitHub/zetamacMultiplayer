@@ -10,6 +10,38 @@ game and a running scoreboard keeps track of who's winning.
   together. Live scores appear across the top during the race, and cumulative
   standings (points, wins, best score) persist in the room across rounds.
 
+## Game modes
+
+Pick a mode on the home screen:
+
+- **Arithmetic (zetamac):** the original speed game described above.
+- **Probability (AMC / AIME / Green Book):** pre-loaded competition probability
+  problems rendered with KaTeX. Choose a difficulty (Easy = grades 1–3, Medium =
+  4–6, Hard = 7–10 on a 1–10 human scale). One problem at a time; you must stay on
+  a problem **30 seconds** before **Skip** unlocks. Each round is **5 minutes** and
+  whoever solves the most wins. Answers are free-response and accept fractions,
+  decimals, or integers (multiple-choice problems are graded on the correct value).
+  The results page keeps the score-over-time graph and additionally lists the
+  problems each player skipped, by title.
+
+### Problem set & attribution
+
+Problems live in [`public/data/probability.json`](public/data/probability.json)
+(`{ id, source, title, statement, answer, answerValue, difficulty, tier }`). Each
+was read and graded 1–10 per the difficulty rubric above.
+
+- **AIME** problems are verbatim from an open dataset, titled by year/part/number.
+- **Green Book** problems are transcribed from *A Practical Guide to Quantitative
+  Finance Interviews* © Xinfeng Zhou (the repo owner's personal copy — the PDF is
+  **gitignored and never redistributed**).
+- **AMC 12:** verbatim, exactly-titled AMC 12 probability problems are hard to
+  source programmatically (AoPS blocks scraping; the MATH dataset is gated), so the
+  set is currently anchored by Green Book + AIME. To add AMC 12 problems, drop them
+  into `probability.json` following the same schema.
+
+AMC & AIME problems are © the Mathematical Association of America (MAA), included
+here for personal/educational practice only.
+
 ## Run locally
 
 ```bash

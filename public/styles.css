@@ -217,6 +217,54 @@ html, body {
 }
 .answer:focus { outline: 2px solid #9cf; }
 
+/* ---------------- Probability mode ---------------- */
+#mode, #difficulty { padding: 2px 4px; font-size: 15px; }
+#probability-settings .hint { max-width: 540px; }
+.prob-title {
+  padding: 12px 20px 0;
+  color: #06c;
+  font-size: 14px;
+  font-weight: bold;
+}
+.game-box.mode-probability { max-width: 700px; }
+.game-box.mode-probability .problem-area {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+.game-box.mode-probability .problem {
+  font-size: 18px;
+  line-height: 1.55;
+  white-space: normal;
+  text-align: left;
+}
+.game-box.mode-probability .answer {
+  font-size: 22px;
+  width: 100%;
+  max-width: 260px;
+}
+.problem .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; }
+
+.skip-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 16px;
+}
+.skip-row #btn-skip {
+  font-size: 14px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.skip-row #btn-skip:disabled { cursor: not-allowed; opacity: 0.45; }
+.skip-hint { color: #888; font-size: 13px; }
+
+/* Skipped-problems list on the results page */
+.skipped-problems { margin-top: 8px; }
+.skip-list li { display: block; padding: 5px 2px; border-bottom: 1px solid #f2f2f2; font-size: 14px; }
+.skip-count { color: #888; font-size: 12px; font-weight: normal; margin-left: 6px; }
+
 /* ---------------- Results ---------------- */
 .results-panel { max-width: 480px; margin: 0 auto 20px; }
 .results-actions { text-align: center; }

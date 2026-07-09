@@ -35,6 +35,55 @@ function savedName() { return localStorage.getItem('zm_name') || ''; }
 function saveName(n) { localStorage.setItem('zm_name', n); }
 
 // ---------------------------------------------------------------------------
+// Probability mode: pre-loaded competition problems (AMC / AIME / Green Book)
+// ---------------------------------------------------------------------------
+let PROBLEMS = null; // loaded once from data/probability.json
+fetch('data/probability.json')
+  .then((r) => r.json())
+  .then((d) => { PROBLEMS = Array.isArray(d.problems) ? d.problems : []; })
+  .catch(() => { PROBLEMS = []; });
+
+function problemsForTier(difficulty) {
+  return (PROBLEMS || []).filter((p) => p.tier === difficulty);
+}
+
+// Parse a free-response answer: integer, decimal, or simple fraction "a/b".
+function parseNumeric(s) {
+  if (s == null) return null;
+  const t = String(s).trim().replace(/\s+/g, '');
+  if (t === '' || t === '-' || t === '/') return null;
+  const m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (m) { const d = parseFloat(m[2]); return d === 0 ? null : parseFloat(m[1]) / d; }
+  const v = Number(t);
+  return Number.isFinite(v) ? v : null;
+}
+// Integer targets must match exactly; non-integers accept a 1% tolerance so a
+// rounded decimal (e.g. 0.47 for 8/17) or an equivalent fraction is accepted.
+function answerMatches(val, target) {
+  if (val == null || !Number.isFinite(target)) return false;
+  const tol = Number.isInteger(target) ? 1e-9 : Math.max(1e-9, 0.01 * Math.abs(target));
+  return Math.abs(val - target) <= tol;
+}
+
+// Render a problem statement (with LaTeX) into an element using KaTeX if present.
+function renderMath(el, text) {
+  el.textContent = text;
+  if (window.renderMathInElement) {
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch (e) { /* leave raw text on failure */ }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------------
 const screens = {
@@ -53,7 +102,12 @@ function goto(name) {
 // ---------------------------------------------------------------------------
 function readSettings() {
   const num = (id) => parseInt($(id).value, 10) || 0;
+  const mode = $('mode').value;
+  if (mode === 'probability') {
+    return { mode, difficulty: $('difficulty').value, duration: 300 };
+  }
   return {
+    mode,
     duration: parseInt($('duration').value, 10) || 120,
     addition: {
       on: $('add-on').checked,
@@ -115,6 +169,7 @@ function makeProblem(s, ops) {
 // ---------------------------------------------------------------------------
 const game = {
   active: false,
+  mode: 'arithmetic',
   score: 0,
   ops: [],
   settings: null,
@@ -123,35 +178,101 @@ const game = {
   startMs: 0,
   duration: 120,
   events: [],      // [{ t: secondsSinceStart, p: problemText }] for the last game
+  // probability mode:
+  queue: [],       // seed-shuffled problem list
+  qi: 0,           // index into queue
+  problemStartMs: 0, // when the current problem was shown (for the 30s skip lock)
+  skips: [],       // titles of problems skipped this game
   tickTimer: null,
   onScore: null,   // callback(score)
   onEnd: null,     // callback(finalScore)
 };
 
+const SKIP_LOCK_SEC = 30;
+
+// Build the seed-shuffled queue for a difficulty tier (Fisher–Yates via rng,
+// so every player in a room gets the identical problem order).
+function buildProblemQueue(difficulty) {
+  const arr = problemsForTier(difficulty).slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function updateSkip() {
+  const elapsed = (Date.now() - game.problemStartMs) / 1000;
+  const left = Math.ceil(SKIP_LOCK_SEC - elapsed);
+  const btn = $('btn-skip');
+  const hint = $('skip-hint');
+  if (left > 0) {
+    btn.disabled = true;
+    hint.textContent = `Skip in ${left}s`;
+  } else {
+    btn.disabled = false;
+    hint.textContent = 'You can skip this problem.';
+  }
+}
+
 function newProblem() {
+  if (game.mode === 'probability') {
+    // Wrap around (reshuffle appended) if the tier pool is exhausted.
+    if (game.qi >= game.queue.length) {
+      game.queue = game.queue.concat(buildProblemQueue(game.settings.difficulty));
+    }
+    const p = game.queue[game.qi++];
+    game.current = p;
+    $('prob-title').textContent = p ? p.title : '';
+    renderMath($('problem'), p ? p.statement : '');
+    $('answer').value = '';
+    game.problemStartMs = Date.now();
+    updateSkip();
+    return;
+  }
   game.current = makeProblem(game.settings, game.ops);
   $('problem').textContent = game.current.text + ' =';
   $('answer').value = '';
 }
 
+function registerSolve(label) {
+  game.score += 1;
+  game.events.push({ t: (Date.now() - game.startMs) / 1000, p: label });
+  $('score').textContent = game.score;
+  if (game.onScore) game.onScore(game.score);
+  newProblem();
+}
+
 function onAnswerInput() {
   if (!game.active || !game.current) return;
+  if (game.mode === 'probability') {
+    const val = parseNumeric($('answer').value);
+    if (val !== null && answerMatches(val, game.current.answerValue)) {
+      registerSolve(game.current.title);
+    }
+    return;
+  }
   const raw = $('answer').value.trim();
   if (raw === '' || raw === '-') return;
   const val = Number(raw);
   if (!Number.isFinite(val)) return;
   if (val === game.current.answer) {
-    game.score += 1;
-    game.events.push({ t: (Date.now() - game.startMs) / 1000, p: game.current.text });
-    $('score').textContent = game.score;
-    if (game.onScore) game.onScore(game.score);
-    newProblem();
+    registerSolve(game.current.text);
   }
+}
+
+function skipProblem() {
+  if (game.mode !== 'probability' || !game.active || !game.current) return;
+  if ((Date.now() - game.problemStartMs) / 1000 < SKIP_LOCK_SEC) return; // still locked
+  game.skips.push(game.current.title);
+  newProblem();
+  $('answer').focus();
 }
 
 function gameTick() {
   const remaining = Math.max(0, Math.ceil((game.endAt - Date.now()) / 1000));
   $('time-left').textContent = remaining;
+  if (game.mode === 'probability' && game.active) updateSkip();
   if (remaining <= 0) endGame();
 }
 
@@ -159,17 +280,38 @@ function startGameEngine(settings, endAt, seed) {
   game.active = true;
   game.score = 0;
   game.settings = settings;
-  game.ops = buildOps(settings);
+  game.mode = settings.mode || 'arithmetic';
   game.endAt = endAt;
   game.duration = settings.duration;
   game.startMs = Date.now();
   game.events = [];
+  game.skips = [];
   // Same seed across a room => identical problem sequence for everyone.
   rng = (seed == null) ? Math.random : mulberry32(seed >>> 0);
+
+  const box = $('game-box');
+  const answer = $('answer');
+  if (game.mode === 'probability') {
+    game.queue = buildProblemQueue(settings.difficulty);
+    game.qi = 0;
+    box.classList.add('mode-probability');
+    show($('skip-row'));
+    show($('prob-title'));
+    answer.setAttribute('inputmode', 'text');
+    answer.placeholder = 'answer (e.g. 1/6, 0.5, 23)';
+  } else {
+    game.ops = buildOps(settings);
+    box.classList.remove('mode-probability');
+    hide($('skip-row'));
+    hide($('prob-title'));
+    answer.setAttribute('inputmode', 'numeric');
+    answer.placeholder = '';
+  }
+
   $('score').textContent = '0';
   $('time-left').textContent = Math.ceil((endAt - Date.now()) / 1000);
   newProblem();
-  $('answer').focus();
+  answer.focus();
   if (game.tickTimer) clearInterval(game.tickTimer);
   game.tickTimer = setInterval(gameTick, 100);
 }
@@ -184,6 +326,16 @@ function endGame() {
 }
 
 $('answer').addEventListener('input', onAnswerInput);
+$('btn-skip').addEventListener('click', skipProblem);
+
+// Mode selector: toggle which settings block is visible.
+function syncModeUI() {
+  const prob = $('mode').value === 'probability';
+  $('arithmetic-settings').classList.toggle('hidden', prob);
+  $('probability-settings').classList.toggle('hidden', !prob);
+}
+$('mode').addEventListener('change', syncModeUI);
+syncModeUI(); // sync on load in case the browser restored a non-default selection
 
 // ---------------------------------------------------------------------------
 // Results chart: cumulative score over time, all players overlaid on one graph
@@ -324,10 +476,33 @@ function opBreakdownsHTML(players) {
     players.map(playerOpsHTML).join('');
 }
 
-function renderPlayerCharts(players, duration) {
+function renderPlayerCharts(players, duration, mode) {
   const host = $('player-charts');
   if (!players || !players.length) { host.innerHTML = ''; return; }
-  host.innerHTML = raceChartHTML(players, duration) + opBreakdownsHTML(players);
+  // Keep the score-over-time graph for every mode. The per-operation
+  // fastest/slowest breakdown only makes sense for the arithmetic mode.
+  host.innerHTML = raceChartHTML(players, duration) +
+    (mode === 'probability' ? '' : opBreakdownsHTML(players));
+}
+
+// Per-player list of problems skipped this game (probability mode).
+function renderSkipped(players) {
+  const host = $('skipped-problems');
+  const anySkips = players.some((p) => (p.skips || []).length);
+  const cards = players.map((p) => {
+    const skips = p.skips || [];
+    const items = skips.length
+      ? skips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')
+      : '<li class="op-empty">None — solved or ran out of time.</li>';
+    return `
+      <div class="ops-card">
+        <div class="ops-name">${escapeHtml(p.name || 'Player')} <span class="skip-count">${skips.length} skipped</span></div>
+        <ul class="ops-list skip-list">${items}</ul>
+      </div>`;
+  }).join('');
+  host.innerHTML = anySkips || players.length
+    ? '<h2 class="charts-title">Skipped problems</h2>' + cards
+    : '';
 }
 
 // ---------------------------------------------------------------------------
@@ -338,8 +513,15 @@ $('settings-form').addEventListener('submit', (e) => {
   startSolo();
 });
 
+function probabilityReady(difficulty) {
+  if (PROBLEMS === null) { alert('Still loading problems — try again in a moment.'); return false; }
+  if (!problemsForTier(difficulty).length) { alert('No problems available for that difficulty yet.'); return false; }
+  return true;
+}
+
 function startSolo() {
   const settings = readSettings();
+  if (settings.mode === 'probability' && !probabilityReady(settings.difficulty)) return;
   hide($('mp-scoreboard'));
   hide($('countdown'));
   goto('game');
@@ -347,7 +529,7 @@ function startSolo() {
   game.onEnd = (finalScore) => {
     showSoloResults(finalScore);
   };
-  startGameEngine(settings, Date.now() + settings.duration * 1000);
+  startGameEngine(settings, Date.now() + settings.duration * 1000, null);
 }
 
 function showSoloResults(finalScore) {
@@ -356,7 +538,9 @@ function showSoloResults(finalScore) {
   hide($('btn-back-lobby'));
   hide($('btn-play-again'));
   show($('solo-again'));
-  renderPlayerCharts([{ name: 'You', score: finalScore, events: game.events }], game.duration);
+  const me = { name: 'You', score: finalScore, events: game.events, skips: game.skips };
+  renderPlayerCharts([me], game.duration, game.mode);
+  if (game.mode === 'probability') renderSkipped([me]); else $('skipped-problems').innerHTML = '';
 }
 $('btn-solo-again').addEventListener('click', startSolo);
 $('btn-solo-home').addEventListener('click', () => goto('settings'));
@@ -432,20 +616,20 @@ $('btn-copy').addEventListener('click', () => {
   });
 });
 
-$('btn-start-race').addEventListener('click', () => {
+function hostStartRace() {
+  const settings = readSettings();
+  if (settings.mode === 'probability' && !probabilityReady(settings.difficulty)) return;
   // Host may have tweaked the settings form; push them first.
-  socket.emit('room:setSettings', { settings: readSettings() });
+  socket.emit('room:setSettings', { settings });
   socket.emit('race:start');
-});
+}
+$('btn-start-race').addEventListener('click', hostStartRace);
 
 $('btn-back-lobby').addEventListener('click', () => {
   goto('lobby');
   renderRoom();
 });
-$('btn-play-again').addEventListener('click', () => {
-  socket.emit('room:setSettings', { settings: readSettings() });
-  socket.emit('race:start');
-});
+$('btn-play-again').addEventListener('click', hostStartRace);
 
 function isHost() {
   return room && room.hostClient === clientId();
@@ -494,6 +678,15 @@ function renderRoom() {
 function renderSettingsView() {
   const s = room.settings;
   const parts = [];
+  if (s.mode === 'probability') {
+    const cap = s.difficulty ? s.difficulty[0].toUpperCase() + s.difficulty.slice(1) : 'Easy';
+    const grades = { easy: '1–3', medium: '4–6', hard: '7–10' }[s.difficulty] || '';
+    parts.push(`Mode: Probability (AMC / AIME / Green Book)`);
+    parts.push(`Difficulty: ${cap} (grades ${grades})`);
+    parts.push('Round: 5:00 · stay 30s on a problem to unlock Skip · most solved wins');
+    $('lobby-settings-view').innerHTML = parts.map((p) => `<div>${p}</div>`).join('');
+    return;
+  }
   if (s.addition.on) parts.push(`Addition: ${s.addition.aMin}–${s.addition.aMax} + ${s.addition.bMin}–${s.addition.bMax}`);
   if (s.subtraction.on) parts.push('Subtraction: reverse of addition');
   if (s.multiplication.on) parts.push(`Multiplication: ${s.multiplication.aMin}–${s.multiplication.aMax} × ${s.multiplication.bMin}–${s.multiplication.bMax}`);
@@ -536,13 +729,17 @@ function startMultiplayerRace(startAt, endAt, settings, seed) {
     show($('countdown'));
     $('countdown-num').textContent = 'Watching…';
     $('problem').textContent = '';
+    hide($('skip-row'));
+    hide($('prob-title'));
     answer.disabled = true;
     return;
   }
 
   // Countdown then start engine exactly at startAt.
   game.onScore = (sc) => socket.emit('race:score', { score: sc });
-  game.onEnd = (finalScore) => socket.emit('race:finish', { score: finalScore, events: game.events });
+  game.onEnd = (finalScore) => socket.emit('race:finish', {
+    score: finalScore, events: game.events, skips: game.skips,
+  });
 
   runCountdown(startAt, () => {
     hide($('countdown'));
@@ -607,9 +804,12 @@ function showMultiplayerResults(results, duration) {
   hide($('solo-again'));
   show($('btn-back-lobby'));
   if (isHost()) show($('btn-play-again')); else hide($('btn-play-again'));
-  renderPlayerCharts(results.map((r) => ({
-    name: r.name, score: r.score, place: r.place, events: r.events,
-  })), duration);
+  const mode = (room && room.settings && room.settings.mode) || 'arithmetic';
+  const players = results.map((r) => ({
+    name: r.name, score: r.score, place: r.place, events: r.events, skips: r.skips || [],
+  }));
+  renderPlayerCharts(players, duration, mode);
+  if (mode === 'probability') renderSkipped(players); else $('skipped-problems').innerHTML = '';
 }
 
 // If the socket reconnects while we thought we were in a room, the server will

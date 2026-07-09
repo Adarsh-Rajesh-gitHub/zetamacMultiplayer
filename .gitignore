@@ -2,3 +2,7 @@ node_modules/
 npm-debug.log*
 .DS_Store
 .env
+
+# Copyrighted source material (owner's personal copy) — never commit/redistribute
+a-practical-guide-to-quantitative-finance-interviews.pdf
+*.pdf

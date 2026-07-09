@@ -43,6 +43,7 @@ function makeRoomCode() {
 // Default settings mirror the classic zetamac default game.
 function defaultSettings() {
   return {
+    mode: 'arithmetic',
     duration: 120,
     addition: { on: true, aMin: 2, aMax: 100, bMin: 2, bMax: 100 },
     subtraction: { on: true }, // reverse of addition
@@ -54,6 +55,13 @@ function defaultSettings() {
 function sanitizeSettings(raw) {
   const d = defaultSettings();
   if (!raw || typeof raw !== 'object') return d;
+
+  // Probability mode: pre-loaded competition problems, fixed 5-minute round.
+  if (raw.mode === 'probability') {
+    const difficulty = ['easy', 'medium', 'hard'].includes(raw.difficulty) ? raw.difficulty : 'easy';
+    return { mode: 'probability', difficulty, duration: 300 };
+  }
+
   const clampInt = (v, lo, hi, fallback) => {
     const n = Math.round(Number(v));
     if (!Number.isFinite(n)) return fallback;
@@ -99,8 +107,19 @@ function sanitizeEvents(events) {
     if (!e || typeof e !== 'object') continue;
     const t = Number(e.t);
     if (!Number.isFinite(t) || t < 0) continue;
-    out.push({ t, p: String(e.p == null ? '' : e.p).slice(0, 24) });
+    out.push({ t, p: String(e.p == null ? '' : e.p).slice(0, 60) });
     if (out.length >= 4000) break;
+  }
+  return out;
+}
+
+// Titles of problems a player skipped this race (probability mode).
+function sanitizeSkips(skips) {
+  if (!Array.isArray(skips)) return [];
+  const out = [];
+  for (const s of skips) {
+    out.push(String(s == null ? '' : s).slice(0, 80));
+    if (out.length >= 500) break;
   }
   return out;
 }
@@ -195,6 +214,7 @@ function finalizeRace(room) {
       score: p.finalScore,
       place,
       events: p.events || [],
+      skips: p.skips || [],
     };
   });
 
@@ -228,6 +248,7 @@ function startRace(room) {
     p.finished = false;
     p.finalScore = 0;
     p.events = [];
+    p.skips = [];
     p.participated = p.connected; // everyone currently in the room is a racer
   });
   io.to(room.code).emit('race:start', {
@@ -275,6 +296,8 @@ io.on('connection', (socket) => {
         liveScore: 0,
         finished: false,
         finalScore: 0,
+        events: [],
+        skips: [],
         participated: false,
       };
     }
@@ -357,7 +380,7 @@ io.on('connection', (socket) => {
     broadcastRoom(room);
   });
 
-  socket.on('race:finish', ({ score, events }) => {
+  socket.on('race:finish', ({ score, events, skips }) => {
     const room = currentRoom();
     if (!room) return;
     const p = room.players[socket.data.clientId];
@@ -366,6 +389,7 @@ io.on('connection', (socket) => {
     p.finalScore = Math.max(p.liveScore, Math.max(0, Math.round(Number(score) || 0)));
     p.liveScore = p.finalScore;
     p.events = sanitizeEvents(events);
+    p.skips = sanitizeSkips(skips);
     broadcastRoom(room);
     const racers = Object.values(room.players).filter((x) => x.participated);
     if (racers.length && racers.every((x) => x.finished)) {

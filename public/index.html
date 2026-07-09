@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Arithmetic</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9E%97%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,43 +17,66 @@
       <h1 class="site-title">Arithmetic</h1>
 
       <form id="settings-form" class="settings">
-        <div class="setting-row">
-          <label class="op-label"><input type="checkbox" id="add-on" checked /> Addition</label>
-          <span class="range">
-            <input type="number" id="add-a-min" value="2" /> to <input type="number" id="add-a-max" value="100" />
-            <span class="plus">+</span>
-            <input type="number" id="add-b-min" value="2" /> to <input type="number" id="add-b-max" value="100" />
-          </span>
-        </div>
-
-        <div class="setting-row">
-          <label class="op-label"><input type="checkbox" id="sub-on" checked /> Subtraction</label>
-          <span class="range muted">Same as addition problems, in reverse.</span>
-        </div>
-
-        <div class="setting-row">
-          <label class="op-label"><input type="checkbox" id="mul-on" checked /> Multiplication</label>
-          <span class="range">
-            <input type="number" id="mul-a-min" value="2" /> to <input type="number" id="mul-a-max" value="12" />
-            <span class="plus">&times;</span>
-            <input type="number" id="mul-b-min" value="2" /> to <input type="number" id="mul-b-max" value="100" />
-          </span>
-        </div>
-
-        <div class="setting-row">
-          <label class="op-label"><input type="checkbox" id="div-on" checked /> Division</label>
-          <span class="range muted">Same as multiplication problems, in reverse.</span>
-        </div>
-
-        <div class="setting-row">
-          <label class="op-label" for="duration">Duration (seconds):</label>
-          <select id="duration">
-            <option value="30">30</option>
-            <option value="60">60</option>
-            <option value="120" selected>120</option>
-            <option value="300">300</option>
-            <option value="600">600</option>
+        <div class="setting-row mode-row">
+          <label class="op-label" for="mode">Mode:</label>
+          <select id="mode">
+            <option value="arithmetic" selected>Arithmetic (zetamac)</option>
+            <option value="probability">Probability (AMC / AIME / Green Book)</option>
           </select>
+        </div>
+
+        <div id="arithmetic-settings">
+          <div class="setting-row">
+            <label class="op-label"><input type="checkbox" id="add-on" checked /> Addition</label>
+            <span class="range">
+              <input type="number" id="add-a-min" value="2" /> to <input type="number" id="add-a-max" value="100" />
+              <span class="plus">+</span>
+              <input type="number" id="add-b-min" value="2" /> to <input type="number" id="add-b-max" value="100" />
+            </span>
+          </div>
+
+          <div class="setting-row">
+            <label class="op-label"><input type="checkbox" id="sub-on" checked /> Subtraction</label>
+            <span class="range muted">Same as addition problems, in reverse.</span>
+          </div>
+
+          <div class="setting-row">
+            <label class="op-label"><input type="checkbox" id="mul-on" checked /> Multiplication</label>
+            <span class="range">
+              <input type="number" id="mul-a-min" value="2" /> to <input type="number" id="mul-a-max" value="12" />
+              <span class="plus">&times;</span>
+              <input type="number" id="mul-b-min" value="2" /> to <input type="number" id="mul-b-max" value="100" />
+            </span>
+          </div>
+
+          <div class="setting-row">
+            <label class="op-label"><input type="checkbox" id="div-on" checked /> Division</label>
+            <span class="range muted">Same as multiplication problems, in reverse.</span>
+          </div>
+
+          <div class="setting-row">
+            <label class="op-label" for="duration">Duration (seconds):</label>
+            <select id="duration">
+              <option value="30">30</option>
+              <option value="60">60</option>
+              <option value="120" selected>120</option>
+              <option value="300">300</option>
+              <option value="600">600</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="probability-settings" class="hidden">
+          <div class="setting-row">
+            <label class="op-label" for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+              <option value="easy" selected>Easy (grades 1&ndash;3)</option>
+              <option value="medium">Medium (grades 4&ndash;6)</option>
+              <option value="hard">Hard (grades 7&ndash;10)</option>
+            </select>
+          </div>
+          <p class="hint">One problem at a time. Answers accept fractions, decimals, or integers.
+            Stay on a problem 30s to unlock <b>Skip</b>. Each round is 5 minutes &mdash; most solved wins.</p>
         </div>
 
         <div class="setting-row start-row">
@@ -124,9 +150,14 @@
           <div class="score">Score: <span id="score">0</span></div>
           <div class="timer">Seconds left: <span id="time-left">120</span></div>
         </div>
+        <div id="prob-title" class="prob-title hidden"></div>
         <div class="problem-area">
           <span id="problem" class="problem"></span>
           <input type="text" id="answer" class="answer" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" />
+        </div>
+        <div id="skip-row" class="skip-row hidden">
+          <button type="button" id="btn-skip" disabled>Skip</button>
+          <span id="skip-hint" class="skip-hint"></span>
         </div>
       </div>
     </section>
@@ -147,6 +178,7 @@
       <p id="solo-again" class="hidden"><button type="button" id="btn-solo-again" class="link-btn">Play again</button> &middot; <button type="button" id="btn-solo-home" class="link-btn">Home</button></p>
 
       <div id="player-charts" class="player-charts"></div>
+      <div id="skipped-problems" class="skipped-problems"></div>
     </section>
   </div>
 
