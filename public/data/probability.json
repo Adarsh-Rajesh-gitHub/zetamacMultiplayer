@@ -1,0 +1,1445 @@
+{
+  "attribution": "AMC & AIME problems © Mathematical Association of America (MAA), used here for personal/educational practice. Green Book problems from 'A Practical Guide to Quantitative Finance Interviews' © Xinfeng Zhou (owner's personal copy). Not for redistribution.",
+  "problems": [
+    {
+      "id": "gb-coin-toss-game-4-1-p61",
+      "source": "Green Book",
+      "title": "Green Book — Coin toss game (§4.1)",
+      "statement": "Two gamblers are playing a coin toss game. Gambler $A$ has $(n+1)$ fair coins; $B$ has $n$ fair coins. What is the probability that $A$ will have more heads than $B$ if both flip all their coins?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-card-game-4-1-p61",
+      "source": "Green Book",
+      "title": "Green Book — Card game (§4.1)",
+      "statement": "A casino offers a simple card game. There are 52 cards in a deck with 4 cards for each value $2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A$. Each time the cards are thoroughly shuffled (so each card has equal probability of being selected). You pick up a card from the deck and the dealer picks another one without replacement. If you have a larger number, you win; if the numbers are equal or yours is smaller, the house wins. What is your probability of winning?",
+      "answer": "8/17",
+      "answerValue": 0.470588,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-drunk-passenger-p62",
+      "source": "Green Book",
+      "title": "Green Book — Drunk passenger",
+      "statement": "A line of 100 airline passengers are waiting to board a plane. They each hold a ticket to one of the 100 seats on that flight. For convenience, let's say that the $n$-th passenger in line has a ticket for the seat number $n$. Being drunk, the first person in line picks a random seat (equally likely for each seat). All of the other passengers are sober, and will go to their proper seats unless it is already occupied; in that case, they will randomly choose a free seat. You're person number 100. What is the probability that you end up in your seat (i.e., seat #100)?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-application-letters-p69",
+      "source": "Green Book",
+      "title": "Green Book — Application letters",
+      "statement": "You're sending job applications to 5 firms: Morgan Stanley, Lehman Brothers, UBS, Goldman Sachs, and Merrill Lynch. You have 5 envelopes on the table neatly typed with names and addresses of people at these 5 firms. You even have 5 cover letters personalized to each of these firms. Your 3-year-old tried to be helpful and stuffed each cover letter into each of the envelopes for you. Unfortunately she randomly put letters into envelopes without realizing that the letters are personalized. What is the probability that all 5 cover letters are mailed to the wrong firms?",
+      "answer": "11/30",
+      "answerValue": 0.366667,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-birthday-problem-p71",
+      "source": "Green Book",
+      "title": "Green Book — Birthday problem",
+      "statement": "How many people do we need in a class to make the probability that two people have the same birthday more than 1/2? (For simplicity, assume 365 days a year.)",
+      "answer": "23",
+      "answerValue": 23.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-100th-digit-p71",
+      "source": "Green Book",
+      "title": "Green Book — 100th digit",
+      "statement": "What is the 100th digit to the right of the decimal point in the decimal representation of $(1+\\sqrt{2})^{3000}$?",
+      "answer": "9",
+      "answerValue": 9.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-cubic-of-integer-p72",
+      "source": "Green Book",
+      "title": "Green Book — Cubic of integer",
+      "statement": "Let $x$ be an integer between 1 and $10^{12}$, what is the probability that the cubic of $x$ ends with 11?",
+      "answer": "1/100",
+      "answerValue": 0.01,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-all-girl-world-p74",
+      "source": "Green Book",
+      "title": "Green Book — All-girl world?",
+      "statement": "In a primitive society, every couple prefers to have a baby girl. There is a 50% chance that each child they have is a girl, and the genders of their children are mutually independent. If each couple insists on having more children until they get a girl and once they have a girl they will stop having more children, what will eventually happen to the fraction of girls in this society?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 2,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-unfair-coin-p74",
+      "source": "Green Book",
+      "title": "Green Book — Unfair coin",
+      "statement": "You are given 1000 coins. Among them, 1 coin has heads on both sides. The other 999 coins are fair coins. You randomly choose a coin and toss it 10 times. Each time, the coin turns up heads. What is the probability that the coin you choose is the unfair one?",
+      "answer": "1024/2023",
+      "answerValue": 0.506179,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-dart-game-p75",
+      "source": "Green Book",
+      "title": "Green Book — Dart game",
+      "statement": "Jason throws two darts at a dartboard, aiming for the center. The second dart lands farther from the center than the first. If Jason throws a third dart aiming for the center, what is the probability that the third throw is farther from the center than the first? Assume Jason's skillfulness is constant.",
+      "answer": "2/3",
+      "answerValue": 0.666667,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-birthday-line-p76",
+      "source": "Green Book",
+      "title": "Green Book — Birthday line",
+      "statement": "At a movie theater, a whimsical manager announces that she will give a free ticket to the first person in line whose birthday is the same as someone who has already bought a ticket. You are given the opportunity to choose any position in line. Assuming that you don't know anyone else's birthday and all birthdays are distributed randomly throughout the year (assuming 365 days in a year), what position in line gives you the largest chance of getting the free ticket?",
+      "answer": "20",
+      "answerValue": 20.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-dice-order-p78",
+      "source": "Green Book",
+      "title": "Green Book — Dice order",
+      "statement": "We throw 3 dice one by one. What is the probability that we obtain 3 points in strictly increasing order?",
+      "answer": "5/54",
+      "answerValue": 0.092593,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-monty-hall-problem-p78",
+      "source": "Green Book",
+      "title": "Green Book — Monty Hall problem",
+      "statement": "Suppose you're on the show now, and you're given the choice of 3 doors. Behind one door is a car; behind the other two, goats. You don't know ahead of time what is behind each of the doors. You pick one of the doors and announce it. As soon as you pick the door, Monty opens one of the other two doors that he knows has a goat behind it. Then he gives you the option to either keep your original choice or switch to the third door. What is the probability of winning a car if you switch?",
+      "answer": "2/3",
+      "answerValue": 0.666667,
+      "difficulty": 2,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-amoeba-population-p79",
+      "source": "Green Book",
+      "title": "Green Book — Amoeba population",
+      "statement": "There is one amoeba in a pond. After every minute the amoeba may die, stay the same, split into two or split into three with equal probability. All its offspring, if it has any, will behave the same (and independent of other amoebas). What is the probability the amoeba population will die out?",
+      "answer": "0.4142135624",
+      "answerValue": 0.414214,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-candies-in-a-jar-p79",
+      "source": "Green Book",
+      "title": "Green Book — Candies in a jar",
+      "statement": "You are taking out candies one by one from a jar that has 10 red candies, 20 blue candies, and 30 green candies in it. What is the probability that there are at least 1 blue candy and 1 green candy left in the jar when you have taken out all the red candies?",
+      "answer": "7/12",
+      "answerValue": 0.583333,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-coin-toss-game-4-3-p80",
+      "source": "Green Book",
+      "title": "Green Book — Coin toss game (§4.3)",
+      "statement": "Two players, $A$ and $B$, alternatively toss a fair coin ($A$ tosses the coin first, then $B$ tosses the coin, then $A$, then $B$...). The sequence of heads and tails is recorded. If there is a head followed by a tail ($HT$ subsequence), the game ends and the person who tosses the tail wins. What is the probability that $A$ wins the game?",
+      "answer": "4/9",
+      "answerValue": 0.444444,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-basketball-scores-p84",
+      "source": "Green Book",
+      "title": "Green Book — Basketball scores",
+      "statement": "A basketball player is taking 100 free throws. She scores one point if the ball passes through the hoop and zero point if she misses. She has scored on her first throw and missed on her second. For each of the following throws the probability of her scoring is the fraction of throws she has made so far. For example, if she has scored 23 points after the 40th throw, the probability that she will score in the 41th throw is $23/40$. After 100 throws (including the first and the second), what is the probability that she scores exactly 50 baskets?",
+      "answer": "1/99",
+      "answerValue": 0.010101,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-cars-on-road-p85",
+      "source": "Green Book",
+      "title": "Green Book — Cars on road",
+      "statement": "If the probability of observing at least one car on a highway during any 20-minute time interval is $609/625$, then what is the probability of observing at least one car during any 5-minute time interval? Assume that the probability of seeing a car at any moment is uniform (constant) for the entire 20 minutes.",
+      "answer": "3/5",
+      "answerValue": 0.6,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-meeting-probability-p88",
+      "source": "Green Book",
+      "title": "Green Book — Meeting probability",
+      "statement": "Two bankers each arrive at the station at some random time between 5:00 am and 6:00 am (arrival time for either banker is uniformly distributed). They stay exactly five minutes and then leave. What is the probability they will meet on a given day?",
+      "answer": "23/144",
+      "answerValue": 0.159722,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-probability-of-triangle-p89",
+      "source": "Green Book",
+      "title": "Green Book — Probability of triangle",
+      "statement": "A stick is cut twice randomly (each cut point follows a uniform distribution on the stick), what is the probability that the 3 segments can form a triangle?",
+      "answer": "1/4",
+      "answerValue": 0.25,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-connecting-noodles-p93",
+      "source": "Green Book",
+      "title": "Green Book — Connecting noodles",
+      "statement": "You have 100 noodles in your soup bowl. Being blindfolded, you are told to take two ends of some noodles (each end on any noodle has the same probability of being chosen) in your bowl and connect them. You continue until there are no free ends. The number of loops formed by the noodles this way is stochastic. Calculate the expected number of circles.",
+      "answer": "3.2843",
+      "answerValue": 3.2843,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "gb-dice-game-p94",
+      "source": "Green Book",
+      "title": "Green Book — Dice game",
+      "statement": "Suppose that you roll a dice. For each roll, you are paid the face value. If a roll gives 4, 5 or 6, you can roll the dice again. Once you get 1, 2 or 3, the game stops. What is the expected payoff of this game?",
+      "answer": "7",
+      "answerValue": 7.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-card-game-4-5-p95",
+      "source": "Green Book",
+      "title": "Green Book — Card game (§4.5)",
+      "statement": "What is the expected number of cards that need to be turned over in a regular 52-card deck in order to see the first ace?",
+      "answer": "10.6",
+      "answerValue": 10.6,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-random-ants-p102",
+      "source": "Green Book",
+      "title": "Green Book — Random ants",
+      "statement": "500 ants are randomly put on a 1-foot string (independent uniform distribution for each ant between 0 and 1). Each ant randomly moves toward one end of the string (equal probability to the left or right) at constant speed of 1 foot/minute until it falls off at one end of the string. Also assume that the size of the ant is infinitely small. When two ants collide head-on, they both immediately change directions and keep on moving at 1 foot/min. What is the expected time for all ants to fall off the string?",
+      "answer": "499/500",
+      "answerValue": 0.998,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1983-7",
+      "source": "AIME",
+      "title": "AIME 1983 Problem 7",
+      "statement": "Twenty five of King Arthur's knights are seated at their customary round table. Three of them are chosen - all choices being equally likely - and are sent off to slay a troublesome dragon. Let $P$ be the probability that at least two of the three had been sitting next to each other. If $P$ is written as a fraction in lowest terms, what is the sum of the numerator and denominator?",
+      "answer": "57",
+      "answerValue": 57.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1988-5",
+      "source": "AIME",
+      "title": "AIME 1988 Problem 5",
+      "statement": "Let $\\frac{m}{n}$ , in lowest terms, be the probability that a randomly chosen positive divisor of $10^{99}$ is an integer multiple of $10^{88}$ . Find $m + n$ .",
+      "answer": "634",
+      "answerValue": 634.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1991-10",
+      "source": "AIME",
+      "title": "AIME 1991 Problem 10",
+      "statement": "Two three-letter strings, $aaa^{}_{}$ and $bbb^{}_{}$ , are transmitted electronically. Each string is sent letter by letter. Due to faulty equipment, each of the six letters has a 1/3 chance of being received incorrectly, as an $a^{}_{}$ when it should have been a $b^{}_{}$ , or as a $b^{}_{}$ when it should be an $a^{}_{}$ . However, whether a given letter is received correctly or incorrectly is independent of the reception of any other letter. Let $S_a^{}$ be the three-letter string received when $aaa^{}_{}$ is transmitted and let $S_b^{}$ be the three-letter string received when $bbb^{}_{}$ is transmitted. Let $p$ be the probability that $S_a^{}$ comes before $S_b^{}$ in alphabetical order. When $p$ is written as a fraction in lowest terms, what is its numerator?",
+      "answer": "532",
+      "answerValue": 532.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1993-7",
+      "source": "AIME",
+      "title": "AIME 1993 Problem 7",
+      "statement": "Three numbers, $a_1, a_2, a_3$ , are drawn randomly and without replacement from the set $\\{1, 2, 3,\\ldots, 1000\\}$ . Three other numbers, $b_1, b_2, b_3$ , are then drawn randomly and without replacement from the remaining set of $997$ numbers. Let $p$ be the probability that, after suitable rotation, a brick of dimensions $a_1 \\times a_2 \\times a_3$ can be enclosed in a box of dimension $b_1 \\times b_2 \\times b_3$ , with the sides of the brick parallel to the sides of the box. If $p$ is written as a fraction in lowest terms, what is the sum of the numerator and denominator?",
+      "answer": "5",
+      "answerValue": 5.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1995-3",
+      "source": "AIME",
+      "title": "AIME 1995 Problem 3",
+      "statement": "Starting at $(0,0),$ an object moves in the coordinate plane via a sequence of steps, each of length one.  Each step is left, right, up, or down, all four equally likely.  Let $p$ be the probability that the object reaches $(2,2)$ in six or fewer steps.  Given that $p$ can be written in the form $m/n,$ where $m$ and $n$ are relatively prime positive integers, find $m+n.$",
+      "answer": "67",
+      "answerValue": 67.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1998-4",
+      "source": "AIME",
+      "title": "AIME 1998 Problem 4",
+      "statement": "Nine tiles are numbered $1, 2, 3, \\cdots, 9,$ respectively.  Each of three players randomly selects and keeps three of the tiles, and sums those three values.  The probability that all three players obtain an odd sum is $m/n,$ where $m$ and $n$ are relatively prime positive integers .  Find $m+n.$",
+      "answer": "17",
+      "answerValue": 17.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-1999-13",
+      "source": "AIME",
+      "title": "AIME 1999 Problem 13",
+      "statement": "Forty teams play a tournament in which every team plays every other( $39$ different opponents) team exactly once.  No ties occur, and each team has a $50 \\%$ chance of winning any game it plays.  The probability that no two teams win the same number of games is $m/n,$ where $m_{}$ and $n_{}$ are relatively prime positive integers.  Find $\\log_2 n.$",
+      "answer": "742",
+      "answerValue": 742.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2001-I-10",
+      "source": "AIME",
+      "title": "AIME 2001 I Problem 10",
+      "statement": "Let $S$ be the set of points whose coordinates $x,$ $y,$ and $z$ are integers that satisfy $0\\le x\\le2,$ $0\\le y\\le3,$ and $0\\le z\\le4.$ Two distinct points are randomly chosen from $S.$ The probability that the midpoint of the segment they determine also belongs to $S$ is $m/n,$ where $m$ and $n$ are relatively prime positive integers.  Find $m + n.$",
+      "answer": "200",
+      "answerValue": 200.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2001-II-11",
+      "source": "AIME",
+      "title": "AIME 2001 II Problem 11",
+      "statement": "Club Truncator is in a soccer league with six other teams, each of which it plays once. In any of its 6 matches, the probabilities that Club Truncator will win, lose, or tie are each $\\frac {1}{3}$ . The probability that Club Truncator will finish the season with more wins than losses is $\\frac {m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "answer": "341",
+      "answerValue": 341.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2002-II-12",
+      "source": "AIME",
+      "title": "AIME 2002 II Problem 12",
+      "statement": "A basketball player has a constant probability of $.4$ of making any given shot, independent of previous shots. Let $a_n$ be the ratio of shots made to shots attempted after $n$ shots. The probability that $a_{10}=.4$ and $a_n\\le.4$ for all $n$ such that $1\\le n\\le9$ is given to be $p^aq^br/\\left(s^c\\right)$ where $p$ , $q$ , $r$ , and $s$ are primes, and $a$ , $b$ , and $c$ are positive integers. Find $\\left(p+q+r+s\\right)\\left(a+b+c\\right)$ .",
+      "answer": "660",
+      "answerValue": 660.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2004-I-10",
+      "source": "AIME",
+      "title": "AIME 2004 I Problem 10",
+      "statement": "A circle of radius 1 is randomly placed in a 15-by-36 rectangle $ABCD$ so that the circle lies completely within the rectangle. Given that the probability that the circle will not touch diagonal $AC$ is $m/n,$ where $m$ and $n$ are relatively prime positive integers, find $m + n.$",
+      "answer": "817",
+      "answerValue": 817.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2005-I-9",
+      "source": "AIME",
+      "title": "AIME 2005 I Problem 9",
+      "statement": "Twenty-seven unit cubes are painted orange on a set of four faces so that the two unpainted faces share an edge. The 27 cubes are then randomly arranged to form a $3\\times 3 \\times 3$ cube. Given that the probability that the entire surface of the larger cube is orange is $\\frac{p^a}{q^br^c},$ where $p,q,$ and $r$ are distinct primes and $a,b,$ and $c$ are positive integers, find $a+b+c+p+q+r.$",
+      "answer": "74",
+      "answerValue": 74.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2006-II-5",
+      "source": "AIME",
+      "title": "AIME 2006 II Problem 5",
+      "statement": "When rolling a certain unfair six-sided die with faces numbered $1, 2, 3, 4, 5$ , and $6$ , the probability of obtaining face $F$ is greater than $\\frac{1}{6}$ , the probability of obtaining the face opposite is less than $\\frac{1}{6}$ , the probability of obtaining any one of the other four faces is $\\frac{1}{6}$ , and the sum of the numbers on opposite faces is 7. When two such dice are rolled, the probability of obtaining a sum of 7 is $\\frac{47}{288}$ . Given that the probability of obtaining face $F$ is $\\frac{m}{n},$ where $m$ and $n$ are relatively prime positive integers, find $m+n.$",
+      "answer": "29",
+      "answerValue": 29.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2009-I-3",
+      "source": "AIME",
+      "title": "AIME 2009 I Problem 3",
+      "statement": "A coin that comes up heads with probability $p > 0$ and tails with probability $1 - p > 0$ independently on each flip is flipped eight times. Suppose the probability of three heads and five tails is equal to $\\frac {1}{25}$ of the probability of five heads and three tails. Let $p = \\frac {m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "answer": "11",
+      "answerValue": 11.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2010-I-4",
+      "source": "AIME",
+      "title": "AIME 2010 I Problem 4",
+      "statement": "Jackie and Phil have two fair coins and a third coin that comes up heads with probability $\\frac47$ . Jackie flips the three coins, and then Phil flips the three coins. Let $\\frac {m}{n}$ be the probability that Jackie gets the same number of heads as Phil, where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "answer": "515",
+      "answerValue": 515.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2010-II-4",
+      "source": "AIME",
+      "title": "AIME 2010 II Problem 4",
+      "statement": "Dave arrives at an airport which has twelve gates arranged in a straight line with exactly $100$ feet between adjacent gates. His departure gate is assigned at random. After waiting at that gate, Dave is told the departure gate has been changed to a different gate, again at random. Let the probability that Dave walks $400$ feet or less to the new gate be a fraction $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "answer": "52",
+      "answerValue": 52.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2011-II-12",
+      "source": "AIME",
+      "title": "AIME 2011 II Problem 12",
+      "statement": "Nine delegates, three each from three different countries, randomly select chairs at a round table that seats nine people. Let the probability that each delegate sits next to at least one delegate from another country be $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "answer": "97",
+      "answerValue": 97.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2014-I-11",
+      "source": "AIME",
+      "title": "AIME 2014 I Problem 11",
+      "statement": "A token starts at the point $(0,0)$ of an $xy$ -coordinate grid and then makes a sequence of six moves. Each move is 1 unit in a direction parallel to one of the coordinate axes. Each move is selected randomly from the four possible directions and independently of the other moves. The probability the token ends at a point on the graph of $|y|=|x|$ is $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "answer": "391",
+      "answerValue": 391.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2014-II-13",
+      "source": "AIME",
+      "title": "AIME 2014 II Problem 13",
+      "statement": "Ten adults enter a room, remove their shoes, and toss their shoes into a pile. Later, a child randomly pairs each left shoe with a right shoe without regard to which shoes belong together. The probability that for every positive integer $k<5$ , no collection of $k$ pairs made by the child contains the shoes from exactly $k$ of the adults is $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "answer": "28",
+      "answerValue": 28.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2015-I-2",
+      "source": "AIME",
+      "title": "AIME 2015 I Problem 2",
+      "statement": "The nine delegates to the Economic Cooperation Conference include $2$ officials from Mexico, $3$ officials from Canada, and $4$ officials from the United States. During the opening session, three of the delegates fall asleep. Assuming that the three sleepers were determined randomly, the probability that exactly two of the sleepers are from the same country is $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "answer": "139",
+      "answerValue": 139.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2015-II-5",
+      "source": "AIME",
+      "title": "AIME 2015 II Problem 5",
+      "statement": "Two unit squares are selected at random without replacement from an $n \\times n$ grid of unit squares. Find the least positive integer $n$ such that the probability that the two selected unit squares are horizontally or vertically adjacent is less than $\\frac{1}{2015}$ .",
+      "answer": "90",
+      "answerValue": 90.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2017-I-6",
+      "source": "AIME",
+      "title": "AIME 2017 I Problem 6",
+      "statement": "A circle circumscribes an isosceles triangle whose two congruent angles have degree measure $x$ . Two points are chosen independently and uniformly at random on the circle, and a chord is drawn between them. The probability that the chord intersects the triangle is $\\frac{14}{25}$ . Find the difference between the largest and smallest possible values of $x$ .",
+      "answer": "48",
+      "answerValue": 48.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2017-II-3",
+      "source": "AIME",
+      "title": "AIME 2017 II Problem 3",
+      "statement": "A triangle has vertices $A(0,0)$ , $B(12,0)$ , and $C(8,10)$ . The probability that a randomly chosen point inside the triangle is closer to vertex $B$ than to either vertex $A$ or vertex $C$ can be written as $\\frac{p}{q}$ , where $p$ and $q$ are relatively prime positive integers. Find $p+q$ .",
+      "answer": "409",
+      "answerValue": 409.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2018-I-3",
+      "source": "AIME",
+      "title": "AIME 2018 I Problem 3",
+      "statement": "Kathy has $5$ red cards and $5$ green cards. She shuffles the $10$ cards and lays out $5$ of the cards in a row in a random order. She will be happy if and only if all the red cards laid out are adjacent and all the green cards laid out are adjacent. For example, card orders RRGGG, GGGGR, or RRRRR will make Kathy happy, but RRRGR will not. The probability that Kathy will be happy is $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "answer": "157",
+      "answerValue": 157.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "aime-2019-I-2",
+      "source": "AIME",
+      "title": "AIME 2019 I Problem 2",
+      "statement": "Jenn randomly chooses a number $J$ from $1, 2, 3,\\ldots, 19, 20$ . Bela then randomly chooses a number $B$ from $1, 2, 3,\\ldots, 19, 20$ distinct from $J$ . The value of $B - J$ is at least $2$ with a probability that can be expressed in the form $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "answer": "29",
+      "answerValue": 29.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2012-12A-11",
+      "source": "AMC 12",
+      "title": "2012 AMC 12A Problem 11",
+      "statement": "Alex, Mel, and Chelsea play a game that has 6 rounds. In each round there is a single winner, and the outcomes of the rounds are independent. For each round the probability that Alex wins is $\\frac{1}{2}$, and Mel is twice as likely to win as Chelsea. What is the probability that Alex wins three rounds, Mel wins two rounds, and Chelsea wins one round?",
+      "answer": "5/36",
+      "answerValue": 0.138889,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2012-12A-15",
+      "source": "AMC 12",
+      "title": "2012 AMC 12A Problem 15",
+      "statement": "A $3\\times 3$ square is partitioned into 9 unit squares. Each unit square is painted either white or black with each color being equally likely, chosen independently and at random. The square is then rotated $90^\\circ$ clockwise about its center, and every white square in a position formerly occupied by a black square is painted black. The colors of all other squares are left unchanged. What is the probability that the grid is now entirely black?",
+      "answer": "49/512",
+      "answerValue": 0.095703,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2012-12A-17",
+      "source": "AMC 12",
+      "title": "2012 AMC 12A Problem 17",
+      "statement": "Let $S$ be a subset of $\\{1,2,3,\\ldots,30\\}$ with the property that no pair of distinct elements in $S$ has a sum divisible by 5. What is the largest possible size of $S$?",
+      "answer": "13",
+      "answerValue": 13.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2012-12A-19",
+      "source": "AMC 12",
+      "title": "2012 AMC 12A Problem 19",
+      "statement": "Adam, Benin, Chiang, Deshawn, Esther, and Fiona have internet accounts. Some, but not all, of them are internet friends with each other, and none of them has an internet friend outside this group. Each of them has the same number of internet friends. In how many different ways can this happen?",
+      "answer": "170",
+      "answerValue": 170.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2012-12A-23",
+      "source": "AMC 12",
+      "title": "2012 AMC 12A Problem 23",
+      "statement": "Let $S$ be the square one of whose diagonals has endpoints $(0.1,0.7)$ and $(-0.1,-0.7)$. A point $v=(x,y)$ is chosen uniformly at random over all pairs of real numbers $x$ and $y$ such that $0\\le x\\le 2012$ and $0\\le y\\le 2012$. Let $T(v)$ be a translated copy of $S$ centered at $v$. What is the probability that the square region determined by $T(v)$ contains exactly two points with integer coordinates in its interior?",
+      "answer": "0.16",
+      "answerValue": 0.16,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2012-12B-12",
+      "source": "AMC 12",
+      "title": "2012 AMC 12B Problem 12",
+      "statement": "How many sequences of zeros and/or ones of length 20 have all the zeros consecutive, or all the ones consecutive, or both?",
+      "answer": "382",
+      "answerValue": 382.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2012-12B-13",
+      "source": "AMC 12",
+      "title": "2012 AMC 12B Problem 13",
+      "statement": "Two parabolas have equations $y=x^2+ax+b$ and $y=x^2+cx+d$, where $a$, $b$, $c$, and $d$ are integers (not necessarily different), each chosen independently by rolling a fair six-sided die. What is the probability that the parabolas have at least one point in common?",
+      "answer": "31/36",
+      "answerValue": 0.861111,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2012-12B-16",
+      "source": "AMC 12",
+      "title": "2012 AMC 12B Problem 16",
+      "statement": "Amy, Beth, and Jo listen to four different songs and discuss which ones they like. No song is liked by all three. Furthermore, for each of the three pairs of the girls, there is at least one song liked by those two girls but disliked by the third. In how many different ways is this possible?",
+      "answer": "132",
+      "answerValue": 132.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2012-12B-18",
+      "source": "AMC 12",
+      "title": "2012 AMC 12B Problem 18",
+      "statement": "Let $(a_1,a_2,\\ldots,a_{10})$ be a list of the first 10 positive integers such that for each $2\\le i\\le 10$ either $a_i+1$ or $a_i-1$ or both appear somewhere before $a_i$ in the list. How many such lists are there?",
+      "answer": "512",
+      "answerValue": 512.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2012-12B-8",
+      "source": "AMC 12",
+      "title": "2012 AMC 12B Problem 8",
+      "statement": "A dessert chef prepares the dessert for every day of a week starting with Sunday. The dessert each day is either cake, pie, ice cream, or pudding. The same dessert may not be served two days in a row. There must be cake on Friday because of a birthday. How many different dessert menus for the week are possible?",
+      "answer": "729",
+      "answerValue": 729.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2013-12A-15",
+      "source": "AMC 12",
+      "title": "2013 AMC 12A Problem 15",
+      "statement": "Rabbits Peter and Pauline have three offspring—Flopsie, Mopsie, and Cottontail. These five rabbits are to be distributed to four different pet stores so that no store gets both a parent and a child. It is not required that every store gets a rabbit. In how many different ways can this be done?",
+      "answer": "204",
+      "answerValue": 204.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2013-12A-20",
+      "source": "AMC 12",
+      "title": "2013 AMC 12A Problem 20",
+      "statement": "Let $S$ be the set $\\{1,2,3,\\ldots,19\\}$. For $a,b\\in S$, define $a\\succ b$ to mean that either $0<a-b\\le 9$ or $b-a>9$. How many ordered triples $(x,y,z)$ of elements of $S$ have the property that $x\\succ y$, $y\\succ z$, and $z\\succ x$?",
+      "answer": "855",
+      "answerValue": 855.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2013-12A-22",
+      "source": "AMC 12",
+      "title": "2013 AMC 12A Problem 22",
+      "statement": "A palindrome is a nonnegative integer number that reads the same forwards and backwards when written in base 10 with no leading zeros. A 6-digit palindrome $n$ is chosen uniformly at random. What is the probability that $\\frac{n}{11}$ is also a palindrome?",
+      "answer": "11/30",
+      "answerValue": 0.366667,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2013-12A-24",
+      "source": "AMC 12",
+      "title": "2013 AMC 12A Problem 24",
+      "statement": "Three distinct segments are chosen at random among the segments whose endpoints are the vertices of a regular 12-gon. What is the probability that the lengths of these three segments are the three side lengths of a triangle with positive area?",
+      "answer": "223/286",
+      "answerValue": 0.77972,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2013-12B-12",
+      "source": "AMC 12",
+      "title": "2013 AMC 12B Problem 12",
+      "statement": "Cities $A$, $B$, $C$, $D$, and $E$ are connected by roads $\\widetilde{AB}$, $\\widetilde{AD}$, $\\widetilde{AE}$, $\\widetilde{BC}$, $\\widetilde{BD}$, $\\widetilde{CD}$, and $\\widetilde{DE}$. How many different routes are there from $A$ to $B$ that use each road exactly once? (Such a route will necessarily visit some cities more than once.)",
+      "answer": "16",
+      "answerValue": 16.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2013-12B-21",
+      "source": "AMC 12",
+      "title": "2013 AMC 12B Problem 21",
+      "statement": "Consider the set of 30 parabolas defined as follows: all parabolas have as focus the point $(0,0)$ and the directrix lines have the form $y=ax+b$ with $a$ and $b$ integers such that $a\\in\\{-2,-1,0,1,2\\}$ and $b\\in\\{-3,-2,-1,1,2,3\\}$. No three of these parabolas have a common point. How many points in the plane are on two of these parabolas?",
+      "answer": "810",
+      "answerValue": 810.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2013-12B-25",
+      "source": "AMC 12",
+      "title": "2013 AMC 12B Problem 25",
+      "statement": "Let $G$ be the set of polynomials of the form $P(z)=z^n+c_{n-1}z^{n-1}+\\cdots+c_2z^2+c_1z+50,$ where $c_1,c_2,\\ldots,c_{n-1}$ are integers and $P(z)$ has $n$ distinct roots of the form $a+ib$ with $a$ and $b$ integers. How many polynomials are in $G$?",
+      "answer": "528",
+      "answerValue": 528.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2014-12A-13",
+      "source": "AMC 12",
+      "title": "2014 AMC 12A Problem 13",
+      "statement": "A fancy bed and breakfast inn has $5$ rooms, each with a distinctive color-coded decor. One day $5$ friends arrive to spend the night. There are no other guests that night. The friends can room in any combination they wish, but with no more than $2$ friends per room. In how many ways can the innkeeper assign the guests to the rooms?",
+      "answer": "2220",
+      "answerValue": 2220.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2014-12A-3",
+      "source": "AMC 12",
+      "title": "2014 AMC 12A Problem 3",
+      "statement": "Walking down Jane Street, Ralph passed four houses in a row, each painted a different color. He passed the orange house before the red house, and he passed the blue house before the yellow house. The blue house was not next to the yellow house. How many orderings of the colored houses are possible?",
+      "answer": "3",
+      "answerValue": 3.0,
+      "difficulty": 2,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2014-12B-12",
+      "source": "AMC 12",
+      "title": "2014 AMC 12B Problem 12",
+      "statement": "A set $S$ consists of triangles whose sides have integer lengths less than $5$, and no two elements of $S$ are congruent or similar. What is the largest number of elements that $S$ can have?",
+      "answer": "9",
+      "answerValue": 9.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2014-12B-18",
+      "source": "AMC 12",
+      "title": "2014 AMC 12B Problem 18",
+      "statement": "The numbers $1, 2, 3, 4, 5$ are to be arranged in a circle. An arrangement is bad if it is not true that for every $n$ from $1$ to $15$ one can find a subset of the numbers that appear consecutively on the circle that sum to $n$. Arrangements that differ only by a rotation or a reflection are considered the same. How many different bad arrangements are there?",
+      "answer": "2",
+      "answerValue": 2.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2014-12B-22",
+      "source": "AMC 12",
+      "title": "2014 AMC 12B Problem 22",
+      "statement": "In a small pond there are eleven lily pads in a row labeled $0$ through $10$. A frog is sitting on pad $1$. When the frog is on pad $N$, $0 < N < 10$, it will jump to pad $N-1$ with probability $\\tfrac{N}{10}$ and to pad $N+1$ with probability $1 - \\tfrac{N}{10}$. Each jump is independent of the previous jumps. If the frog reaches pad $0$ it will be eaten by a patiently waiting snake. If the frog reaches pad $10$ it will exit the pond, never to return. What is the probability that the frog will escape being eaten by the snake?",
+      "answer": "63/146",
+      "answerValue": 0.431507,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2015-12A-17",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 17",
+      "statement": "Eight people are sitting around a circular table, each holding a fair coin. All eight people flip their coins and those who flip heads stand while those who flip tails remain seated. What is the probability that no two adjacent people will stand?",
+      "answer": "47/256",
+      "answerValue": 0.183594,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2015-12A-22",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 22",
+      "statement": "For each positive integer $n$, let $S(n)$ be the number of sequences of length $n$ consisting solely of the letters $A$ and $B$, with no more than three $A$s in a row and no more than three $B$s in a row. What is the remainder when $S(2015)$ is divided by $12$?",
+      "answer": "8",
+      "answerValue": 8.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2015-12A-23",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 23",
+      "statement": "Let $S$ be a square of side length $1$. Two points are chosen independently at random on the sides of $S$. The probability that the straight-line distance between the points is at least $\\tfrac{1}{2}$ is $\\tfrac{a-b\\pi}{c}$, where $a$, $b$, and $c$ are positive integers and $\\gcd(a,b,c)=1$. What is $a+b+c$?",
+      "answer": "59",
+      "answerValue": 59.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2015-12A-24",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 24",
+      "statement": "Rational numbers $a$ and $b$ are chosen at random among all rational numbers in the interval $[0,2)$ that can be written as fractions $\\tfrac{n}{d}$ where $n$ and $d$ are integers with $1 \\le d \\le 5$. What is the probability that $(\\cos(a\\pi) + i\\sin(b\\pi))^4$ is a real number?",
+      "answer": "6/25",
+      "answerValue": 0.24,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2015-12A-9",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 9",
+      "statement": "A box contains $2$ red marbles, $2$ green marbles, and $2$ yellow marbles. Carol takes $2$ marbles from the box at random; then Claudia takes $2$ of the remaining marbles at random; and then Cheryl takes the last $2$ marbles. What is the probability that Cheryl gets $2$ marbles of the same color?",
+      "answer": "1/5",
+      "answerValue": 0.2,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2015-12B-10",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 10",
+      "statement": "How many noncongruent integer-sided triangles with positive area and perimeter less than $15$ are neither equilateral, isosceles, nor right triangles?",
+      "answer": "5",
+      "answerValue": 5.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2015-12B-15",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 15",
+      "statement": "At Rachelle's school an A counts $4$ points, a B $3$ points, a C $2$ points, and a D $1$ point. Her GPA on the four classes she is taking is computed as the total sum of points divided by $4$. She is certain that she will get As in both Mathematics and Science, and at least a C in each of English and History. She thinks she has a $\\tfrac{1}{6}$ chance of getting an A in English, and a $\\tfrac{1}{4}$ chance of getting a B. In History, she has a $\\tfrac{1}{4}$ chance of getting an A, and a $\\tfrac{1}{3}$ chance of getting a B, independently of what she gets in English. What is the probability that Rachelle will get a GPA of at least $3.5$?",
+      "answer": "11/24",
+      "answerValue": 0.458333,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2015-12B-17",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 17",
+      "statement": "An unfair coin lands on heads with a probability of $\\tfrac{1}{4}$. When tossed $n$ times, the probability of exactly two heads is the same as the probability of exactly three heads. What is the value of $n$?",
+      "answer": "11",
+      "answerValue": 11.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2015-12B-22",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 22",
+      "statement": "Six chairs are evenly spaced around a circular table. One person is seated in each chair. Each person gets up and sits down in a chair that is not the same chair and is not adjacent to the chair he or she originally occupied, so that again one person is seated in each chair. In how many ways can this be done?",
+      "answer": "20",
+      "answerValue": 20.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2015-12B-23",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 23",
+      "statement": "A rectangular box measures $a \\times b \\times c$, where $a$, $b$, and $c$ are integers and $1 \\le a \\le b \\le c$. The volume and the surface area of the box are numerically equal. How many ordered triples $(a,b,c)$ are possible?",
+      "answer": "10",
+      "answerValue": 10.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2015-12B-9",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 9",
+      "statement": "Larry and Julius are playing a game, taking turns throwing a ball at a bottle sitting on a ledge. Larry throws first. The winner is the first person to knock the bottle off the ledge. At each turn the probability that a player knocks the bottle off the ledge is $\\tfrac{1}{2}$, independently of what has happened before. What is the probability that Larry wins the game?",
+      "answer": "2/3",
+      "answerValue": 0.666667,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2016-12B-11",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 11",
+      "statement": "How many squares whose sides are parallel to the axes and whose vertices have coordinates that are integers lie entirely within the region bounded by the line $y = \\pi x$, the line $y = -0.1$, and the line $x = 5.1$?",
+      "answer": "50",
+      "answerValue": 50.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2016-12B-16",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 16",
+      "statement": "In how many ways can $345$ be written as the sum of an increasing sequence of two or more consecutive positive integers?",
+      "answer": "7",
+      "answerValue": 7.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2016-12B-19",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 19",
+      "statement": "Tom, Dick, and Harry are playing a game. Starting at the same time, each of them flips a fair coin repeatedly until he gets his first head, at which point he stops. What is the probability that all three flip their coins the same number of times?",
+      "answer": "1/7",
+      "answerValue": 0.142857,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2016-12B-20",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 20",
+      "statement": "A set of teams held a round-robin tournament in which every team played every other team exactly once. Every team won $10$ games and lost $10$ games; there were no ties. How many sets of three teams $\\{A, B, C\\}$ were there in which $A$ beat $B$, $B$ beat $C$, and $C$ beat $A$?",
+      "answer": "385",
+      "answerValue": 385.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2016-12B-24",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 24",
+      "statement": "There are exactly $77{,}000$ ordered quadruples $(a, b, c, d)$ such that $\\gcd(a, b, c, d) = 77$ and $\\text{lcm}(a, b, c, d) = n$. What is the smallest possible value of $n$?",
+      "answer": "27720",
+      "answerValue": 27720.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2017-12A-10",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 10",
+      "statement": "Chloé chooses a real number uniformly at random from the interval $[0, 2017]$. Independently, Laurent chooses a real number uniformly at random from the interval $[0, 4034]$. What is the probability that Laurent's number is greater than Chloé's number?",
+      "answer": "3/4",
+      "answerValue": 0.75,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2017-12A-14",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 14",
+      "statement": "Alice refuses to sit next to either Bob or Carla. Derek refuses to sit next to Eric. How many ways are there for the five of them to sit in a row of 5 chairs under these conditions?",
+      "answer": "28",
+      "answerValue": 28.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2017-12A-17",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 17",
+      "statement": "There are 24 different complex numbers $z$ such that $z^{24} = 1$. For how many of these is $z^6$ a real number?",
+      "answer": "12",
+      "answerValue": 12.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2017-12A-20",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 20",
+      "statement": "How many ordered pairs $(a, b)$ such that $a$ is a positive real number and $b$ is an integer between $2$ and $200$, inclusive, satisfy the equation $(\\log_b a)^{2017} = \\log_b\\left(a^{2017}\\right)$?",
+      "answer": "597",
+      "answerValue": 597.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2017-12A-22",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 22",
+      "statement": "A square is drawn in the Cartesian coordinate plane with vertices at $(2, 2)$, $(-2, 2)$, $(-2, -2)$, and $(2, -2)$. A particle starts at $(0, 0)$. Every second it moves with equal probability to one of the eight lattice points (points with integer coordinates) closest to its current position, independently of its previous moves. In other words, the probability is $\\tfrac{1}{8}$ that the particle will move from $(x, y)$ to each of $(x, y+1)$, $(x+1, y+1)$, $(x+1, y)$, $(x+1, y-1)$, $(x, y-1)$, $(x-1, y-1)$, $(x-1, y)$, or $(x-1, y+1)$. The particle will eventually hit the square for the first time, either at one of the 4 corners of the square or at one of the 12 lattice points in the interior of one of the sides of the square. The probability that it will hit at a corner rather than at an interior point of a side is $\\tfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. What is $m + n$?",
+      "answer": "39",
+      "answerValue": 39.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2017-12A-25",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 25",
+      "statement": "The vertices $V$ of a centrally symmetric hexagon in the complex plane are given by \\[V = \\left\\{ \\sqrt{2}\\,i,\\ -\\sqrt{2}\\,i,\\ \\frac{1}{\\sqrt{8}}(1+i),\\ \\frac{1}{\\sqrt{8}}(-1+i),\\ \\frac{1}{\\sqrt{8}}(1-i),\\ \\frac{1}{\\sqrt{8}}(-1-i) \\right\\}.\\] For each $j$, $1 \\le j \\le 12$, an element $z_j$ is chosen from $V$ at random, independently of the other choices. Let $P = \\prod_{j=1}^{12} z_j$ be the product of the 12 numbers selected. What is the probability that $P = -1$?",
+      "answer": "220/59049",
+      "answerValue": 0.003727,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2017-12A-5",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 5",
+      "statement": "At a gathering of 30 people, there are 20 people who all know each other and 10 people who know no one. People who know each other hug, and people who do not know each other shake hands. How many handshakes occur?",
+      "answer": "245",
+      "answerValue": 245.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2017-12A-6",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 6",
+      "statement": "Joy has 30 thin rods, one each of every integer length from 1 cm through 30 cm. She places the rods with lengths 3 cm, 7 cm, and 15 cm on a table. She then wants to choose a fourth rod that she can put with these three to form a quadrilateral with positive area. How many of the remaining rods can she choose as the fourth rod?",
+      "answer": "17",
+      "answerValue": 17.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2017-12B-11",
+      "source": "AMC 12",
+      "title": "2017 AMC 12B Problem 11",
+      "statement": "Call a positive integer $\\textit{monotonous}$ if it is a one-digit number or its digits, when read from left to right, form either a strictly increasing or a strictly decreasing sequence. For example, $3$, $23578$, and $987620$ are monotonous, but $88$, $7434$, and $23557$ are not. How many monotonous positive integers are there?",
+      "answer": "1524",
+      "answerValue": 1524.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2017-12B-16",
+      "source": "AMC 12",
+      "title": "2017 AMC 12B Problem 16",
+      "statement": "The number $21! = 51{,}090{,}942{,}171{,}709{,}440{,}000$ has over $60{,}000$ positive integer divisors. One of them is chosen at random. What is the probability that it is odd?",
+      "answer": "1/19",
+      "answerValue": 0.052632,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2017-12B-20",
+      "source": "AMC 12",
+      "title": "2017 AMC 12B Problem 20",
+      "statement": "Real numbers $x$ and $y$ are chosen independently and uniformly at random from the interval $(0, 1)$. What is the probability that $\\lfloor \\log_2 x \\rfloor = \\lfloor \\log_2 y \\rfloor$, where $\\lfloor r \\rfloor$ denotes the greatest integer less than or equal to the real number $r$?",
+      "answer": "1/3",
+      "answerValue": 0.333333,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2017-12B-22",
+      "source": "AMC 12",
+      "title": "2017 AMC 12B Problem 22",
+      "statement": "Abby, Bernardo, Carl, and Debra play a game in which each of them starts with four coins. The game consists of four rounds. In each round, four balls are placed in an urn---one green, one red, and two white. The players each draw a ball at random without replacement. Whoever gets the green ball gives one coin to whoever gets the red ball. What is the probability that, at the end of the fourth round, each of the players has four coins?",
+      "answer": "5/192",
+      "answerValue": 0.026042,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2017-12B-25",
+      "source": "AMC 12",
+      "title": "2017 AMC 12B Problem 25",
+      "statement": "A set of $n$ people participate in an online video basketball tournament. Each person may be a member of any number of $5$-player teams, but no two teams may have exactly the same $5$ members. The site statistics show a curious fact: The average, over all subsets of size $9$ of the set of $n$ participants, of the number of complete teams whose members are among those $9$ people is equal to the reciprocal of the average, over all subsets of size $8$ of the set of $n$ participants, of the number of complete teams whose members are among those $8$ people. How many values $n$, $9 \\le n \\le 2017$, can be the number of participants?",
+      "answer": "557",
+      "answerValue": 557.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2018-12A-13",
+      "source": "AMC 12",
+      "title": "2018 AMC 12A Problem 13",
+      "statement": "How many nonnegative integers can be written in the form \\[a_7\\cdot 3^7 + a_6\\cdot 3^6 + a_5\\cdot 3^5 + a_4\\cdot 3^4 + a_3\\cdot 3^3 + a_2\\cdot 3^2 + a_1\\cdot 3^1 + a_0\\cdot 3^0,\\] where $a_i \\in \\{-1, 0, 1\\}$ for $0 \\le i \\le 7$?",
+      "answer": "3281",
+      "answerValue": 3281.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2018-12A-15",
+      "source": "AMC 12",
+      "title": "2018 AMC 12A Problem 15",
+      "statement": "A scanning code consists of a $7 \\times 7$ grid of squares, with some of its squares colored black and the rest colored white. There must be at least one square of each color in this grid of 49 squares. A scanning code is called $\\textit{symmetric}$ if its look does not change when the entire square is rotated by a multiple of $90^\\circ$ counterclockwise around its center, nor when it is reflected across a line joining opposite corners or a line joining midpoints of opposite sides. What is the total number of possible symmetric scanning codes?",
+      "answer": "1022",
+      "answerValue": 1022.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2018-12A-24",
+      "source": "AMC 12",
+      "title": "2018 AMC 12A Problem 24",
+      "statement": "Alice, Bob, and Carol play a game in which each of them chooses a real number between 0 and 1. The winner of the game is the one whose number is between the numbers chosen by the other two players. Alice announces that she will choose her number uniformly at random from all the numbers between 0 and 1, and Bob announces that he will choose his number uniformly at random from all the numbers between $\\tfrac{1}{2}$ and $\\tfrac{2}{3}$. Armed with this information, what number should Carol choose to maximize her chance of winning?",
+      "answer": "13/24",
+      "answerValue": 0.541667,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2018-12A-3",
+      "source": "AMC 12",
+      "title": "2018 AMC 12A Problem 3",
+      "statement": "How many ways can a student schedule 3 mathematics courses -- algebra, geometry, and number theory -- in a 6-period day if no two mathematics courses can be taken in consecutive periods? (What courses the student takes during the other 3 periods is of no concern here.)",
+      "answer": "24",
+      "answerValue": 24.0,
+      "difficulty": 2,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2019-12A-13",
+      "source": "AMC 12",
+      "title": "2019 AMC 12A Problem 13",
+      "statement": "How many ways are there to paint each of the integers $2, 3, \\ldots, 9$ either red, green, or blue so that each number has a different color from each of its proper divisors?",
+      "answer": "432",
+      "answerValue": 432.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2019-12A-16",
+      "source": "AMC 12",
+      "title": "2019 AMC 12A Problem 16",
+      "statement": "The numbers $1, 2, \\ldots, 9$ are randomly placed into the $9$ squares of a $3 \\times 3$ grid. Each square gets one number, and each of the numbers is used once. What is the probability that the sum of the numbers in each row and each column is odd?",
+      "answer": "1/14",
+      "answerValue": 0.071429,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2019-12A-20",
+      "source": "AMC 12",
+      "title": "2019 AMC 12A Problem 20",
+      "statement": "Real numbers between $0$ and $1$, inclusive, are chosen in the following manner. A fair coin is flipped. If it lands heads, then it is flipped again and the chosen number is $0$ if the second flip is heads and $1$ if the second flip is tails. On the other hand, if the first coin flip is tails, then the number is chosen uniformly at random from the closed interval $[0,1]$. Two random numbers $x$ and $y$ are chosen independently in this manner. What is the probability that $|x-y| > \\tfrac{1}{2}$?",
+      "answer": "7/16",
+      "answerValue": 0.4375,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2019-12A-3",
+      "source": "AMC 12",
+      "title": "2019 AMC 12A Problem 3",
+      "statement": "A box contains $28$ red balls, $20$ green balls, $19$ yellow balls, $13$ blue balls, $11$ white balls, and $9$ black balls. What is the minimum number of balls that must be drawn from the box without replacement to guarantee that at least $15$ balls of a single color will be drawn?",
+      "answer": "76",
+      "answerValue": 76.0,
+      "difficulty": 2,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2019-12A-8",
+      "source": "AMC 12",
+      "title": "2019 AMC 12A Problem 8",
+      "statement": "For a set of four distinct lines in a plane, there are exactly $N$ distinct points that lie on two or more of the lines. What is the sum of all possible values of $N$?",
+      "answer": "19",
+      "answerValue": 19.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2019-12B-11",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 11",
+      "statement": "How many unordered pairs of edges of a given cube determine a plane?",
+      "answer": "42",
+      "answerValue": 42.0,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2019-12B-13",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 13",
+      "statement": "A red ball and a green ball are randomly and independently tossed into bins numbered with the positive integers so that for each ball, the probability that it is tossed into bin $k$ is $2^{-k}$ for $k = 1, 2, 3, \\ldots$. What is the probability that the red ball is tossed into a higher-numbered bin than the green ball?",
+      "answer": "1/3",
+      "answerValue": 0.333333,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2019-12B-14",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 14",
+      "statement": "Let $S$ be the set of all positive integer divisors of $100{,}000$. How many numbers are the product of two distinct elements of $S$?",
+      "answer": "117",
+      "answerValue": 117.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2019-12B-16",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 16",
+      "statement": "There are lily pads in a row numbered $0$ to $11$, in that order. There are predators on lily pads $3$ and $6$, and a morsel of food on lily pad $10$. Fiona the frog starts on pad $0$, and from any given lily pad, has a $\\frac{1}{2}$ chance to hop to the next pad, and an equal chance to jump $2$ pads. What is the probability that Fiona reaches pad $10$ without landing on either pad $3$ or pad $6$?",
+      "answer": "15/256",
+      "answerValue": 0.058594,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2019-12B-19",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 19",
+      "statement": "Raashan, Sylvia, and Ted play the following game. Each starts with 1 dollar. A bell rings every $15$ seconds, at which time each of the players who currently have money simultaneously chooses one of the other two players independently and at random and gives 1 dollar to that player. What is the probability that after the bell has rung $2019$ times, each player will have 1 dollar? (For example, Raashan and Ted may each decide to give 1 dollar to Sylvia, and Sylvia may decide to give her dollar to Ted, at which point Raashan will have 0 dollars, Sylvia will have 2 dollars, and Ted will have 1 dollar.)",
+      "answer": "1/4",
+      "answerValue": 0.25,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2019-12B-23",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 23",
+      "statement": "How many sequences of $0$s and $1$s of length $19$ are there that begin with a $0$, end with a $0$, contain no two consecutive $0$s, and contain no three consecutive $1$s?",
+      "answer": "65",
+      "answerValue": 65.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12A-11",
+      "source": "AMC 12",
+      "title": "2020 AMC 12A Problem 11",
+      "statement": "A frog sitting at the point $(1, 2)$ begins a sequence of jumps, where each jump is parallel to one of the coordinate axes and has length $1$, and the direction of each jump (up, down, right, or left) is chosen independently at random. The sequence ends when the frog reaches a side of the square with vertices $(0,0), (0,4), (4,4),$ and $(4,0)$. What is the probability that the sequence of jumps ends on a vertical side of the square?",
+      "answer": "5/8",
+      "answerValue": 0.625,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2020-12A-16",
+      "source": "AMC 12",
+      "title": "2020 AMC 12A Problem 16",
+      "statement": "A point is chosen at random within the square in the coordinate plane whose vertices are $(0, 0), (2020, 0), (2020, 2020),$ and $(0, 2020)$. The probability that the point is within $d$ units of a lattice point is $\\frac{1}{2}$. (A point $(x, y)$ is a lattice point if $x$ and $y$ are both integers.) What is $d$ to the nearest tenth?",
+      "answer": "0.4",
+      "answerValue": 0.4,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2020-12A-20",
+      "source": "AMC 12",
+      "title": "2020 AMC 12A Problem 20",
+      "statement": "Let $T$ be the triangle in the coordinate plane with vertices $(0,0), (4,0),$ and $(0,3)$. Consider the following five isometries (rigid transformations) of the plane: rotations of $90^\\circ, 180^\\circ,$ and $270^\\circ$ counterclockwise around the origin, reflection across the $x$-axis, and reflection across the $y$-axis. How many of the $125$ sequences of three of these transformations (not necessarily distinct) will return $T$ to its original position? (For example, a $180^\\circ$ rotation, followed by a reflection across the $x$-axis, followed by a reflection across the $y$-axis will return $T$ to its original position, but a $90^\\circ$ rotation, followed by a reflection across the $x$-axis, followed by another reflection across the $x$-axis will not return $T$ to its original position.)",
+      "answer": "12",
+      "answerValue": 12.0,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12A-23",
+      "source": "AMC 12",
+      "title": "2020 AMC 12A Problem 23",
+      "statement": "Jason rolls three fair standard six-sided dice. Then he looks at the rolls and chooses a subset of the dice (possibly empty, possibly all three dice) to reroll. After rerolling, he wins if and only if the sum of the numbers face up on the three dice is exactly $7$. Jason always plays to optimize his chances of winning. What is the probability that he chooses to reroll exactly two of the dice?",
+      "answer": "7/36",
+      "answerValue": 0.194444,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12A-4",
+      "source": "AMC 12",
+      "title": "2020 AMC 12A Problem 4",
+      "statement": "How many $4$-digit positive integers (that is, integers between $1000$ and $9999$, inclusive) having only even digits are divisible by $5$?",
+      "answer": "100",
+      "answerValue": 100.0,
+      "difficulty": 2,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2020-12B-15",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 15",
+      "statement": "There are $10$ people standing equally spaced around a circle. Each person knows exactly $3$ of the other $9$ people: the $2$ people standing next to her or him, as well as the person directly across the circle. How many ways are there for the $10$ people to split up into $5$ pairs so that the members of each pair know each other?",
+      "answer": "13",
+      "answerValue": 13.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2020-12B-16",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 16",
+      "statement": "An urn contains one red ball and one blue ball. A box of extra red and blue balls lies nearby. George performs the following operation four times: he draws a ball from the urn at random and then takes a ball of the same color from the box and returns those two matching balls to the urn. After the four iterations the urn contains six balls. What is the probability that the urn contains three balls of each color?",
+      "answer": "1/5",
+      "answerValue": 0.2,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2020-12B-19",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 19",
+      "statement": "Square $ABCD$ in the coordinate plane has vertices at the points $A(1,1), B(-1,1), C(-1,-1),$ and $D(1,-1)$. Consider the following four transformations: $L$, a rotation of $90^\\circ$ counterclockwise around the origin; $R$, a rotation of $90^\\circ$ clockwise around the origin; $H$, a reflection across the $x$-axis; and $V$, a reflection across the $y$-axis. Each of these transformations maps the square onto itself, but the positions of the labeled vertices will change. For example, applying $R$ and then $V$ would send the vertex $A$ at $(1,1)$ to $(-1,-1)$ and would send the vertex $B$ at $(-1,1)$ to itself. How many sequences of $20$ transformations chosen from $\\{L, R, H, V\\}$ will send all of the labeled vertices back to their original positions? (For example, $R, R, V, H$ is one sequence of $4$ transformations that will send the vertices back to their original positions.)",
+      "answer": "274877906944",
+      "answerValue": 274877906944.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12B-20",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 20",
+      "statement": "Two different cubes of the same size are to be painted, with the color of each face being chosen independently and at random to be either black or white. What is the probability that after they are painted, the cubes can be rotated to be identical in appearance?",
+      "answer": "147/1024",
+      "answerValue": 0.143555,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12B-24",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 24",
+      "statement": "Let $D(n)$ denote the number of ways of writing the positive integer $n$ as a product $n = f_1 \\cdot f_2 \\cdots f_k$, where $k \\geq 1$, the $f_i$ are integers strictly greater than $1$, and the order in which the factors are listed matters (that is, two representations that differ only in the order of the factors are counted as distinct). For example, the number $6$ can be written as $6$, $2 \\cdot 3$, and $3 \\cdot 2$, so $D(6) = 3$. What is $D(96)$?",
+      "answer": "112",
+      "answerValue": 112.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12B-25",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 25",
+      "statement": "For each real number $a$ with $0 \\leq a \\leq 1$, let numbers $x$ and $y$ be chosen independently at random from the intervals $[0, a]$ and $[0, 1]$, respectively, and let $P(a)$ be the probability that $\\sin^2(\\pi x) + \\sin^2(\\pi y) > 1$. What is the maximum value of $P(a)$?",
+      "answer": "0.5858",
+      "answerValue": 0.585786,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2020-12B-8",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 8",
+      "statement": "How many ordered pairs of integers $(x, y)$ satisfy the equation $x^{2020} + y^2 = 2y$?",
+      "answer": "4",
+      "answerValue": 4.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2021-12A-15",
+      "source": "AMC 12",
+      "title": "2021 AMC 12A Problem 15",
+      "statement": "A choir director must select a group of singers from among his $6$ tenors and $8$ basses. The only requirements are that the difference between the number of tenors and basses must be a multiple of $4$, and the group must have at least one singer. Let $N$ be the number of groups that can be selected. What is the remainder when $N$ is divided by $100$?",
+      "answer": "95",
+      "answerValue": 95.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2021-12A-23",
+      "source": "AMC 12",
+      "title": "2021 AMC 12A Problem 23",
+      "statement": "Frieda the frog begins a sequence of hops on a $3 \\times 3$ grid of squares, moving one square on each hop and choosing at random the direction of each hop: up, down, left, or right. She does not hop diagonally. When the direction of a hop would take Frieda off the grid, she \"wraps around\" and jumps to the opposite edge. For example, if Frieda begins in the center square and makes two hops \"up\", the first hop would place her in the top row middle square, and the second hop would cause Frieda to jump to the opposite edge, landing in the bottom row middle square. Suppose Frieda starts from the center square, makes at most four hops at random, and stops hopping if she lands on a corner square. What is the probability that she reaches a corner square on one of the four hops?",
+      "answer": "25/32",
+      "answerValue": 0.78125,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2021-12A-6",
+      "source": "AMC 12",
+      "title": "2021 AMC 12A Problem 6",
+      "statement": "A deck of cards has only red cards and black cards. The probability of a randomly chosen card being red is $\\frac{1}{3}$. When $4$ black cards are added to the deck, the probability of choosing red becomes $\\frac{1}{4}$. How many cards were in the deck originally?",
+      "answer": "12",
+      "answerValue": 12.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2021-12B-19",
+      "source": "AMC 12",
+      "title": "2021 AMC 12B Problem 19",
+      "statement": "Two fair dice, each with at least $6$ faces, are rolled. On each face of each die is printed a distinct integer from $1$ to the number of faces on that die, inclusive. The probability of rolling a sum of $7$ is $\\frac{3}{4}$ of the probability of rolling a sum of $10$, and the probability of rolling a sum of $12$ is $\\frac{1}{12}$. What is the least possible number of faces on the two dice combined?",
+      "answer": "17",
+      "answerValue": 17.0,
+      "difficulty": 7,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2021-12B-23",
+      "source": "AMC 12",
+      "title": "2021 AMC 12B Problem 23",
+      "statement": "Three balls are randomly and independently tossed into bins numbered with the positive integers so that for each ball, the probability it is tossed into bin $i$ is $2^{-i}$ for $i=1,2,3,\\ldots$. More than one ball is allowed in each bin. The probability that the balls end up evenly spaced in distinct bins is $\\frac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. (For example, the balls are evenly spaced if they are tossed into bins $3$, $17$, and $10$.) What is $p+q$?",
+      "answer": "55",
+      "answerValue": 55.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2023-12A-17",
+      "source": "AMC 12",
+      "title": "2023 AMC 12A Problem 17",
+      "statement": "Flora the frog starts at $0$ on the number line and makes a sequence of jumps to the right. In any one jump, independent of previous jumps, Flora leaps a positive integer distance $m$ with probability $\\frac{1}{2^m}$. What is the probability that Flora will eventually land at $10$?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2023-12A-21",
+      "source": "AMC 12",
+      "title": "2023 AMC 12A Problem 21",
+      "statement": "If $A$ and $B$ are vertices of a polyhedron, define the distance $d(A,B)$ to be the minimum number of edges of the polyhedron one must traverse in order to connect $A$ and $B$. For example, if $\\overline{AB}$ is an edge of the polyhedron, then $d(A,B)=1$, but if $\\overline{AC}$ and $\\overline{CB}$ are edges and $\\overline{AB}$ is not an edge, then $d(A,B)=2$. Let $Q$, $R$, and $S$ be randomly chosen distinct vertices of a regular icosahedron (regular polyhedron made up of $20$ equilateral triangles). What is the probability that $d(Q,R) > d(R,S)$?",
+      "answer": "7/22",
+      "answerValue": 0.318182,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2023-12A-24",
+      "source": "AMC 12",
+      "title": "2023 AMC 12A Problem 24",
+      "statement": "Let $K$ be the number of sequences $A_1, A_2, \\ldots, A_n$ such that $n$ is a positive integer less than or equal to $10$, each $A_i$ is a subset of $\\{1,2,3,\\ldots,10\\}$, and $A_{i-1}$ is a subset of $A_i$ for each $i$ between $2$ and $n$, inclusive. For example, $\\{\\}, \\{5,7\\}, \\{2,5,7\\}, \\{2,5,7\\}, \\{2,5,6,7,9\\}$ is one such sequence, with $n=5$. What is the remainder when $K$ is divided by $10$?",
+      "answer": "5",
+      "answerValue": 5.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2023-12B-14",
+      "source": "AMC 12",
+      "title": "2023 AMC 12B Problem 14",
+      "statement": "For how many ordered pairs $(a,b)$ of integers does the polynomial $x^3 + ax^2 + bx + 6$ have $3$ distinct integer roots?",
+      "answer": "5",
+      "answerValue": 5.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2023-12B-20",
+      "source": "AMC 12",
+      "title": "2023 AMC 12B Problem 20",
+      "statement": "Cyrus the frog jumps $2$ units in a direction, then $2$ more in another direction. What is the probability that he lands less than $1$ unit away from his starting position?",
+      "answer": "0.161",
+      "answerValue": 0.160861,
+      "difficulty": 8,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2023-12B-23",
+      "source": "AMC 12",
+      "title": "2023 AMC 12B Problem 23",
+      "statement": "When $n$ standard six-sided dice are rolled, the product of the numbers rolled can be any of $936$ possible values. What is $n$?",
+      "answer": "11",
+      "answerValue": 11.0,
+      "difficulty": 9,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2023-12B-8",
+      "source": "AMC 12",
+      "title": "2023 AMC 12B Problem 8",
+      "statement": "How many nonempty subsets $B$ of $\\{0, 1, 2, 3, \\ldots, 12\\}$ have the property that the number of elements in $B$ is equal to the least element of $B$? For example, $B = \\{4, 6, 8, 11\\}$ satisfies the condition.",
+      "answer": "144",
+      "answerValue": 144.0,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "amc-2024-12A-16",
+      "source": "AMC 12",
+      "title": "2024 AMC 12A Problem 16",
+      "statement": "A set of $12$ tokens---$3$ red, $2$ white, $1$ blue, and $6$ black---is to be distributed at random to $3$ game players, $4$ tokens per player. The probability that some player gets all the red tokens, another player gets all the white tokens, and the remaining player gets the blue token can be written as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. What is $m+n$?",
+      "answer": "389",
+      "answerValue": 389.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2024-12A-25",
+      "source": "AMC 12",
+      "title": "2024 AMC 12A Problem 25",
+      "statement": "A graph is symmetric about a line if the graph remains unchanged after reflection in that line. For how many quadruples of integers $(a,b,c,d)$, where $|a|,|b|,|c|,|d| \\le 5$ and $c$ and $d$ are not both $0$, is the graph of $y = \\frac{ax+b}{cx+d}$ symmetric about the line $y=x$?",
+      "answer": "1292",
+      "answerValue": 1292.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2024-12B-17",
+      "source": "AMC 12",
+      "title": "2024 AMC 12B Problem 17",
+      "statement": "Integers $a$ and $b$ are randomly chosen without replacement from the set of integers with absolute value not exceeding $10$. What is the probability that the polynomial $x^3 + ax^2 + bx + 6$ has $3$ distinct integer roots?",
+      "answer": "1/105",
+      "answerValue": 0.009524,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "amc-2024-12B-24",
+      "source": "AMC 12",
+      "title": "2024 AMC 12B Problem 24",
+      "statement": "What is the number of ordered triples $(a,b,c)$ of positive integers, with $a \\le b \\le c \\le 9$, such that there exists a (non-degenerate) triangle $\\triangle ABC$ with an integer inradius for which $a$, $b$, and $c$ are the lengths of the altitudes from $A$ to $\\overline{BC}$, $B$ to $\\overline{AC}$, and $C$ to $\\overline{AB}$, respectively? (Recall that the inradius of a triangle is the radius of the largest possible circle that can be inscribed in the triangle.)",
+      "answer": "3",
+      "answerValue": 3.0,
+      "difficulty": 10,
+      "tier": "hard"
+    },
+    {
+      "id": "amc-2024-12B-25",
+      "source": "AMC 12",
+      "title": "2024 AMC 12B Problem 25",
+      "statement": "Pablo will decorate each of $6$ identical white balls with either a striped or a dotted pattern, using either red or blue paint. He will decide on the color and pattern for each ball by flipping a fair coin for each of the $12$ decisions he must make. After the paint dries, he will place the $6$ balls in an urn. Frida will randomly select one ball from the urn and note its color and pattern. The events ``the ball Frida selects is red'' and ``the ball Frida selects is striped'' may or may not be independent, depending on the outcome of Pablo's coin flips. The probability that these two events are independent can be written as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. What is $m$? (Recall that two events $A$ and $B$ are independent if $P(A \\text{ and } B) = P(A) \\cdot P(B)$.)",
+      "answer": "243",
+      "answerValue": 243.0,
+      "difficulty": 10,
+      "tier": "hard"
+    }
+  ]
+}
