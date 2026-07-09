@@ -259,3 +259,38 @@ html, body {
 .chart-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
 .chart-legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
 .chart-legend b { font-weight: bold; }
+
+/* ---------------- Fastest / slowest operations ---------------- */
+.ops-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 0 auto 16px;
+  max-width: 620px;
+}
+.ops-name { font-size: 15px; font-weight: bold; margin-bottom: 10px; }
+.ops-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 460px) { .ops-cols { grid-template-columns: 1fr; } }
+.ops-h {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-bottom: 6px;
+}
+.ops-list { list-style: none; margin: 0; padding: 0; }
+.ops-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px solid #f2f2f2;
+  font-size: 14px;
+}
+.ops-list .op-p { font-variant-numeric: tabular-nums; }
+.ops-list .op-t { color: #06c; font-variant-numeric: tabular-nums; }
+.ops-list .op-empty { color: #aaa; justify-content: center; }

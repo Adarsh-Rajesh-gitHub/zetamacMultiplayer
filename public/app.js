@@ -273,10 +273,61 @@ function raceChartHTML(players, duration) {
     </div>`;
 }
 
+// Per-operation solve time = gap between consecutive correct answers.
+function opDurations(events) {
+  const list = (Array.isArray(events) ? events : [])
+    .map((e) => ({ p: e.p || '', t: Number(e.t) || 0 }))
+    .filter((e) => Number.isFinite(e.t) && e.t >= 0)
+    .sort((a, b) => a.t - b.t);
+  let prev = 0;
+  return list.map((e) => {
+    const dur = Math.max(0, e.t - prev);
+    prev = e.t;
+    return { p: e.p, dur };
+  });
+}
+
+function opListHTML(items) {
+  if (!items.length) return '<li class="op-empty">—</li>';
+  return items.map((o) =>
+    `<li><span class="op-p">${escapeHtml(o.p)}</span><span class="op-t">${o.dur.toFixed(2)}s</span></li>`
+  ).join('');
+}
+
+// One player's fastest-5 / slowest-5 operations.
+function playerOpsHTML(pl) {
+  const ops = opDurations(pl.events);
+  const byDur = [...ops].sort((a, b) => a.dur - b.dur);
+  const fastest = byDur.slice(0, 5);
+  const slowest = byDur.slice(-5).reverse();
+  const empty = ops.length === 0
+    ? '<p class="hint" style="text-align:center">No answers recorded.</p>' : '';
+  return `
+    <div class="ops-card">
+      <div class="ops-name">${escapeHtml(pl.name || 'Player')}</div>
+      ${empty}
+      <div class="ops-cols">
+        <div class="ops-col">
+          <div class="ops-h">5 fastest</div>
+          <ul class="ops-list">${opListHTML(fastest)}</ul>
+        </div>
+        <div class="ops-col">
+          <div class="ops-h">5 slowest</div>
+          <ul class="ops-list">${opListHTML(slowest)}</ul>
+        </div>
+      </div>
+    </div>`;
+}
+
+function opBreakdownsHTML(players) {
+  return '<h2 class="charts-title">Fastest &amp; slowest operations</h2>' +
+    players.map(playerOpsHTML).join('');
+}
+
 function renderPlayerCharts(players, duration) {
   const host = $('player-charts');
   if (!players || !players.length) { host.innerHTML = ''; return; }
-  host.innerHTML = raceChartHTML(players, duration);
+  host.innerHTML = raceChartHTML(players, duration) + opBreakdownsHTML(players);
 }
 
 // ---------------------------------------------------------------------------
