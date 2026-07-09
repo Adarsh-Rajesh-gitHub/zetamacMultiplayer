@@ -91,6 +91,20 @@ function cleanName(name) {
   return s || 'Player';
 }
 
+// Per-answer timeline for the results chart: [{ t: seconds, p: problemText }].
+function sanitizeEvents(events) {
+  if (!Array.isArray(events)) return [];
+  const out = [];
+  for (const e of events) {
+    if (!e || typeof e !== 'object') continue;
+    const t = Number(e.t);
+    if (!Number.isFinite(t) || t < 0) continue;
+    out.push({ t, p: String(e.p == null ? '' : e.p).slice(0, 24) });
+    if (out.length >= 4000) break;
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Serialization for clients
 // ---------------------------------------------------------------------------
@@ -175,7 +189,13 @@ function finalizeRace(room) {
       place = seen;
       prevScore = p.finalScore;
     }
-    return { clientId: p.clientId, name: p.name, score: p.finalScore, place };
+    return {
+      clientId: p.clientId,
+      name: p.name,
+      score: p.finalScore,
+      place,
+      events: p.events || [],
+    };
   });
 
   const n = results.length;
@@ -192,7 +212,7 @@ function finalizeRace(room) {
   });
 
   room.lastResults = results;
-  io.to(room.code).emit('race:results', { results });
+  io.to(room.code).emit('race:results', { results, duration: room.settings.duration });
   broadcastRoom(room);
 }
 
@@ -202,16 +222,19 @@ function startRace(room) {
   room.state = 'countdown';
   room.startAt = now + COUNTDOWN_MS;
   room.endAt = room.startAt + room.settings.duration * 1000;
+  room.seed = (Math.floor(Math.random() * 0xffffffff) >>> 0) || 1; // shared per race
   Object.values(room.players).forEach((p) => {
     p.liveScore = 0;
     p.finished = false;
     p.finalScore = 0;
+    p.events = [];
     p.participated = p.connected; // everyone currently in the room is a racer
   });
   io.to(room.code).emit('race:start', {
     startAt: room.startAt,
     endAt: room.endAt,
     settings: room.settings,
+    seed: room.seed,
   });
   broadcastRoom(room);
 
@@ -294,6 +317,7 @@ io.on('connection', (socket) => {
         startAt: room.startAt,
         endAt: room.endAt,
         settings: room.settings,
+        seed: room.seed,
         spectator: true,
       });
     }
@@ -333,7 +357,7 @@ io.on('connection', (socket) => {
     broadcastRoom(room);
   });
 
-  socket.on('race:finish', ({ score }) => {
+  socket.on('race:finish', ({ score, events }) => {
     const room = currentRoom();
     if (!room) return;
     const p = room.players[socket.data.clientId];
@@ -341,6 +365,7 @@ io.on('connection', (socket) => {
     p.finished = true;
     p.finalScore = Math.max(p.liveScore, Math.max(0, Math.round(Number(score) || 0)));
     p.liveScore = p.finalScore;
+    p.events = sanitizeEvents(events);
     broadcastRoom(room);
     const racers = Object.values(room.players).filter((x) => x.participated);
     if (racers.length && racers.every((x) => x.finished)) {

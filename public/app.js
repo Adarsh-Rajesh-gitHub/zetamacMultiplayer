@@ -7,7 +7,20 @@
 const $ = (id) => document.getElementById(id);
 const show = (el) => el.classList.remove('hidden');
 const hide = (el) => el.classList.add('hidden');
-const randInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+
+// Seeded RNG so every player in a room draws the identical problem sequence.
+// Defaults to Math.random for solo play (no seed).
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+let rng = Math.random;
+const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
 
 function clientId() {
   let id = localStorage.getItem('zm_client_id');
@@ -107,6 +120,9 @@ const game = {
   settings: null,
   current: null,
   endAt: 0,
+  startMs: 0,
+  duration: 120,
+  events: [],      // [{ t: secondsSinceStart, p: problemText }] for the last game
   tickTimer: null,
   onScore: null,   // callback(score)
   onEnd: null,     // callback(finalScore)
@@ -126,6 +142,7 @@ function onAnswerInput() {
   if (!Number.isFinite(val)) return;
   if (val === game.current.answer) {
     game.score += 1;
+    game.events.push({ t: (Date.now() - game.startMs) / 1000, p: game.current.text });
     $('score').textContent = game.score;
     if (game.onScore) game.onScore(game.score);
     newProblem();
@@ -138,12 +155,17 @@ function gameTick() {
   if (remaining <= 0) endGame();
 }
 
-function startGameEngine(settings, endAt) {
+function startGameEngine(settings, endAt, seed) {
   game.active = true;
   game.score = 0;
   game.settings = settings;
   game.ops = buildOps(settings);
   game.endAt = endAt;
+  game.duration = settings.duration;
+  game.startMs = Date.now();
+  game.events = [];
+  // Same seed across a room => identical problem sequence for everyone.
+  rng = (seed == null) ? Math.random : mulberry32(seed >>> 0);
   $('score').textContent = '0';
   $('time-left').textContent = Math.ceil((endAt - Date.now()) / 1000);
   newProblem();
@@ -162,6 +184,100 @@ function endGame() {
 }
 
 $('answer').addEventListener('input', onAnswerInput);
+
+// ---------------------------------------------------------------------------
+// Results chart: cumulative score over time, all players overlaid on one graph
+// (like points scored over the course of a game).
+// ---------------------------------------------------------------------------
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function niceMax(v) {
+  if (v <= 5) return 5;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  const n = v / p;
+  const m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+  return m * p;
+}
+
+const CHART_COLORS = ['#06c', '#2ca02c', '#d62728', '#9467bd', '#ff7f0e', '#0899a5', '#e377c2', '#8c564b'];
+
+// Build a single overlaid line chart: each player's running score vs. time.
+function raceChartHTML(players, duration) {
+  duration = Math.max(1, Number(duration) || 120);
+
+  const lines = players.map((pl, idx) => {
+    const times = (Array.isArray(pl.events) ? pl.events : [])
+      .map((e) => Number(e.t) || 0)
+      .filter((t) => t >= 0 && t <= duration)
+      .sort((a, b) => a - b);
+    // running score: (0,0) then step up by 1 at each answer time, held to the end
+    const pts = [[0, 0]];
+    times.forEach((t, i) => pts.push([t, i + 1]));
+    const finalScore = Number(pl.score);
+    const endY = Number.isFinite(finalScore) ? finalScore : times.length;
+    pts.push([duration, endY]);
+    return {
+      name: pl.name || 'Player',
+      score: endY,
+      color: CHART_COLORS[idx % CHART_COLORS.length],
+      pts,
+    };
+  });
+
+  const yMax = niceMax(Math.max(1, ...lines.map((l) => l.score)));
+
+  const W = 640, H = 300, padL = 40, padR = 16, padT = 16, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const xAt = (t) => padL + (t / duration) * plotW;
+  const yAt = (v) => padT + plotH - (v / yMax) * plotH;
+
+  // horizontal gridlines + y ticks
+  let grid = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const val = yMax * f;
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="ch-grid"/>`;
+    grid += `<text x="${padL - 6}" y="${(y + 3).toFixed(1)}" class="ch-ytick">${Math.round(val)}</text>`;
+  });
+  // x ticks (seconds)
+  let xlab = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const x = padL + f * plotW;
+    xlab += `<text x="${x.toFixed(1)}" y="${H - 10}" class="ch-xtick">${Math.round(duration * f)}s</text>`;
+  });
+
+  const paths = lines.map((l) => {
+    const pts = l.pts.map(([t, v]) => `${xAt(t).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+    const end = l.pts[l.pts.length - 1];
+    const dot = `<circle cx="${xAt(end[0]).toFixed(1)}" cy="${yAt(end[1]).toFixed(1)}" r="3.2" fill="${l.color}"/>`;
+    return `<polyline points="${pts}" class="ch-line" style="stroke:${l.color}"/>${dot}`;
+  }).join('');
+
+  const legend = lines.map((l) =>
+    `<span class="lg"><span class="sw" style="background:${l.color}"></span>${escapeHtml(l.name)} <b>${l.score}</b></span>`
+  ).join('');
+
+  return `
+    <h2 class="charts-title">Score over time</h2>
+    <div class="chart-card">
+      <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Running score over time for each player">
+        <text x="11" y="${padT + plotH / 2}" class="ch-axis-label" transform="rotate(-90 11 ${padT + plotH / 2})">score</text>
+        ${grid}
+        ${xlab}
+        ${paths}
+      </svg>
+      <div class="chart-legend">${legend}</div>
+    </div>`;
+}
+
+function renderPlayerCharts(players, duration) {
+  const host = $('player-charts');
+  if (!players || !players.length) { host.innerHTML = ''; return; }
+  host.innerHTML = raceChartHTML(players, duration);
+}
 
 // ---------------------------------------------------------------------------
 // SOLO mode
@@ -189,6 +305,7 @@ function showSoloResults(finalScore) {
   hide($('btn-back-lobby'));
   hide($('btn-play-again'));
   show($('solo-again'));
+  renderPlayerCharts([{ name: 'You', score: finalScore, events: game.events }], game.duration);
 }
 $('btn-solo-again').addEventListener('click', startSolo);
 $('btn-solo-home').addEventListener('click', () => goto('settings'));
@@ -345,17 +462,17 @@ socket.on('room:update', (snapshot) => {
 socket.on('race:start', (data) => {
   iAmSpectator = !!data.spectator;
   room && (room.settings = data.settings);
-  startMultiplayerRace(data.startAt, data.endAt, data.settings);
+  startMultiplayerRace(data.startAt, data.endAt, data.settings, data.seed);
 });
 
 socket.on('race:results', (data) => {
-  showMultiplayerResults(data.results);
+  showMultiplayerResults(data.results, data.duration);
 });
 
 // ---------------------------------------------------------------------------
 // Multiplayer race flow
 // ---------------------------------------------------------------------------
-function startMultiplayerRace(startAt, endAt, settings) {
+function startMultiplayerRace(startAt, endAt, settings, seed) {
   goto('game');
   show($('mp-scoreboard'));
   renderScoreboard();
@@ -374,12 +491,12 @@ function startMultiplayerRace(startAt, endAt, settings) {
 
   // Countdown then start engine exactly at startAt.
   game.onScore = (sc) => socket.emit('race:score', { score: sc });
-  game.onEnd = (finalScore) => socket.emit('race:finish', { score: finalScore });
+  game.onEnd = (finalScore) => socket.emit('race:finish', { score: finalScore, events: game.events });
 
   runCountdown(startAt, () => {
     hide($('countdown'));
     socket.emit('race:began');
-    startGameEngine(settings, endAt);
+    startGameEngine(settings, endAt, seed);
   });
 }
 
@@ -424,7 +541,7 @@ function renderScoreboard() {
   });
 }
 
-function showMultiplayerResults(results) {
+function showMultiplayerResults(results, duration) {
   goto('results');
   const tbody = $('results-body');
   tbody.innerHTML = '';
@@ -439,6 +556,9 @@ function showMultiplayerResults(results) {
   hide($('solo-again'));
   show($('btn-back-lobby'));
   if (isHost()) show($('btn-play-again')); else hide($('btn-play-again'));
+  renderPlayerCharts(results.map((r) => ({
+    name: r.name, score: r.score, place: r.place, events: r.events,
+  })), duration);
 }
 
 // If the socket reconnects while we thought we were in a room, the server will

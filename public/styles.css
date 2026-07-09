@@ -222,3 +222,40 @@ html, body {
 .results-actions { text-align: center; }
 .results-table .place-1 { font-weight: bold; }
 #solo-again { text-align: center; margin-top: 16px; }
+
+/* ---------------- Results timeline charts ---------------- */
+.player-charts { margin-top: 32px; }
+.charts-title {
+  font-size: 17px;
+  font-weight: normal;
+  margin: 0 0 14px;
+  text-align: center;
+  color: #444;
+}
+.chart-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px 14px 8px;
+  margin: 0 auto 18px;
+  max-width: 620px;
+}
+.chart-svg { width: 100%; height: auto; display: block; }
+
+.ch-grid { stroke: #eee; stroke-width: 1; }
+.ch-ytick { fill: #999; font-size: 11px; text-anchor: end; }
+.ch-xtick { fill: #999; font-size: 11px; text-anchor: middle; }
+.ch-axis-label { fill: #999; font-size: 11px; text-anchor: middle; }
+.ch-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  color: #555;
+  margin-top: 8px;
+}
+.chart-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.chart-legend b { font-weight: bold; }
