@@ -1440,6 +1440,116 @@
       "answerValue": 243.0,
       "difficulty": 10,
       "tier": "hard"
+    },
+    {
+      "id": "gb-poker-four-of-a-kind-p66",
+      "source": "Green Book",
+      "title": "Green Book — Poker hand: four-of-a-kind",
+      "statement": "A poker hand consists of 5 cards drawn from a standard 52-card deck, with all $\\binom{52}{5}=2{,}598{,}960$ hands equally likely. What is the probability of being dealt a four-of-a-kind (four of the five cards having the same value)?",
+      "answer": "1/4165",
+      "answerValue": 0.00024,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-poker-full-house-p66",
+      "source": "Green Book",
+      "title": "Green Book — Poker hand: full house",
+      "statement": "A poker hand consists of 5 cards drawn from a standard 52-card deck, with all $\\binom{52}{5}=2{,}598{,}960$ hands equally likely. What is the probability of being dealt a full house (three cards of one value and two cards of another value)?",
+      "answer": "6/4165",
+      "answerValue": 0.001441,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-poker-two-pairs-p66",
+      "source": "Green Book",
+      "title": "Green Book — Poker hand: two pairs",
+      "statement": "A poker hand consists of 5 cards drawn from a standard 52-card deck, with all $\\binom{52}{5}=2{,}598{,}960$ hands equally likely. What is the probability of being dealt two pairs (two cards of one value, two cards of a second value, and a fifth card of a third value)?",
+      "answer": "198/4165",
+      "answerValue": 0.047539,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-screwy-pirates-2-p67",
+      "source": "Green Book",
+      "title": "Green Book — Screwy pirates 2",
+      "statement": "A group of 11 pirates store their loot in a safe. They want any majority (any 6 or more of them) to be able to open the safe, but no group of 5 or fewer. Locks are placed on the safe; every lock must be opened to access the treasure, each lock can have multiple identical keys, and keys are distributed to pirates. What is the smallest number of locks needed?",
+      "answer": "462",
+      "answerValue": 462.0,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-boys-girls-at-least-one-son-p73",
+      "source": "Green Book",
+      "title": "Green Book — Boys and girls (at least one son)",
+      "statement": "Ms. Jackson has two children and is known to have at least one son (at least one of the two children is a boy). Assuming each child is independently a boy or a girl with probability $1/2$, what is the probability that both children are boys?",
+      "answer": "1/3",
+      "answerValue": 0.333333,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-boys-girls-seen-with-son-p74",
+      "source": "Green Book",
+      "title": "Green Book — Boys and girls (seen with a son)",
+      "statement": "Ms. Parker has two children. You see her walking with one of her children, and that child is a boy. Assuming each child is independently a boy or a girl with probability $1/2$, what is the probability that both of her children are boys?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 4,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-russian-roulette-no-respin-p81",
+      "source": "Green Book",
+      "title": "Green Book — Russian roulette (no re-spin)",
+      "statement": "A single bullet is placed in one of the 6 chambers of a revolver, and the barrel is spun once. Two players alternately pull the trigger (each pointed at their own head) without re-spinning, until the gun fires; the person shot loses. If you can choose to go first or second, what is your probability of losing?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 3,
+      "tier": "easy"
+    },
+    {
+      "id": "gb-russian-roulette-respin-p81",
+      "source": "Green Book",
+      "title": "Green Book — Russian roulette (re-spin each turn)",
+      "statement": "A single bullet is placed in one of the 6 chambers of a revolver. Two players alternately pull the trigger, and the barrel is re-spun before every trigger pull, until the gun fires; the person shot loses. If you can choose to go first or second, choosing optimally, what is your probability of losing?",
+      "answer": "5/11",
+      "answerValue": 0.454545,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-aces-one-each-p82",
+      "source": "Green Book",
+      "title": "Green Book — Aces (one ace each)",
+      "statement": "A standard 52-card deck is randomly dealt to 4 players, 13 cards each. What is the probability that every player receives exactly one of the four aces?",
+      "answer": "2197/20825",
+      "answerValue": 0.105498,
+      "difficulty": 6,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-poisson-bus-waiting-p90",
+      "source": "Green Book",
+      "title": "Green Book — Poisson bus waiting time",
+      "statement": "Buses arrive at a station according to a Poisson process with an average inter-arrival time of 10 minutes (rate $\\lambda = 0.1$ per minute). You arrive at the station at a random time. What is your expected waiting time, in minutes, until the next bus?",
+      "answer": "10",
+      "answerValue": 10.0,
+      "difficulty": 5,
+      "tier": "medium"
+    },
+    {
+      "id": "gb-corr-max-min-uniform-p100",
+      "source": "Green Book",
+      "title": "Green Book — Correlation of max and min of two uniforms",
+      "statement": "Let $X_1$ and $X_2$ be independent random variables, each uniformly distributed on $[0,1]$. Define $Y=\\min(X_1,X_2)$ and $Z=\\max(X_1,X_2)$. What is the correlation coefficient of $Y$ and $Z$?",
+      "answer": "1/2",
+      "answerValue": 0.5,
+      "difficulty": 7,
+      "tier": "hard"
     }
   ]
 }
