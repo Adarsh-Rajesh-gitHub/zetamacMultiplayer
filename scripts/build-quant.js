@@ -67,6 +67,44 @@ const ATTRIBUTION =
   '1point3acres, Reddit, GitHub, blogs) for personal/educational practice. ' +
   'Answers were independently recomputed where possible. Not for redistribution.';
 
+// --------------------------------------------------------------------------
+// Correction policy (applied AFTER classification)
+// --------------------------------------------------------------------------
+// A wrong auto-grader is worse than a missing question. The first-match-wins
+// classifier captures a leading numeric token, which occasionally misrepresents
+// the true final answer (clock times, exponent bases, parametric formulas,
+// multi-value answers). Every such record was re-read against its source block
+// and is handled here:
+//   * DROP_IDS  — the true answer is not a single gradeable token; drop it.
+//   * OVERRIDES — the true intended answer is one clean value (or the item is
+//                 really multiple choice); set it explicitly.
+// Each entry is commented with the reason it was flagged in the numeric audit.
+
+const DROP_IDS = {
+  'SIG-043': 'clock time "11:40 am" — no single gradeable float',
+  'GRES-002': 'parametric Fibonacci/recurrence tiling formula (F_{n+1}; 4a-a) — no single value',
+  '5RINGS-002': 'multi-part Fermi estimation (tennis balls ~300 + 3^3.4 + confidence interval) — no single intended value',
+  'SIG-019': 'parametric formula "1 + n + n(n-1)/6" — depends on n',
+  'SIG-005': 'answer depends on a balance diagram absent from the statement; unsolvable from text (other sittings give 8 or 48 lb)',
+  'GRES-010': 'two-part question with two distinct answers (1/3 plain, 13/27 Tuesday) — no single value',
+  'OMC-010': 'multi-part (36 for sum 10, 45 for 11, C(n-1,2) in general) — no single value',
+  'CTC-005': 'three separate computations (5/32, 7/12, 34*45=1530) — no single value',
+  'JUMP-017': 'parametric formula 2^(n-1)/n! — depends on n',
+  'SQP-005': 'parametric formula for the sum of squares n(n+1)(2n+1)/6 — no single value',
+};
+
+const OVERRIDES = {
+  // Audit: leading token "1" was the formula prefix "1 - 365!/..."; the
+  // derivation's stated final value is the birthday-collision probability.
+  'JUMP-021': { answer: '0.2529', answerValue: 0.2529 },
+  // Audit: leading token "6" was the first operand; the question asks for the
+  // product minus 263, i.e. 6*76 - 263 = 456 - 263 = 193.
+  'DAVINCI-002': { answer: '193', answerValue: 193 },
+  // Really a multiple-choice item (correct option D). Grade on the letter for
+  // type-correctness; the numeric value 3/5 also graded correctly before.
+  'CIT-020': { answerType: 'choice', answer: 'D', answerValue: null },
+};
+
 // Short, human display names per company key (for the `title` field).
 const SHORT_NAME = {
   sig: 'Susquehanna',
@@ -355,6 +393,12 @@ function main() {
       dropped.push({ id: b.id, firm: b.firm, reason: 'guidance' });
       continue;
     }
+    // Correction policy: drop records whose true answer is not a single
+    // gradeable token (re-read from source; see DROP_IDS).
+    if (DROP_IDS[b.id]) {
+      dropped.push({ id: b.id, firm: b.firm, reason: 'policy-drop', detail: DROP_IDS[b.id] });
+      continue;
+    }
     const cls = classify(b.answerLine);
     if (!cls.type) {
       dropped.push({ id: b.id, firm: b.firm, reason: cls.reason });
@@ -364,7 +408,7 @@ function main() {
     const shortName = SHORT_NAME[companyKey] || (b.firm || '').split(/\s+/)[0];
     const title = `${shortName} · ${b.stage} · ${extractYear(b.dateRaw)}`;
 
-    kept.push({
+    const rec = {
       id: b.id,
       company: b.firm,
       companyKey,
@@ -376,11 +420,23 @@ function main() {
       working: buildWorking(b, cls),
       sourceUrl: b.sourceUrl,
       ...(cls.recovered ? { _recovered: true } : {}),
-    });
+    };
+
+    // Correction policy: fix a wrong value or reclassify a mis-typed record.
+    // The full original answer line remains preserved in `working`.
+    const ov = OVERRIDES[b.id];
+    if (ov) {
+      if (ov.answerType) rec.answerType = ov.answerType;
+      if ('answer' in ov) rec.answer = ov.answer;
+      if ('answerValue' in ov) rec.answerValue = ov.answerValue;
+      rec._corrected = true;
+    }
+
+    kept.push(rec);
   }
 
-  // Emit (strip the internal _recovered flag from the JSON payload).
-  const problems = kept.map(({ _recovered, ...rec }) => rec);
+  // Emit (strip internal flags from the JSON payload).
+  const problems = kept.map(({ _recovered, _corrected, ...rec }) => rec);
   const payload = { attribution: ATTRIBUTION, problems };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
@@ -422,6 +478,14 @@ function main() {
   const recovered = kept.filter((r) => r._recovered).map((r) => r.id);
   log('');
   log('rule-5 recovered-from-prose: ' + JSON.stringify(recovered));
+  log('');
+  log('correction policy — dropped:');
+  for (const d of dropped)
+    if (d.reason === 'policy-drop') log(`  DROP  ${d.id}\t${d.detail}`);
+  log('correction policy — overridden:');
+  for (const r of kept)
+    if (r._corrected)
+      log(`  FIX   ${r.id}\t-> ${r.answerType} answer=${JSON.stringify(r.answer)} value=${JSON.stringify(r.answerValue)}`);
 
   if (process.env.QUANT_DEBUG) {
     const byBlock = Object.fromEntries(blocks.map((b) => [b.id, b]));

@@ -74,18 +74,6 @@
       "sourceUrl": "https://www.glassdoor.com/Interview/Susquehanna-International-Group-Interview-E24446-RVW85828435.htm"
     },
     {
-      "id": "SIG-043",
-      "company": "Susquehanna International Group",
-      "companyKey": "sig",
-      "title": "Susquehanna · online_assessment · 2026",
-      "statement": "Two friends canoe upstream for 3 hours, only to realize that their campsite is downstream. They turn around and paddle downstream for 4 hours. The next morning, they pack up and get back on the river to canoe to their original starting point 28 miles upstream and arrive at 2 pm. Assume the river always flows at a constant rate of 2 miles per hour, and the two friends always paddle at a constant rate. What time did they leave for their return trip?",
-      "answerType": "numeric",
-      "answer": "11",
-      "answerValue": 11,
-      "working": "Answer: 11:40 am\n\nLet p be their paddling speed in still water; the current is 2 mph. Day 1: 3 hours upstream covers 3(p-2), then 4 hours downstream covers 4(p+2), leaving them 4(p+2) - 3(p-2) = p + 14 miles BELOW the start. The campsite is 28 miles below the start, so p + 14 = 28 and p = 14 mph. The return trip is 28 miles upstream at 14 - 2 = 12 mph, taking 28/12 = 7/3 hours = 2 h 20 min. Arriving at 2:00 pm, they set off at 11:40 am.\n\nAssumption: Paddling speed relative to the water is the same constant on both days; current is 2 mph throughout; no stops.",
-      "sourceUrl": "https://www.glassdoor.com/Interview/Susquehanna-International-Group-Interview-E24446-RVW103369878.htm"
-    },
-    {
       "id": "SIG-025",
       "company": "Susquehanna International Group",
       "companyKey": "sig",
@@ -350,18 +338,6 @@
       "sourceUrl": "https://web.archive.org/web/20250912084409/https://www.1point3acres.com/bbs/thread-1144112-1-1.html"
     },
     {
-      "id": "SIG-005",
-      "company": "Susquehanna International Group",
-      "companyKey": "sig",
-      "title": "Susquehanna · online_assessment · 2026",
-      "statement": "Compute the weight of the green triangle in pounds if the following system is balanced and weighs 96 pounds in total.",
-      "answerType": "numeric",
-      "answer": "6",
-      "answerValue": 6,
-      "working": "Answer: 6 pounds - but conditional on a diagram that is not in the harvested text.\n\nThe balance figure was an image and is absent, so the puzzle is not solvable from the words alone. The general rule is torque balance: a beam pivoted with arm lengths a on the left and b on the right satisfies a*W_left = b*W_right, so a hanging beam divides the load it carries in the ratio b:a, and an equal-arm beam halves it. The source's own explanation ('the system is balanced, so triangle = 96/2/2/2/2') describes four nested equal-arm balances above the green triangle: 96 -> 48 -> 24 -> 12 -> 6.\n\nAssumption: That the figure is a four-level equal-arm mobile with the green triangle as a leaf, which is what the source's arithmetic implies. This number is figure-specific: solutions circulating for other sittings of the same SIG item give 8 lb and 48 lb, so it is the diagram, not a universal answer.",
-      "sourceUrl": "https://web.archive.org/web/20250912084409/https://www.1point3acres.com/bbs/thread-1144112-1-1.html"
-    },
-    {
       "id": "SIG-021",
       "company": "Susquehanna International Group",
       "companyKey": "sig",
@@ -408,18 +384,6 @@
       "answerValue": null,
       "working": "At a round table of 5 everyone has exactly 2 neighbours, which pins the arrangement down. Anna cannot sit by Brian or Eva, so Anna's neighbours are Charlie and Dixie. Dixie cannot sit by Eva or Charlie, so Dixie's neighbours are Anna and Brian. Brian cannot sit by Charlie (rule ii) or Anna (rule i), so Brian's neighbours are Dixie and Eva. The remaining edge closes the cycle Charlie-Eva. So the unique seating is the cycle Anna-Charlie-Eva-Brian-Dixie-Anna. 'Dixie is to the left of Anna' fixes which way round we read it: going leftwards from Anna gives Anna, Dixie, Brian, Eva, Charlie. Hence the person to Brian's left is Eva.\n\nAssumption: 'To the left of' is a single consistent rotational direction for everyone (all toddlers facing the table), so the clue about Dixie fixes the direction; the answer does not depend on which physical direction 'left' is, because the seating cycle is unique up to reflection.",
       "sourceUrl": "https://www.1point3acres.com/bbs/thread-1086565-1-1.html"
-    },
-    {
-      "id": "SIG-019",
-      "company": "Susquehanna International Group",
-      "companyKey": "sig",
-      "title": "Susquehanna · phone_technical · unknown",
-      "statement": "1. 圆里随机画n条线,问能把圆分成几分 (期望)? 把分成的份数和交点个数对应起来,然后算交点个数的期望。 *English:* 1. Draw n lines at random inside a circle — into how many pieces do they divide the circle (in expectation)? Match the number of pieces to the number of intersection points, then compute the expected number of intersection points.",
-      "answerType": "numeric",
-      "answer": "1",
-      "answerValue": 1,
-      "working": "Answer: 1 + n + n(n-1)/6\n\nTwo chords whose four endpoints are independent and uniform on the circle cross with probability 1/3: given the four points, the three ways to pair them into two chords are equally likely and exactly one pairing crosses. With no three chords concurrent, Euler's formula gives the region count exactly: V = 2n + I, E = 2n arcs + (n + 2I) chord segments, so F - 1 = E - V + 1 = 1 + n + I interior regions. Taking expectations, E[I] = C(n,2)/3 = n(n-1)/6, so E[regions] = 1 + n + n(n-1)/6.\n\nAssumption: 'Random line' means a chord with two independent uniform endpoints on the circle. This matters: under other natural models (Bertrand-style random midpoint or random distance from centre) the crossing probability, and hence the constant, changes.",
-      "sourceUrl": "https://www.1point3acres.com/bbs/thread-686183-1-1.html"
     },
     {
       "id": "SIG-047",
@@ -595,9 +559,9 @@
       "companyKey": "cit",
       "title": "Citadel · datathon · 2024",
       "statement": "A bag contains one fair coin, two two-headed coins, and three two-tailed coins. Each of the six coins is flipped, but the outcomes of five of the coins are hidden from you. randomly. If the outcome you see is heads, what is the probability that the fair coin (which may or may not be the coin that was shown to you) landed heads up? A. 1/5 B. 2/5 C. 1/2 D. 3/5 E. 4/5",
-      "answerType": "numeric",
-      "answer": "3/5",
-      "answerValue": 0.6,
+      "answerType": "choice",
+      "answer": "D",
+      "answerValue": null,
       "working": "Answer: 3/5 (choice D)\n\nLabel the coins F (fair), H1, H2 (two-headed), T1, T2, T3 (two-tailed); one of the six is revealed uniformly. P(revealed face is heads) = P(F revealed and F=H) + P(a two-headed coin revealed) = (1/6)(1/2) + 2/6 = 5/12. Given heads, the revealed coin is F with probability (1/12)/(5/12) = 1/5, in which case the fair coin is certainly heads; otherwise (probability 4/5) it is a two-headed coin, and the fair coin was flipped independently, so it is heads with probability 1/2. Total: (1/5)(1) + (4/5)(1/2) = 1/5 + 2/5 = 3/5.\n\nAssumption: The stem is garbled ('...hidden from you. randomly'); I assume the one revealed coin is chosen uniformly at random among the six and that all six flips are independent.",
       "sourceUrl": "https://blog.csdn.net/dcdsc/article/details/139953481"
     },
@@ -612,18 +576,6 @@
       "answerValue": null,
       "working": "Answer: A: 4 pieces, of sizes 1/15, 2/15, 4/15 and 8/15.\n\nWork in fifteenths and let Shea hand pieces back as change. With pieces 1, 2, 4, 8 every value 1..15 is a subset sum (binary), so on day X give Shea exactly the pieces in X's binary expansion, taking back whatever is no longer needed - e.g. day 3 = 1+2, day 4 = give the 4 and take back the 1 and 2. Lower bound: k pieces have only 2^k - 1 non-empty subsets, and 3 pieces give at most 7 < 15 distinct holdings, so 4 is minimal.\n\nAssumption: Marty can take pieces back as change from day 1 onward (day 0 is the only day Shea has nothing to give back, which the binary schedule never needs). If no change were ever allowed, the answer would be 15.",
       "sourceUrl": "https://blog.csdn.net/dcdsc/article/details/139953481"
-    },
-    {
-      "id": "GRES-010",
-      "company": "G-Research",
-      "companyKey": "gres",
-      "title": "G-Research · unknown · unknown",
-      "statement": "I meet someone with 2 children, and I learn that one of the children is a boy. What's the probability that the other child is also a boy? What if one of the children is a boy born on a Tuesday?",
-      "answerType": "numeric",
-      "answer": "1/3",
-      "answerValue": 0.3333333333333333,
-      "working": "Answer: 1/3 for the plain version, and 13/27 (≈ 0.4815) for the Tuesday version.\n\nEqually likely families {BB, BG, GB, GG}. Conditioning on 'at least one boy' leaves {BB, BG, GB}, of which one is BB: 1/3. With days of the week there are 14×14 = 196 equally likely (sex, day) pairs. P(at least one Tuesday boy) = 1 − (13/14)^2 = 27/196; P(two boys and at least one born Tuesday) = (1/4)(1 − (6/7)^2) = 13/196. Ratio = 13/27. The extra information moves the answer towards 1/2 because it partially identifies *which* child is the boy. Important caveat: both answers depend on the protocol. If instead you met one randomly chosen child of the two and he happened to be a boy (born on a Tuesday), the answer is 1/2 in both versions. The 1/3 and 13/27 answers require that the statement is 'at least one of my two children is a boy (born on a Tuesday)', volunteered independently of which child it is.\n\nAssumption: Boys and girls equally likely and independent across children; birth days uniform over 7 and independent of sex; the 'at least one' reading of the information, as intended by the classic puzzle.",
-      "sourceUrl": "https://www.gresearch.com/wp-content/uploads/2019/12/Sample-Quant-Exa.pdf"
     },
     {
       "id": "GRES-011",
@@ -650,18 +602,6 @@
       "sourceUrl": "https://www.gresearch.com/wp-content/uploads/2019/12/Sample-Quant-Exa.pdf"
     },
     {
-      "id": "GRES-002",
-      "company": "G-Research",
-      "companyKey": "gres",
-      "title": "G-Research · unknown · unknown",
-      "statement": "How many ways are there to tile dominos (with size 2 × 1) on a grid of 2 × n? How about on a grid of 3 × 2n?",
-      "answerType": "numeric",
-      "answer": "2",
-      "answerValue": 2,
-      "working": "Answer: 2 x n: F_{n+1} tilings, Fibonacci with F_1 = F_2 = 1 (so 1, 2, 3, 5, 8, 13, ... for n = 1, 2, 3, 4, 5, 6). 3 x 2n: a_n = 4 a_{n-1} - a_{n-2} with a_0 = 1, a_1 = 3, giving 3, 11, 41, 153, 571, ...; closed form a_n = [(3 + sqrt3)(2 + sqrt3)^n + (3 - sqrt3)(2 - sqrt3)^n]/6.\n\n2 x n: look at the leftmost column - either one vertical domino covers it (leaving 2 x (n-1)) or two horizontal dominoes do (leaving 2 x (n-2)). So T(n) = T(n-1) + T(n-2) with T(1) = 1, T(2) = 2, i.e. T(n) = F_{n+1}. 3 x m: let f(m) count tilings of the full 3 x m board and g(m) tilings of 3 x m with one corner square removed. Breaking on the left edge gives f(m) = f(m-2) + 2 g(m-1) and g(m) = f(m-1) + g(m-2); eliminating g yields f(m) = 4 f(m-2) - f(m-4). Odd m give 0 by the parity of the cell count, so writing a_n = f(2n) gives a_n = 4 a_{n-1} - a_{n-2}, a_0 = 1, a_1 = 3. The characteristic roots are 2 +/- sqrt3, and fitting the two initial values gives the closed form; growth rate (2 + sqrt3) ~ 3.732 per two columns.",
-      "sourceUrl": "https://www.gresearch.com/wp-content/uploads/2019/12/Sample-Quant-Exa.pdf"
-    },
-    {
       "id": "OMC-002",
       "company": "Old Mission Capital",
       "companyKey": "omc",
@@ -683,18 +623,6 @@
       "answer": "86/99",
       "answerValue": 0.8686868686868687,
       "working": "Answer: 86/99 = 0.8687 (about 86.9%) that the stronger player ('I') wins the match. The other absorption probabilities on the way: with a streak of 1 my win chance is 29/33, with a streak of 2 it is 10/11; when the opponent has a streak of 1 it is 28/33 and with 2 it is 8/11.\n\nPer game: P(I win) = (1/2)(2/3) = 1/3 = p, P(you win) = (1/2)(1/3) = 1/6 = q, P(draw) = 1/2 = d. Five transient states: S0 (no current streak, including just after a draw), A1/A2 (my streak of 1 or 2), B1/B2 (yours). Let f be the probability I eventually win. f(S0) = p f(A1) + q f(B1) + d f(S0) f(A1) = p f(A2) + q f(B1) + d f(S0) f(A2) = p*1 + q f(B1) + d f(S0) f(B1) = p f(A1) + q f(B2) + d f(S0) f(B2) = p f(A1) + q*0 + d f(S0) Solving exactly gives f(S0) = 86/99. Sanity check on the direction: draws help the stronger player here, because a draw resets both streaks and returns the match to the neutral state where I have the edge — with no draws at all the answer would be lower (104/123 = 0.8455), and as the draw rate goes to 1 it rises toward 8/9 = 0.889, the chance that a run of three straight decisive games is all mine.\n\nAssumption: A draw breaks a run: the match ends when one player wins three CONSECUTIVE games, and a draw in between resets the count for both. This is the natural reading but it is not stated explicitly. Under the alternative convention that draws are simply ignored or replayed (so each decisive game I win with probability 2/3), the answer would be 104/123 = 0.8455 — both are computed in the verification.",
-      "sourceUrl": "https://www.wallstreetoasis.com/company/old-mission-capital/interview"
-    },
-    {
-      "id": "OMC-010",
-      "company": "Old Mission Capital",
-      "companyKey": "omc",
-      "title": "Old Mission · phone_technical · unknown",
-      "statement": "4) In how many ways can you have three numbers that sum to 10? What about 11? 5) In how many ways can you have three numbers that some to n for any n greater than or equal to 3?",
-      "answerType": "numeric",
-      "answer": "36",
-      "answerValue": 36,
-      "working": "Answer: 36 for 10, 45 for 11, and C(n-1,2) = (n-1)(n-2)/2 in general.\n\nStars and bars: ordered triples of positive integers (a,b,c) with a+b+c = n correspond to choosing 2 of the n-1 gaps between n stars, giving C(n-1,2). n=10 -> C(9,2) = 36; n=11 -> C(10,2) = 45. The 'for any n >= 3' phrasing fits this reading exactly, since C(n-1,2) is the first n at which a solution exists.\n\nAssumption: Read as ORDERED triples of POSITIVE integers (unbounded), which is the reading that makes 'any n >= 3' meaningful. Other readings, all verified: non-negative integers allowed -> C(n+2,2), i.e. 66 and 78; unordered triples (partitions into exactly 3 positive parts) -> 8 and 10, general formula the nearest integer to n^2/12; three standard dice -> 27 and 27 out of 216 each.",
       "sourceUrl": "https://www.wallstreetoasis.com/company/old-mission-capital/interview"
     },
     {
@@ -854,18 +782,6 @@
       "sourceUrl": "https://www.wallstreetoasis.com/company/jump-trading/interview"
     },
     {
-      "id": "JUMP-017",
-      "company": "Jump Trading",
-      "companyKey": "jump",
-      "title": "Jump · onsite · unknown",
-      "statement": "a math problem about the probability an array is sorted after swapping the first two if they're out of order, swapping the new second and third if they're out of order, and so on until swapping the last two if they're out of order",
-      "answerType": "numeric",
-      "answer": "2",
-      "answerValue": 2,
-      "working": "Answer: 2^(n−1)/n! for a uniformly random permutation of n distinct elements — e.g. 1 for n = 2, 2/3 for n = 3, 1/3 for n = 4, 2/15 for n = 5, 2/45 for n = 6 and 4/315 for n = 7.\n\nThe described procedure is exactly one pass of bubble sort. It carries a running maximum: after the pass, position i holds min(max(a_1..a_i), a_(i+1)), and the last position holds the overall maximum. A permutation is sorted by one pass if and only if no element has two larger elements anywhere before it (i.e. it avoids the patterns 231 and 321) — one larger element before you can be carried past you, two cannot. They are counted by 2^(n−1) via a clean bijection with compositions of n: cut 1..n into consecutive blocks (2^(n−1) ways, one binary choice per gap) and rotate each block by moving its largest element to the block's front — e.g. for n = 4 the composition (1,3) gives 1 4 2 3. Dividing by n! gives the probability. Brute force for n = 1..8 confirms the count, the pattern characterisation and the bijection.\n\nAssumption: The array is a uniformly random permutation of n distinct values, and the recollection describes a single left-to-right pass of adjacent compare-and-swap (the question does not state n, so the answer is given for general n).",
-      "sourceUrl": "https://www.wallstreetoasis.com/company/jump-trading/interview"
-    },
-    {
       "id": "JUMP-024",
       "company": "Jump Trading",
       "companyKey": "jump",
@@ -884,8 +800,8 @@
       "title": "Jump · unknown · unknown",
       "statement": "What is the probability that two people in a room full of 15 share the same birthday?",
       "answerType": "numeric",
-      "answer": "1",
-      "answerValue": 1,
+      "answer": "0.2529",
+      "answerValue": 0.2529,
       "working": "Answer: 1 − 365!/(350!·365^15) = 1 − (365·364·...·351)/365^15 ≈ 0.2529 (25.29%).\n\nComplement: the first person is unconstrained, the second must avoid 1 day, the third 2, and so on, so P(all distinct) = prod_{k=0}^{14} (365−k)/365 ≈ 0.7471 and the answer is ≈ 0.2529. Quick mental check: there are C(15,2) = 105 pairs, each matching with probability 1/365, so the expected number of matching pairs is 105/365 ≈ 0.2877 and the Poisson approximation gives 1 − e^(−0.2877) ≈ 0.2499 — close, and a good thing to say if you have no calculator.\n\nAssumption: 365 equally likely birthdays, no leap years, no twins, independence; 'two people share' means at least one coincident pair.",
       "sourceUrl": "https://www.efinancialcareers-canada.com/news/electronic-trading-interviews"
     },
@@ -899,18 +815,6 @@
       "answer": "56",
       "answerValue": 56,
       "working": "Lazy caterer: the n-th straight cut meets the previous n-1 cuts in at most n-1 distinct points, which divides that cut into n pieces, and each piece slices one existing region in two - so cut n adds at most n regions. L(n) = 1 + sum_{k=1..n} k = 1 + n(n+1)/2. For n = 10: 1 + 55 = 56. Maximality requires general position: no two cuts parallel, no three concurrent, all intersections inside the pizza.\n\nAssumption: Standard 2-D reading: straight cuts all the way across a flat pizza, no stacking or rearranging of pieces between cuts (if you may stack, or cut a 3-D pizza with planes, the answer is larger).",
-      "sourceUrl": "https://www.wallstreetoasis.com/company/five-rings-capital-llc/interview"
-    },
-    {
-      "id": "5RINGS-002",
-      "company": "Five Rings",
-      "companyKey": "5rings",
-      "title": "Five Rings · phone_technical · unknown",
-      "statement": "How many tennis balls in a suit case?, 3^ 3.4? Confidence interval?",
-      "answerType": "numeric",
-      "answer": "3",
-      "answerValue": 3,
-      "working": "Answer: 3^3.4 = 41.8998... (exactly 3^(17/5) = fifth root of 3^17 = fifth root of 129140163); quote it as ~41.9 with, say, a 90% interval of [41, 43]. Tennis balls in a suitcase: ~300, order of magnitude 10^2, defensible range roughly 150-500.\n\n3^3.4 = 27 x 3^0.4; ln 3 = 1.0986, so 3^0.4 = e^0.4394 = 1.552, and 27 x 1.552 = 41.9. Sanity bracket: 3^3 = 27 and 3^3.5 = 27 sqrt(3) = 46.77, and 3.4 sits 80% of the way in the exponent, so ~41.9 is right in range. Balls: a tennis ball is 6.7 cm across, volume ~157 cm^3; a medium check-in case is ~70 x 45 x 25 = 79,000 cm^3; at ~64% random close packing that is 0.64 x 79000/157 ~ 320. A carry-on gives ~200, a large case ~490. What the interviewer is scoring on the 'confidence interval' part is calibration: give a point estimate plus a range you would actually bet on - narrow enough to be informative, wide enough to be honest.\n\nAssumption: Suitcase size is unstated; I take a medium check-in case (70 x 45 x 25 cm) and standard tennis balls, ignoring the wall thickness of the case.",
       "sourceUrl": "https://www.wallstreetoasis.com/company/five-rings-capital-llc/interview"
     },
     {
@@ -947,18 +851,6 @@
       "answer": "2",
       "answerValue": 2,
       "working": "Answer: 2 weighings.\n\nBalance scale, one marble known heavier. Split 3/3/2. Weigh 3 against 3. If one side is heavier the culprit is in that group of 3: weigh 1 against 1, and either one tips or it is the third. If it balances the culprit is one of the 2 set aside: weigh them against each other. Either branch finishes in 2. Lower bound: one weighing has only 3 outcomes, which cannot distinguish 8 candidates, so 1 is impossible; 2 is optimal (and this scheme would in fact handle up to 9 marbles).\n\nAssumption: 'Steps' means weighings on a two-pan balance that reports only left/right/equal. Exhaustive search over all balanced pan assignments confirms the minimax depth is 2.",
-      "sourceUrl": "https://www.wallstreetoasis.com/company/chicago-trading-company/interview"
-    },
-    {
-      "id": "CTC-005",
-      "company": "Chicago Trading Company (CTC)",
-      "companyKey": "ctc",
-      "title": "CTC · phone_technical · 2018",
-      "statement": "What is 5/32 expressed as a decimal. What is 7/12. What is 34*45.",
-      "answerType": "numeric",
-      "answer": "5/32",
-      "answerValue": 0.15625,
-      "working": "Answer: 5/32 = 0.15625; 7/12 = 0.58333... (0.583 with the 3 repeating) = 58.33%; 34 x 45 = 1530.\n\n5/32: halve repeatedly from 5 - 5/2=2.5, /4=1.25, /8=0.625, /16=0.3125, /32=0.15625. Or 1/32 = 3.125%, times 5 = 15.625%. 7/12 = 7/12; since 1/12 = 0.08333, seven of them = 0.58333 (equivalently 0.5 + 1/12). 34 x 45: halve-and-double to 17 x 90 = 1530. These are speed questions - the method matters as much as the number, so say the route you took.",
       "sourceUrl": "https://www.wallstreetoasis.com/company/chicago-trading-company/interview"
     },
     {
@@ -1016,8 +908,8 @@
       "title": "Da Vinci · phone_technical · 2025",
       "statement": "rapid fire questions such as \"What's your favorite color?\", \"What's 6 * 76?\", more rapid fire questions and then \"What's the prodcut you got minus 263?",
       "answerType": "numeric",
-      "answer": "6",
-      "answerValue": 6,
+      "answer": "193",
+      "answerValue": 193,
       "working": "Answer: 6 x 76 = 456; 456 - 263 = 193.\n\n6 x 76 = 6 x 70 + 6 x 6 = 420 + 36 = 456. Then 456 - 263: 456 - 200 = 256, 256 - 63 = 193. The point of the format is that the joke questions in between are deliberate interference - the thing being tested is whether you can hold 456 in working memory while answering 'what's your favourite colour?' and then subtract cleanly. Answer crisply; if you have genuinely lost the number, say so rather than guessing.",
       "sourceUrl": "https://www.wallstreetoasis.com/company/da-vinci-derivatives/interview"
     },
@@ -1032,18 +924,6 @@
       "answerValue": 0.47058823529411764,
       "working": "Answer: 8/17 = 0.470588235294117647... (repeating block of 16 digits). To 4 dp: 0.4706. The 5th decimal digit is 8, so to 5 dp: 0.47059.\n\n1/17 = 0.0588235294117647...; multiply by 8 to get 0.470588235294117647.... The digits after the point are 4,7,0,5,8,8,2,3,5,... so truncating at four gives 0.4705 but the next digit is 8, so the correctly rounded 4-dp value is 0.4706, and the 5-dp value is 0.47059. Fast mental route: 8/17 = 1/2 - (1/2)/17 = 0.5 - 0.0294118 = 0.4705882. On the confidence follow-up: the honest play is to separate the digits you derived from the ones you are extrapolating - offer a calibrated probability (e.g. 'certain on 0.4705, ~90% on the 8') rather than accepting an all-or-nothing bet on digits you did not actually compute.",
       "sourceUrl": "https://www.wallstreetoasis.com/company/da-vinci-derivatives/interview"
-    },
-    {
-      "id": "SQP-005",
-      "company": "Squarepoint Capital",
-      "companyKey": "sqp",
-      "title": "Squarepoint · phone_technical · 2025",
-      "statement": "If nx(n-1)/2 is the sum of 1,2,3,...n what is the equation for 1^2,2^2,3^2,....n^2",
-      "answerType": "numeric",
-      "answer": "1",
-      "answerValue": 1,
-      "working": "Answer: 1^2 + 2^2 + ... + n^2 = n(n+1)(2n+1)/6\n\nTelescope (k+1)^3 - k^3 = 3k^2 + 3k + 1 from k = 1 to n: (n+1)^3 - 1 = 3*sum k^2 + 3*n(n+1)/2 + n, so sum k^2 = [(n+1)^3 - 1 - n - 3n(n+1)/2]/3 = n(n+1)(2n+1)/6. Note the premise as recollected is off by one: the sum 1+2+...+n is n(n+1)/2, not n(n-1)/2 (n(n-1)/2 is the sum of the first n-1 integers, i.e. C(n,2)). Under that stated formula the analogous 'shifted' answer would be (n-1)n(2n-1)/6, which is the sum of squares up to (n-1)^2 - worth flagging rather than silently answering the wrong question.\n\nAssumption: Assumed the intended premise is the standard sum 1+...+n = n(n+1)/2 and the question asks for the sum of the first n squares.",
-      "sourceUrl": "https://www.wallstreetoasis.com/company/squarepoint-capital/interview"
     },
     {
       "id": "DES-027",
