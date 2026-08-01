@@ -1,5 +1,6 @@
 {
   "attribution": "AMC & AIME problems © Mathematical Association of America (MAA), used here for personal/educational practice. Green Book problems from 'A Practical Guide to Quantitative Finance Interviews' © Xinfeng Zhou (owner's personal copy). Not for redistribution.",
+  "retiredNote": "Problems in `retired` were previously in `problems` and were removed on 2026-07-31 as off-target for quant-trading OA/interview prep (each carries a one-line `removedReason`). The app reads only `problems`; `retired` is kept so the history is visible and these aren't re-added by mistake.",
   "problems": [
     {
       "id": "gb-coin-toss-game-4-1-p61",
@@ -252,26 +253,6 @@
       "tier": "hard"
     },
     {
-      "id": "aime-1988-5",
-      "source": "AIME",
-      "title": "AIME 1988 Problem 5",
-      "statement": "Let $\\frac{m}{n}$ , in lowest terms, be the probability that a randomly chosen positive divisor of $10^{99}$ is an integer multiple of $10^{88}$ . Find $m + n$ .",
-      "answer": "634",
-      "answerValue": 634.0,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
-      "id": "aime-1991-10",
-      "source": "AIME",
-      "title": "AIME 1991 Problem 10",
-      "statement": "Two three-letter strings, $aaa^{}_{}$ and $bbb^{}_{}$ , are transmitted electronically. Each string is sent letter by letter. Due to faulty equipment, each of the six letters has a 1/3 chance of being received incorrectly, as an $a^{}_{}$ when it should have been a $b^{}_{}$ , or as a $b^{}_{}$ when it should be an $a^{}_{}$ . However, whether a given letter is received correctly or incorrectly is independent of the reception of any other letter. Let $S_a^{}$ be the three-letter string received when $aaa^{}_{}$ is transmitted and let $S_b^{}$ be the three-letter string received when $bbb^{}_{}$ is transmitted. Let $p$ be the probability that $S_a^{}$ comes before $S_b^{}$ in alphabetical order. When $p$ is written as a fraction in lowest terms, what is its numerator?",
-      "answer": "532",
-      "answerValue": 532.0,
-      "difficulty": 9,
-      "tier": "hard"
-    },
-    {
       "id": "aime-1993-7",
       "source": "AIME",
       "title": "AIME 1993 Problem 7",
@@ -302,16 +283,6 @@
       "tier": "hard"
     },
     {
-      "id": "aime-1999-13",
-      "source": "AIME",
-      "title": "AIME 1999 Problem 13",
-      "statement": "Forty teams play a tournament in which every team plays every other( $39$ different opponents) team exactly once.  No ties occur, and each team has a $50 \\%$ chance of winning any game it plays.  The probability that no two teams win the same number of games is $m/n,$ where $m_{}$ and $n_{}$ are relatively prime positive integers.  Find $\\log_2 n.$",
-      "answer": "742",
-      "answerValue": 742.0,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
       "id": "aime-2001-I-10",
       "source": "AIME",
       "title": "AIME 2001 I Problem 10",
@@ -328,36 +299,6 @@
       "statement": "Club Truncator is in a soccer league with six other teams, each of which it plays once. In any of its 6 matches, the probabilities that Club Truncator will win, lose, or tie are each $\\frac {1}{3}$ . The probability that Club Truncator will finish the season with more wins than losses is $\\frac {m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
       "answer": "341",
       "answerValue": 341.0,
-      "difficulty": 9,
-      "tier": "hard"
-    },
-    {
-      "id": "aime-2002-II-12",
-      "source": "AIME",
-      "title": "AIME 2002 II Problem 12",
-      "statement": "A basketball player has a constant probability of $.4$ of making any given shot, independent of previous shots. Let $a_n$ be the ratio of shots made to shots attempted after $n$ shots. The probability that $a_{10}=.4$ and $a_n\\le.4$ for all $n$ such that $1\\le n\\le9$ is given to be $p^aq^br/\\left(s^c\\right)$ where $p$ , $q$ , $r$ , and $s$ are primes, and $a$ , $b$ , and $c$ are positive integers. Find $\\left(p+q+r+s\\right)\\left(a+b+c\\right)$ .",
-      "answer": "660",
-      "answerValue": 660.0,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
-      "id": "aime-2004-I-10",
-      "source": "AIME",
-      "title": "AIME 2004 I Problem 10",
-      "statement": "A circle of radius 1 is randomly placed in a 15-by-36 rectangle $ABCD$ so that the circle lies completely within the rectangle. Given that the probability that the circle will not touch diagonal $AC$ is $m/n,$ where $m$ and $n$ are relatively prime positive integers, find $m + n.$",
-      "answer": "817",
-      "answerValue": 817.0,
-      "difficulty": 9,
-      "tier": "hard"
-    },
-    {
-      "id": "aime-2005-I-9",
-      "source": "AIME",
-      "title": "AIME 2005 I Problem 9",
-      "statement": "Twenty-seven unit cubes are painted orange on a set of four faces so that the two unpainted faces share an edge. The 27 cubes are then randomly arranged to form a $3\\times 3 \\times 3$ cube. Given that the probability that the entire surface of the larger cube is orange is $\\frac{p^a}{q^br^c},$ where $p,q,$ and $r$ are distinct primes and $a,b,$ and $c$ are positive integers, find $a+b+c+p+q+r.$",
-      "answer": "74",
-      "answerValue": 74.0,
       "difficulty": 9,
       "tier": "hard"
     },
@@ -452,26 +393,6 @@
       "tier": "hard"
     },
     {
-      "id": "aime-2017-I-6",
-      "source": "AIME",
-      "title": "AIME 2017 I Problem 6",
-      "statement": "A circle circumscribes an isosceles triangle whose two congruent angles have degree measure $x$ . Two points are chosen independently and uniformly at random on the circle, and a chord is drawn between them. The probability that the chord intersects the triangle is $\\frac{14}{25}$ . Find the difference between the largest and smallest possible values of $x$ .",
-      "answer": "48",
-      "answerValue": 48.0,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
-      "id": "aime-2017-II-3",
-      "source": "AIME",
-      "title": "AIME 2017 II Problem 3",
-      "statement": "A triangle has vertices $A(0,0)$ , $B(12,0)$ , and $C(8,10)$ . The probability that a randomly chosen point inside the triangle is closer to vertex $B$ than to either vertex $A$ or vertex $C$ can be written as $\\frac{p}{q}$ , where $p$ and $q$ are relatively prime positive integers. Find $p+q$ .",
-      "answer": "409",
-      "answerValue": 409.0,
-      "difficulty": 7,
-      "tier": "hard"
-    },
-    {
       "id": "aime-2018-I-3",
       "source": "AIME",
       "title": "AIME 2018 I Problem 3",
@@ -529,16 +450,6 @@
       "answer": "170",
       "answerValue": 170.0,
       "difficulty": 7,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2012-12A-23",
-      "source": "AMC 12",
-      "title": "2012 AMC 12A Problem 23",
-      "statement": "Let $S$ be the square one of whose diagonals has endpoints $(0.1,0.7)$ and $(-0.1,-0.7)$. A point $v=(x,y)$ is chosen uniformly at random over all pairs of real numbers $x$ and $y$ such that $0\\le x\\le 2012$ and $0\\le y\\le 2012$. Let $T(v)$ be a translated copy of $S$ centered at $v$. What is the probability that the square region determined by $T(v)$ contains exactly two points with integer coordinates in its interior?",
-      "answer": "0.16",
-      "answerValue": 0.16,
-      "difficulty": 9,
       "tier": "hard"
     },
     {
@@ -612,56 +523,6 @@
       "tier": "hard"
     },
     {
-      "id": "amc-2013-12A-22",
-      "source": "AMC 12",
-      "title": "2013 AMC 12A Problem 22",
-      "statement": "A palindrome is a nonnegative integer number that reads the same forwards and backwards when written in base 10 with no leading zeros. A 6-digit palindrome $n$ is chosen uniformly at random. What is the probability that $\\frac{n}{11}$ is also a palindrome?",
-      "answer": "11/30",
-      "answerValue": 0.366667,
-      "difficulty": 9,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2013-12A-24",
-      "source": "AMC 12",
-      "title": "2013 AMC 12A Problem 24",
-      "statement": "Three distinct segments are chosen at random among the segments whose endpoints are the vertices of a regular 12-gon. What is the probability that the lengths of these three segments are the three side lengths of a triangle with positive area?",
-      "answer": "223/286",
-      "answerValue": 0.77972,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2013-12B-12",
-      "source": "AMC 12",
-      "title": "2013 AMC 12B Problem 12",
-      "statement": "Cities $A$, $B$, $C$, $D$, and $E$ are connected by roads $\\widetilde{AB}$, $\\widetilde{AD}$, $\\widetilde{AE}$, $\\widetilde{BC}$, $\\widetilde{BD}$, $\\widetilde{CD}$, and $\\widetilde{DE}$. How many different routes are there from $A$ to $B$ that use each road exactly once? (Such a route will necessarily visit some cities more than once.)",
-      "answer": "16",
-      "answerValue": 16.0,
-      "difficulty": 4,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2013-12B-21",
-      "source": "AMC 12",
-      "title": "2013 AMC 12B Problem 21",
-      "statement": "Consider the set of 30 parabolas defined as follows: all parabolas have as focus the point $(0,0)$ and the directrix lines have the form $y=ax+b$ with $a$ and $b$ integers such that $a\\in\\{-2,-1,0,1,2\\}$ and $b\\in\\{-3,-2,-1,1,2,3\\}$. No three of these parabolas have a common point. How many points in the plane are on two of these parabolas?",
-      "answer": "810",
-      "answerValue": 810.0,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2013-12B-25",
-      "source": "AMC 12",
-      "title": "2013 AMC 12B Problem 25",
-      "statement": "Let $G$ be the set of polynomials of the form $P(z)=z^n+c_{n-1}z^{n-1}+\\cdots+c_2z^2+c_1z+50,$ where $c_1,c_2,\\ldots,c_{n-1}$ are integers and $P(z)$ has $n$ distinct roots of the form $a+ib$ with $a$ and $b$ integers. How many polynomials are in $G$?",
-      "answer": "528",
-      "answerValue": 528.0,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2014-12A-13",
       "source": "AMC 12",
       "title": "2014 AMC 12A Problem 13",
@@ -680,16 +541,6 @@
       "answerValue": 3.0,
       "difficulty": 2,
       "tier": "easy"
-    },
-    {
-      "id": "amc-2014-12B-12",
-      "source": "AMC 12",
-      "title": "2014 AMC 12B Problem 12",
-      "statement": "A set $S$ consists of triangles whose sides have integer lengths less than $5$, and no two elements of $S$ are congruent or similar. What is the largest number of elements that $S$ can have?",
-      "answer": "9",
-      "answerValue": 9.0,
-      "difficulty": 4,
-      "tier": "medium"
     },
     {
       "id": "amc-2014-12B-18",
@@ -722,16 +573,6 @@
       "tier": "medium"
     },
     {
-      "id": "amc-2015-12A-22",
-      "source": "AMC 12",
-      "title": "2015 AMC 12A Problem 22",
-      "statement": "For each positive integer $n$, let $S(n)$ be the number of sequences of length $n$ consisting solely of the letters $A$ and $B$, with no more than three $A$s in a row and no more than three $B$s in a row. What is the remainder when $S(2015)$ is divided by $12$?",
-      "answer": "8",
-      "answerValue": 8.0,
-      "difficulty": 9,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2015-12A-23",
       "source": "AMC 12",
       "title": "2015 AMC 12A Problem 23",
@@ -742,32 +583,12 @@
       "tier": "hard"
     },
     {
-      "id": "amc-2015-12A-24",
-      "source": "AMC 12",
-      "title": "2015 AMC 12A Problem 24",
-      "statement": "Rational numbers $a$ and $b$ are chosen at random among all rational numbers in the interval $[0,2)$ that can be written as fractions $\\tfrac{n}{d}$ where $n$ and $d$ are integers with $1 \\le d \\le 5$. What is the probability that $(\\cos(a\\pi) + i\\sin(b\\pi))^4$ is a real number?",
-      "answer": "6/25",
-      "answerValue": 0.24,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2015-12A-9",
       "source": "AMC 12",
       "title": "2015 AMC 12A Problem 9",
       "statement": "A box contains $2$ red marbles, $2$ green marbles, and $2$ yellow marbles. Carol takes $2$ marbles from the box at random; then Claudia takes $2$ of the remaining marbles at random; and then Cheryl takes the last $2$ marbles. What is the probability that Cheryl gets $2$ marbles of the same color?",
       "answer": "1/5",
       "answerValue": 0.2,
-      "difficulty": 4,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2015-12B-10",
-      "source": "AMC 12",
-      "title": "2015 AMC 12B Problem 10",
-      "statement": "How many noncongruent integer-sided triangles with positive area and perimeter less than $15$ are neither equilateral, isosceles, nor right triangles?",
-      "answer": "5",
-      "answerValue": 5.0,
       "difficulty": 4,
       "tier": "medium"
     },
@@ -802,16 +623,6 @@
       "tier": "hard"
     },
     {
-      "id": "amc-2015-12B-23",
-      "source": "AMC 12",
-      "title": "2015 AMC 12B Problem 23",
-      "statement": "A rectangular box measures $a \\times b \\times c$, where $a$, $b$, and $c$ are integers and $1 \\le a \\le b \\le c$. The volume and the surface area of the box are numerically equal. How many ordered triples $(a,b,c)$ are possible?",
-      "answer": "10",
-      "answerValue": 10.0,
-      "difficulty": 9,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2015-12B-9",
       "source": "AMC 12",
       "title": "2015 AMC 12B Problem 9",
@@ -819,26 +630,6 @@
       "answer": "2/3",
       "answerValue": 0.666667,
       "difficulty": 4,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2016-12B-11",
-      "source": "AMC 12",
-      "title": "2016 AMC 12B Problem 11",
-      "statement": "How many squares whose sides are parallel to the axes and whose vertices have coordinates that are integers lie entirely within the region bounded by the line $y = \\pi x$, the line $y = -0.1$, and the line $x = 5.1$?",
-      "answer": "50",
-      "answerValue": 50.0,
-      "difficulty": 4,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2016-12B-16",
-      "source": "AMC 12",
-      "title": "2016 AMC 12B Problem 16",
-      "statement": "In how many ways can $345$ be written as the sum of an increasing sequence of two or more consecutive positive integers?",
-      "answer": "7",
-      "answerValue": 7.0,
-      "difficulty": 6,
       "tier": "medium"
     },
     {
@@ -862,16 +653,6 @@
       "tier": "hard"
     },
     {
-      "id": "amc-2016-12B-24",
-      "source": "AMC 12",
-      "title": "2016 AMC 12B Problem 24",
-      "statement": "There are exactly $77{,}000$ ordered quadruples $(a, b, c, d)$ such that $\\gcd(a, b, c, d) = 77$ and $\\text{lcm}(a, b, c, d) = n$. What is the smallest possible value of $n$?",
-      "answer": "27720",
-      "answerValue": 27720.0,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2017-12A-10",
       "source": "AMC 12",
       "title": "2017 AMC 12A Problem 10",
@@ -892,26 +673,6 @@
       "tier": "medium"
     },
     {
-      "id": "amc-2017-12A-17",
-      "source": "AMC 12",
-      "title": "2017 AMC 12A Problem 17",
-      "statement": "There are 24 different complex numbers $z$ such that $z^{24} = 1$. For how many of these is $z^6$ a real number?",
-      "answer": "12",
-      "answerValue": 12.0,
-      "difficulty": 6,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2017-12A-20",
-      "source": "AMC 12",
-      "title": "2017 AMC 12A Problem 20",
-      "statement": "How many ordered pairs $(a, b)$ such that $a$ is a positive real number and $b$ is an integer between $2$ and $200$, inclusive, satisfy the equation $(\\log_b a)^{2017} = \\log_b\\left(a^{2017}\\right)$?",
-      "answer": "597",
-      "answerValue": 597.0,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2017-12A-22",
       "source": "AMC 12",
       "title": "2017 AMC 12A Problem 22",
@@ -922,32 +683,12 @@
       "tier": "hard"
     },
     {
-      "id": "amc-2017-12A-25",
-      "source": "AMC 12",
-      "title": "2017 AMC 12A Problem 25",
-      "statement": "The vertices $V$ of a centrally symmetric hexagon in the complex plane are given by \\[V = \\left\\{ \\sqrt{2}\\,i,\\ -\\sqrt{2}\\,i,\\ \\frac{1}{\\sqrt{8}}(1+i),\\ \\frac{1}{\\sqrt{8}}(-1+i),\\ \\frac{1}{\\sqrt{8}}(1-i),\\ \\frac{1}{\\sqrt{8}}(-1-i) \\right\\}.\\] For each $j$, $1 \\le j \\le 12$, an element $z_j$ is chosen from $V$ at random, independently of the other choices. Let $P = \\prod_{j=1}^{12} z_j$ be the product of the 12 numbers selected. What is the probability that $P = -1$?",
-      "answer": "220/59049",
-      "answerValue": 0.003727,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2017-12A-5",
       "source": "AMC 12",
       "title": "2017 AMC 12A Problem 5",
       "statement": "At a gathering of 30 people, there are 20 people who all know each other and 10 people who know no one. People who know each other hug, and people who do not know each other shake hands. How many handshakes occur?",
       "answer": "245",
       "answerValue": 245.0,
-      "difficulty": 3,
-      "tier": "easy"
-    },
-    {
-      "id": "amc-2017-12A-6",
-      "source": "AMC 12",
-      "title": "2017 AMC 12A Problem 6",
-      "statement": "Joy has 30 thin rods, one each of every integer length from 1 cm through 30 cm. She places the rods with lengths 3 cm, 7 cm, and 15 cm on a table. She then wants to choose a fourth rod that she can put with these three to form a quadrilateral with positive area. How many of the remaining rods can she choose as the fourth rod?",
-      "answer": "17",
-      "answerValue": 17.0,
       "difficulty": 3,
       "tier": "easy"
     },
@@ -989,16 +730,6 @@
       "answer": "5/192",
       "answerValue": 0.026042,
       "difficulty": 9,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2017-12B-25",
-      "source": "AMC 12",
-      "title": "2017 AMC 12B Problem 25",
-      "statement": "A set of $n$ people participate in an online video basketball tournament. Each person may be a member of any number of $5$-player teams, but no two teams may have exactly the same $5$ members. The site statistics show a curious fact: The average, over all subsets of size $9$ of the set of $n$ participants, of the number of complete teams whose members are among those $9$ people is equal to the reciprocal of the average, over all subsets of size $8$ of the set of $n$ participants, of the number of complete teams whose members are among those $8$ people. How many values $n$, $9 \\le n \\le 2017$, can be the number of participants?",
-      "answer": "557",
-      "answerValue": 557.0,
-      "difficulty": 10,
       "tier": "hard"
     },
     {
@@ -1082,42 +813,12 @@
       "tier": "easy"
     },
     {
-      "id": "amc-2019-12A-8",
-      "source": "AMC 12",
-      "title": "2019 AMC 12A Problem 8",
-      "statement": "For a set of four distinct lines in a plane, there are exactly $N$ distinct points that lie on two or more of the lines. What is the sum of all possible values of $N$?",
-      "answer": "19",
-      "answerValue": 19.0,
-      "difficulty": 3,
-      "tier": "easy"
-    },
-    {
-      "id": "amc-2019-12B-11",
-      "source": "AMC 12",
-      "title": "2019 AMC 12B Problem 11",
-      "statement": "How many unordered pairs of edges of a given cube determine a plane?",
-      "answer": "42",
-      "answerValue": 42.0,
-      "difficulty": 4,
-      "tier": "medium"
-    },
-    {
       "id": "amc-2019-12B-13",
       "source": "AMC 12",
       "title": "2019 AMC 12B Problem 13",
       "statement": "A red ball and a green ball are randomly and independently tossed into bins numbered with the positive integers so that for each ball, the probability that it is tossed into bin $k$ is $2^{-k}$ for $k = 1, 2, 3, \\ldots$. What is the probability that the red ball is tossed into a higher-numbered bin than the green ball?",
       "answer": "1/3",
       "answerValue": 0.333333,
-      "difficulty": 5,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2019-12B-14",
-      "source": "AMC 12",
-      "title": "2019 AMC 12B Problem 14",
-      "statement": "Let $S$ be the set of all positive integer divisors of $100{,}000$. How many numbers are the product of two distinct elements of $S$?",
-      "answer": "117",
-      "answerValue": 117.0,
       "difficulty": 5,
       "tier": "medium"
     },
@@ -1172,16 +873,6 @@
       "tier": "medium"
     },
     {
-      "id": "amc-2020-12A-20",
-      "source": "AMC 12",
-      "title": "2020 AMC 12A Problem 20",
-      "statement": "Let $T$ be the triangle in the coordinate plane with vertices $(0,0), (4,0),$ and $(0,3)$. Consider the following five isometries (rigid transformations) of the plane: rotations of $90^\\circ, 180^\\circ,$ and $270^\\circ$ counterclockwise around the origin, reflection across the $x$-axis, and reflection across the $y$-axis. How many of the $125$ sequences of three of these transformations (not necessarily distinct) will return $T$ to its original position? (For example, a $180^\\circ$ rotation, followed by a reflection across the $x$-axis, followed by a reflection across the $y$-axis will return $T$ to its original position, but a $90^\\circ$ rotation, followed by a reflection across the $x$-axis, followed by another reflection across the $x$-axis will not return $T$ to its original position.)",
-      "answer": "12",
-      "answerValue": 12.0,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2020-12A-23",
       "source": "AMC 12",
       "title": "2020 AMC 12A Problem 23",
@@ -1219,66 +910,6 @@
       "answer": "1/5",
       "answerValue": 0.2,
       "difficulty": 6,
-      "tier": "medium"
-    },
-    {
-      "id": "amc-2020-12B-19",
-      "source": "AMC 12",
-      "title": "2020 AMC 12B Problem 19",
-      "statement": "Square $ABCD$ in the coordinate plane has vertices at the points $A(1,1), B(-1,1), C(-1,-1),$ and $D(1,-1)$. Consider the following four transformations: $L$, a rotation of $90^\\circ$ counterclockwise around the origin; $R$, a rotation of $90^\\circ$ clockwise around the origin; $H$, a reflection across the $x$-axis; and $V$, a reflection across the $y$-axis. Each of these transformations maps the square onto itself, but the positions of the labeled vertices will change. For example, applying $R$ and then $V$ would send the vertex $A$ at $(1,1)$ to $(-1,-1)$ and would send the vertex $B$ at $(-1,1)$ to itself. How many sequences of $20$ transformations chosen from $\\{L, R, H, V\\}$ will send all of the labeled vertices back to their original positions? (For example, $R, R, V, H$ is one sequence of $4$ transformations that will send the vertices back to their original positions.)",
-      "answer": "274877906944",
-      "answerValue": 274877906944.0,
-      "difficulty": 7,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2020-12B-20",
-      "source": "AMC 12",
-      "title": "2020 AMC 12B Problem 20",
-      "statement": "Two different cubes of the same size are to be painted, with the color of each face being chosen independently and at random to be either black or white. What is the probability that after they are painted, the cubes can be rotated to be identical in appearance?",
-      "answer": "147/1024",
-      "answerValue": 0.143555,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2020-12B-24",
-      "source": "AMC 12",
-      "title": "2020 AMC 12B Problem 24",
-      "statement": "Let $D(n)$ denote the number of ways of writing the positive integer $n$ as a product $n = f_1 \\cdot f_2 \\cdots f_k$, where $k \\geq 1$, the $f_i$ are integers strictly greater than $1$, and the order in which the factors are listed matters (that is, two representations that differ only in the order of the factors are counted as distinct). For example, the number $6$ can be written as $6$, $2 \\cdot 3$, and $3 \\cdot 2$, so $D(6) = 3$. What is $D(96)$?",
-      "answer": "112",
-      "answerValue": 112.0,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2020-12B-25",
-      "source": "AMC 12",
-      "title": "2020 AMC 12B Problem 25",
-      "statement": "For each real number $a$ with $0 \\leq a \\leq 1$, let numbers $x$ and $y$ be chosen independently at random from the intervals $[0, a]$ and $[0, 1]$, respectively, and let $P(a)$ be the probability that $\\sin^2(\\pi x) + \\sin^2(\\pi y) > 1$. What is the maximum value of $P(a)$?",
-      "answer": "0.5858",
-      "answerValue": 0.585786,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2020-12B-8",
-      "source": "AMC 12",
-      "title": "2020 AMC 12B Problem 8",
-      "statement": "How many ordered pairs of integers $(x, y)$ satisfy the equation $x^{2020} + y^2 = 2y$?",
-      "answer": "4",
-      "answerValue": 4.0,
-      "difficulty": 3,
-      "tier": "easy"
-    },
-    {
-      "id": "amc-2021-12A-15",
-      "source": "AMC 12",
-      "title": "2021 AMC 12A Problem 15",
-      "statement": "A choir director must select a group of singers from among his $6$ tenors and $8$ basses. The only requirements are that the difference between the number of tenors and basses must be a multiple of $4$, and the group must have at least one singer. Let $N$ be the number of groups that can be selected. What is the remainder when $N$ is divided by $100$?",
-      "answer": "95",
-      "answerValue": 95.0,
-      "difficulty": 5,
       "tier": "medium"
     },
     {
@@ -1332,16 +963,6 @@
       "tier": "medium"
     },
     {
-      "id": "amc-2023-12A-21",
-      "source": "AMC 12",
-      "title": "2023 AMC 12A Problem 21",
-      "statement": "If $A$ and $B$ are vertices of a polyhedron, define the distance $d(A,B)$ to be the minimum number of edges of the polyhedron one must traverse in order to connect $A$ and $B$. For example, if $\\overline{AB}$ is an edge of the polyhedron, then $d(A,B)=1$, but if $\\overline{AC}$ and $\\overline{CB}$ are edges and $\\overline{AB}$ is not an edge, then $d(A,B)=2$. Let $Q$, $R$, and $S$ be randomly chosen distinct vertices of a regular icosahedron (regular polyhedron made up of $20$ equilateral triangles). What is the probability that $d(Q,R) > d(R,S)$?",
-      "answer": "7/22",
-      "answerValue": 0.318182,
-      "difficulty": 8,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2023-12A-24",
       "source": "AMC 12",
       "title": "2023 AMC 12A Problem 24",
@@ -1352,16 +973,6 @@
       "tier": "hard"
     },
     {
-      "id": "amc-2023-12B-14",
-      "source": "AMC 12",
-      "title": "2023 AMC 12B Problem 14",
-      "statement": "For how many ordered pairs $(a,b)$ of integers does the polynomial $x^3 + ax^2 + bx + 6$ have $3$ distinct integer roots?",
-      "answer": "5",
-      "answerValue": 5.0,
-      "difficulty": 5,
-      "tier": "medium"
-    },
-    {
       "id": "amc-2023-12B-20",
       "source": "AMC 12",
       "title": "2023 AMC 12B Problem 20",
@@ -1369,16 +980,6 @@
       "answer": "0.161",
       "answerValue": 0.160861,
       "difficulty": 8,
-      "tier": "hard"
-    },
-    {
-      "id": "amc-2023-12B-23",
-      "source": "AMC 12",
-      "title": "2023 AMC 12B Problem 23",
-      "statement": "When $n$ standard six-sided dice are rolled, the product of the numbers rolled can be any of $936$ possible values. What is $n$?",
-      "answer": "11",
-      "answerValue": 11.0,
-      "difficulty": 9,
       "tier": "hard"
     },
     {
@@ -1402,16 +1003,6 @@
       "tier": "medium"
     },
     {
-      "id": "amc-2024-12A-25",
-      "source": "AMC 12",
-      "title": "2024 AMC 12A Problem 25",
-      "statement": "A graph is symmetric about a line if the graph remains unchanged after reflection in that line. For how many quadruples of integers $(a,b,c,d)$, where $|a|,|b|,|c|,|d| \\le 5$ and $c$ and $d$ are not both $0$, is the graph of $y = \\frac{ax+b}{cx+d}$ symmetric about the line $y=x$?",
-      "answer": "1292",
-      "answerValue": 1292.0,
-      "difficulty": 10,
-      "tier": "hard"
-    },
-    {
       "id": "amc-2024-12B-17",
       "source": "AMC 12",
       "title": "2024 AMC 12B Problem 17",
@@ -1420,16 +1011,6 @@
       "answerValue": 0.009524,
       "difficulty": 6,
       "tier": "medium"
-    },
-    {
-      "id": "amc-2024-12B-24",
-      "source": "AMC 12",
-      "title": "2024 AMC 12B Problem 24",
-      "statement": "What is the number of ordered triples $(a,b,c)$ of positive integers, with $a \\le b \\le c \\le 9$, such that there exists a (non-degenerate) triangle $\\triangle ABC$ with an integer inradius for which $a$, $b$, and $c$ are the lengths of the altitudes from $A$ to $\\overline{BC}$, $B$ to $\\overline{AC}$, and $C$ to $\\overline{AB}$, respectively? (Recall that the inradius of a triangle is the radius of the largest possible circle that can be inscribed in the triangle.)",
-      "answer": "3",
-      "answerValue": 3.0,
-      "difficulty": 10,
-      "tier": "hard"
     },
     {
       "id": "amc-2024-12B-25",
@@ -1550,6 +1131,470 @@
       "answerValue": 0.5,
       "difficulty": 7,
       "tier": "hard"
+    }
+  ],
+  "retired": [
+    {
+      "id": "aime-1988-5",
+      "source": "AIME",
+      "title": "AIME 1988 Problem 5",
+      "statement": "Let $\\frac{m}{n}$ , in lowest terms, be the probability that a randomly chosen positive divisor of $10^{99}$ is an integer multiple of $10^{88}$ . Find $m + n$ .",
+      "answer": "634",
+      "answerValue": 634.0,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Probability wrapper around divisor counting of 10^99."
+    },
+    {
+      "id": "aime-1991-10",
+      "source": "AIME",
+      "title": "AIME 1991 Problem 10",
+      "statement": "Two three-letter strings, $aaa^{}_{}$ and $bbb^{}_{}$ , are transmitted electronically. Each string is sent letter by letter. Due to faulty equipment, each of the six letters has a 1/3 chance of being received incorrectly, as an $a^{}_{}$ when it should have been a $b^{}_{}$ , or as a $b^{}_{}$ when it should be an $a^{}_{}$ . However, whether a given letter is received correctly or incorrectly is independent of the reception of any other letter. Let $S_a^{}$ be the three-letter string received when $aaa^{}_{}$ is transmitted and let $S_b^{}$ be the three-letter string received when $bbb^{}_{}$ is transmitted. Let $p$ be the probability that $S_a^{}$ comes before $S_b^{}$ in alphabetical order. When $p$ is written as a fraction in lowest terms, what is its numerator?",
+      "answer": "532",
+      "answerValue": 532.0,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Long mechanical casework over six independently flipped letters; no reusable idea."
+    },
+    {
+      "id": "aime-1999-13",
+      "source": "AIME",
+      "title": "AIME 1999 Problem 13",
+      "statement": "Forty teams play a tournament in which every team plays every other( $39$ different opponents) team exactly once.  No ties occur, and each team has a $50 \\%$ chance of winning any game it plays.  The probability that no two teams win the same number of games is $m/n,$ where $m_{}$ and $n_{}$ are relatively prime positive integers.  Find $\\log_2 n.$",
+      "answer": "742",
+      "answerValue": 742.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Probability is one line; the answer is the 2-adic valuation of 40!."
+    },
+    {
+      "id": "aime-2002-II-12",
+      "source": "AIME",
+      "title": "AIME 2002 II Problem 12",
+      "statement": "A basketball player has a constant probability of $.4$ of making any given shot, independent of previous shots. Let $a_n$ be the ratio of shots made to shots attempted after $n$ shots. The probability that $a_{10}=.4$ and $a_n\\le.4$ for all $n$ such that $1\\le n\\le9$ is given to be $p^aq^br/\\left(s^c\\right)$ where $p$ , $q$ , $r$ , and $s$ are primes, and $a$ , $b$ , and $c$ are positive integers. Find $\\left(p+q+r+s\\right)\\left(a+b+c\\right)$ .",
+      "answer": "660",
+      "answerValue": 660.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Hides the ballot problem under (p+q+r+s)(a+b+c) prime-factor bookkeeping."
+    },
+    {
+      "id": "aime-2004-I-10",
+      "source": "AIME",
+      "title": "AIME 2004 I Problem 10",
+      "statement": "A circle of radius 1 is randomly placed in a 15-by-36 rectangle $ABCD$ so that the circle lies completely within the rectangle. Given that the probability that the circle will not touch diagonal $AC$ is $m/n,$ where $m$ and $n$ are relatively prime positive integers, find $m + n.$",
+      "answer": "817",
+      "answerValue": 817.0,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Geometric probability where the work is rectangle/diagonal geometry, not probability."
+    },
+    {
+      "id": "aime-2005-I-9",
+      "source": "AIME",
+      "title": "AIME 2005 I Problem 9",
+      "statement": "Twenty-seven unit cubes are painted orange on a set of four faces so that the two unpainted faces share an edge. The 27 cubes are then randomly arranged to form a $3\\times 3 \\times 3$ cube. Given that the probability that the entire surface of the larger cube is orange is $\\frac{p^a}{q^br^c},$ where $p,q,$ and $r$ are distinct primes and $a,b,$ and $c$ are positive integers, find $a+b+c+p+q+r.$",
+      "answer": "74",
+      "answerValue": 74.0,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Heavy orientation casework over 27 painted unit cubes."
+    },
+    {
+      "id": "aime-2017-I-6",
+      "source": "AIME",
+      "title": "AIME 2017 I Problem 6",
+      "statement": "A circle circumscribes an isosceles triangle whose two congruent angles have degree measure $x$ . Two points are chosen independently and uniformly at random on the circle, and a chord is drawn between them. The probability that the chord intersects the triangle is $\\frac{14}{25}$ . Find the difference between the largest and smallest possible values of $x$ .",
+      "answer": "48",
+      "answerValue": 48.0,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Geometric probability where the work is circle and inscribed-triangle geometry."
+    },
+    {
+      "id": "aime-2017-II-3",
+      "source": "AIME",
+      "title": "AIME 2017 II Problem 3",
+      "statement": "A triangle has vertices $A(0,0)$ , $B(12,0)$ , and $C(8,10)$ . The probability that a randomly chosen point inside the triangle is closer to vertex $B$ than to either vertex $A$ or vertex $C$ can be written as $\\frac{p}{q}$ , where $p$ and $q$ are relatively prime positive integers. Find $p+q$ .",
+      "answer": "409",
+      "answerValue": 409.0,
+      "difficulty": 7,
+      "tier": "hard",
+      "removedReason": "Geometric probability where the work is perpendicular bisectors in coordinate geometry."
+    },
+    {
+      "id": "amc-2012-12A-23",
+      "source": "AMC 12",
+      "title": "2012 AMC 12A Problem 23",
+      "statement": "Let $S$ be the square one of whose diagonals has endpoints $(0.1,0.7)$ and $(-0.1,-0.7)$. A point $v=(x,y)$ is chosen uniformly at random over all pairs of real numbers $x$ and $y$ such that $0\\le x\\le 2012$ and $0\\le y\\le 2012$. Let $T(v)$ be a translated copy of $S$ centered at $v$. What is the probability that the square region determined by $T(v)$ contains exactly two points with integer coordinates in its interior?",
+      "answer": "0.16",
+      "answerValue": 0.16,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Geometric probability dominated by lattice-point geometry inside a tilted square."
+    },
+    {
+      "id": "amc-2013-12A-22",
+      "source": "AMC 12",
+      "title": "2013 AMC 12A Problem 22",
+      "statement": "A palindrome is a nonnegative integer number that reads the same forwards and backwards when written in base 10 with no leading zeros. A 6-digit palindrome $n$ is chosen uniformly at random. What is the probability that $\\frac{n}{11}$ is also a palindrome?",
+      "answer": "11/30",
+      "answerValue": 0.366667,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Probability wrapper around 6-digit palindromes divisible by 11."
+    },
+    {
+      "id": "amc-2013-12A-24",
+      "source": "AMC 12",
+      "title": "2013 AMC 12A Problem 24",
+      "statement": "Three distinct segments are chosen at random among the segments whose endpoints are the vertices of a regular 12-gon. What is the probability that the lengths of these three segments are the three side lengths of a triangle with positive area?",
+      "answer": "223/286",
+      "answerValue": 0.77972,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Long casework over 12-gon chord lengths and the triangle inequality."
+    },
+    {
+      "id": "amc-2013-12B-12",
+      "source": "AMC 12",
+      "title": "2013 AMC 12B Problem 12",
+      "statement": "Cities $A$, $B$, $C$, $D$, and $E$ are connected by roads $\\widetilde{AB}$, $\\widetilde{AD}$, $\\widetilde{AE}$, $\\widetilde{BC}$, $\\widetilde{BD}$, $\\widetilde{CD}$, and $\\widetilde{DE}$. How many different routes are there from $A$ to $B$ that use each road exactly once? (Such a route will necessarily visit some cities more than once.)",
+      "answer": "16",
+      "answerValue": 16.0,
+      "difficulty": 4,
+      "tier": "medium",
+      "removedReason": "Eulerian path enumeration; niche graph theory."
+    },
+    {
+      "id": "amc-2013-12B-21",
+      "source": "AMC 12",
+      "title": "2013 AMC 12B Problem 21",
+      "statement": "Consider the set of 30 parabolas defined as follows: all parabolas have as focus the point $(0,0)$ and the directrix lines have the form $y=ax+b$ with $a$ and $b$ integers such that $a\\in\\{-2,-1,0,1,2\\}$ and $b\\in\\{-3,-2,-1,1,2,3\\}$. No three of these parabolas have a common point. How many points in the plane are on two of these parabolas?",
+      "answer": "810",
+      "answerValue": 810.0,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Conic-section geometry: intersections of 30 parabolas given focus and directrix."
+    },
+    {
+      "id": "amc-2013-12B-25",
+      "source": "AMC 12",
+      "title": "2013 AMC 12B Problem 25",
+      "statement": "Let $G$ be the set of polynomials of the form $P(z)=z^n+c_{n-1}z^{n-1}+\\cdots+c_2z^2+c_1z+50,$ where $c_1,c_2,\\ldots,c_{n-1}$ are integers and $P(z)$ has $n$ distinct roots of the form $a+ib$ with $a$ and $b$ integers. How many polynomials are in $G$?",
+      "answer": "528",
+      "answerValue": 528.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Complex algebra: monic polynomials whose roots are Gaussian integers."
+    },
+    {
+      "id": "amc-2014-12B-12",
+      "source": "AMC 12",
+      "title": "2014 AMC 12B Problem 12",
+      "statement": "A set $S$ consists of triangles whose sides have integer lengths less than $5$, and no two elements of $S$ are congruent or similar. What is the largest number of elements that $S$ can have?",
+      "answer": "9",
+      "answerValue": 9.0,
+      "difficulty": 4,
+      "tier": "medium",
+      "removedReason": "Pure geometry: enumerating integer-sided triangles up to congruence/similarity. No probability."
+    },
+    {
+      "id": "amc-2015-12A-22",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 22",
+      "statement": "For each positive integer $n$, let $S(n)$ be the number of sequences of length $n$ consisting solely of the letters $A$ and $B$, with no more than three $A$s in a row and no more than three $B$s in a row. What is the remainder when $S(2015)$ is divided by $12$?",
+      "answer": "8",
+      "answerValue": 8.0,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Recursion is fine, but the answer is S(2015) mod 12 -- a contest gimmick."
+    },
+    {
+      "id": "amc-2015-12A-24",
+      "source": "AMC 12",
+      "title": "2015 AMC 12A Problem 24",
+      "statement": "Rational numbers $a$ and $b$ are chosen at random among all rational numbers in the interval $[0,2)$ that can be written as fractions $\\tfrac{n}{d}$ where $n$ and $d$ are integers with $1 \\le d \\le 5$. What is the probability that $(\\cos(a\\pi) + i\\sin(b\\pi))^4$ is a real number?",
+      "answer": "6/25",
+      "answerValue": 0.24,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Probability wrapper around a complex/trig identity."
+    },
+    {
+      "id": "amc-2015-12B-10",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 10",
+      "statement": "How many noncongruent integer-sided triangles with positive area and perimeter less than $15$ are neither equilateral, isosceles, nor right triangles?",
+      "answer": "5",
+      "answerValue": 5.0,
+      "difficulty": 4,
+      "tier": "medium",
+      "removedReason": "Pure geometry: enumerating noncongruent integer-sided triangles by perimeter. No probability."
+    },
+    {
+      "id": "amc-2015-12B-23",
+      "source": "AMC 12",
+      "title": "2015 AMC 12B Problem 23",
+      "statement": "A rectangular box measures $a \\times b \\times c$, where $a$, $b$, and $c$ are integers and $1 \\le a \\le b \\le c$. The volume and the surface area of the box are numerically equal. How many ordered triples $(a,b,c)$ are possible?",
+      "answer": "10",
+      "answerValue": 10.0,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Number theory: Diophantine search for boxes whose volume equals their surface area."
+    },
+    {
+      "id": "amc-2016-12B-11",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 11",
+      "statement": "How many squares whose sides are parallel to the axes and whose vertices have coordinates that are integers lie entirely within the region bounded by the line $y = \\pi x$, the line $y = -0.1$, and the line $x = 5.1$?",
+      "answer": "50",
+      "answerValue": 50.0,
+      "difficulty": 4,
+      "tier": "medium",
+      "removedReason": "Pure geometry: counting lattice squares under the line y = pi*x. No probability."
+    },
+    {
+      "id": "amc-2016-12B-16",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 16",
+      "statement": "In how many ways can $345$ be written as the sum of an increasing sequence of two or more consecutive positive integers?",
+      "answer": "7",
+      "answerValue": 7.0,
+      "difficulty": 6,
+      "tier": "medium",
+      "removedReason": "Number theory: writing 345 as a sum of consecutive integers."
+    },
+    {
+      "id": "amc-2016-12B-24",
+      "source": "AMC 12",
+      "title": "2016 AMC 12B Problem 24",
+      "statement": "There are exactly $77{,}000$ ordered quadruples $(a, b, c, d)$ such that $\\gcd(a, b, c, d) = 77$ and $\\text{lcm}(a, b, c, d) = n$. What is the smallest possible value of $n$?",
+      "answer": "27720",
+      "answerValue": 27720.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Number theory: reconstructing n from a gcd/lcm quadruple count."
+    },
+    {
+      "id": "amc-2017-12A-17",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 17",
+      "statement": "There are 24 different complex numbers $z$ such that $z^{24} = 1$. For how many of these is $z^6$ a real number?",
+      "answer": "12",
+      "answerValue": 12.0,
+      "difficulty": 6,
+      "tier": "medium",
+      "removedReason": "Complex numbers: 24th roots of unity with z^6 real."
+    },
+    {
+      "id": "amc-2017-12A-20",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 20",
+      "statement": "How many ordered pairs $(a, b)$ such that $a$ is a positive real number and $b$ is an integer between $2$ and $200$, inclusive, satisfy the equation $(\\log_b a)^{2017} = \\log_b\\left(a^{2017}\\right)$?",
+      "answer": "597",
+      "answerValue": 597.0,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Log algebra: solving (log_b a)^2017 = log_b(a^2017)."
+    },
+    {
+      "id": "amc-2017-12A-25",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 25",
+      "statement": "The vertices $V$ of a centrally symmetric hexagon in the complex plane are given by \\[V = \\left\\{ \\sqrt{2}\\,i,\\ -\\sqrt{2}\\,i,\\ \\frac{1}{\\sqrt{8}}(1+i),\\ \\frac{1}{\\sqrt{8}}(-1+i),\\ \\frac{1}{\\sqrt{8}}(1-i),\\ \\frac{1}{\\sqrt{8}}(-1-i) \\right\\}.\\] For each $j$, $1 \\le j \\le 12$, an element $z_j$ is chosen from $V$ at random, independently of the other choices. Let $P = \\prod_{j=1}^{12} z_j$ be the product of the 12 numbers selected. What is the probability that $P = -1$?",
+      "answer": "220/59049",
+      "answerValue": 0.003727,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Probability wrapper around products of 12 complex numbers."
+    },
+    {
+      "id": "amc-2017-12A-6",
+      "source": "AMC 12",
+      "title": "2017 AMC 12A Problem 6",
+      "statement": "Joy has 30 thin rods, one each of every integer length from 1 cm through 30 cm. She places the rods with lengths 3 cm, 7 cm, and 15 cm on a table. She then wants to choose a fourth rod that she can put with these three to form a quadrilateral with positive area. How many of the remaining rods can she choose as the fourth rod?",
+      "answer": "17",
+      "answerValue": 17.0,
+      "difficulty": 3,
+      "tier": "easy",
+      "removedReason": "Pure geometry: the quadrilateral inequality on rod lengths. No probability."
+    },
+    {
+      "id": "amc-2017-12B-25",
+      "source": "AMC 12",
+      "title": "2017 AMC 12B Problem 25",
+      "statement": "A set of $n$ people participate in an online video basketball tournament. Each person may be a member of any number of $5$-player teams, but no two teams may have exactly the same $5$ members. The site statistics show a curious fact: The average, over all subsets of size $9$ of the set of $n$ participants, of the number of complete teams whose members are among those $9$ people is equal to the reciprocal of the average, over all subsets of size $8$ of the set of $n$ participants, of the number of complete teams whose members are among those $8$ people. How many values $n$, $9 \\le n \\le 2017$, can be the number of participants?",
+      "answer": "557",
+      "answerValue": 557.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Abstract averaging identity over 8- and 9-subsets; contest-only technique."
+    },
+    {
+      "id": "amc-2019-12A-8",
+      "source": "AMC 12",
+      "title": "2019 AMC 12A Problem 8",
+      "statement": "For a set of four distinct lines in a plane, there are exactly $N$ distinct points that lie on two or more of the lines. What is the sum of all possible values of $N$?",
+      "answer": "19",
+      "answerValue": 19.0,
+      "difficulty": 3,
+      "tier": "easy",
+      "removedReason": "Pure geometry: possible intersection-point counts for four lines. No probability."
+    },
+    {
+      "id": "amc-2019-12B-11",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 11",
+      "statement": "How many unordered pairs of edges of a given cube determine a plane?",
+      "answer": "42",
+      "answerValue": 42.0,
+      "difficulty": 4,
+      "tier": "medium",
+      "removedReason": "Pure 3-D geometry: which pairs of cube edges are coplanar. No probability."
+    },
+    {
+      "id": "amc-2019-12B-14",
+      "source": "AMC 12",
+      "title": "2019 AMC 12B Problem 14",
+      "statement": "Let $S$ be the set of all positive integer divisors of $100{,}000$. How many numbers are the product of two distinct elements of $S$?",
+      "answer": "117",
+      "answerValue": 117.0,
+      "difficulty": 5,
+      "tier": "medium",
+      "removedReason": "Number theory: counting distinct products of two divisors of 100000."
+    },
+    {
+      "id": "amc-2020-12A-20",
+      "source": "AMC 12",
+      "title": "2020 AMC 12A Problem 20",
+      "statement": "Let $T$ be the triangle in the coordinate plane with vertices $(0,0), (4,0),$ and $(0,3)$. Consider the following five isometries (rigid transformations) of the plane: rotations of $90^\\circ, 180^\\circ,$ and $270^\\circ$ counterclockwise around the origin, reflection across the $x$-axis, and reflection across the $y$-axis. How many of the $125$ sequences of three of these transformations (not necessarily distinct) will return $T$ to its original position? (For example, a $180^\\circ$ rotation, followed by a reflection across the $x$-axis, followed by a reflection across the $y$-axis will return $T$ to its original position, but a $90^\\circ$ rotation, followed by a reflection across the $x$-axis, followed by another reflection across the $x$-axis will not return $T$ to its original position.)",
+      "answer": "12",
+      "answerValue": 12.0,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Group theory: composing plane isometries back to the identity. No probability."
+    },
+    {
+      "id": "amc-2020-12B-19",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 19",
+      "statement": "Square $ABCD$ in the coordinate plane has vertices at the points $A(1,1), B(-1,1), C(-1,-1),$ and $D(1,-1)$. Consider the following four transformations: $L$, a rotation of $90^\\circ$ counterclockwise around the origin; $R$, a rotation of $90^\\circ$ clockwise around the origin; $H$, a reflection across the $x$-axis; and $V$, a reflection across the $y$-axis. Each of these transformations maps the square onto itself, but the positions of the labeled vertices will change. For example, applying $R$ and then $V$ would send the vertex $A$ at $(1,1)$ to $(-1,-1)$ and would send the vertex $B$ at $(-1,1)$ to itself. How many sequences of $20$ transformations chosen from $\\{L, R, H, V\\}$ will send all of the labeled vertices back to their original positions? (For example, $R, R, V, H$ is one sequence of $4$ transformations that will send the vertices back to their original positions.)",
+      "answer": "274877906944",
+      "answerValue": 274877906944.0,
+      "difficulty": 7,
+      "tier": "hard",
+      "removedReason": "Group theory: same \"compose symmetries back to the identity\" idea as 2020 AMC 12A P20."
+    },
+    {
+      "id": "amc-2020-12B-20",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 20",
+      "statement": "Two different cubes of the same size are to be painted, with the color of each face being chosen independently and at random to be either black or white. What is the probability that after they are painted, the cubes can be rotated to be identical in appearance?",
+      "answer": "147/1024",
+      "answerValue": 0.143555,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Burnside-style orbit casework over painted cubes; heavy for the payoff."
+    },
+    {
+      "id": "amc-2020-12B-24",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 24",
+      "statement": "Let $D(n)$ denote the number of ways of writing the positive integer $n$ as a product $n = f_1 \\cdot f_2 \\cdots f_k$, where $k \\geq 1$, the $f_i$ are integers strictly greater than $1$, and the order in which the factors are listed matters (that is, two representations that differ only in the order of the factors are counted as distinct). For example, the number $6$ can be written as $6$, $2 \\cdot 3$, and $3 \\cdot 2$, so $D(6) = 3$. What is $D(96)$?",
+      "answer": "112",
+      "answerValue": 112.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Number theory: ordered factorizations D(96)."
+    },
+    {
+      "id": "amc-2020-12B-25",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 25",
+      "statement": "For each real number $a$ with $0 \\leq a \\leq 1$, let numbers $x$ and $y$ be chosen independently at random from the intervals $[0, a]$ and $[0, 1]$, respectively, and let $P(a)$ be the probability that $\\sin^2(\\pi x) + \\sin^2(\\pi y) > 1$. What is the maximum value of $P(a)$?",
+      "answer": "0.5858",
+      "answerValue": 0.585786,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Geometric probability that reduces to a calculus optimization over sin^2."
+    },
+    {
+      "id": "amc-2020-12B-8",
+      "source": "AMC 12",
+      "title": "2020 AMC 12B Problem 8",
+      "statement": "How many ordered pairs of integers $(x, y)$ satisfy the equation $x^{2020} + y^2 = 2y$?",
+      "answer": "4",
+      "answerValue": 4.0,
+      "difficulty": 3,
+      "tier": "easy",
+      "removedReason": "Diophantine algebra: integer solutions of x^2020 + y^2 = 2y."
+    },
+    {
+      "id": "amc-2021-12A-15",
+      "source": "AMC 12",
+      "title": "2021 AMC 12A Problem 15",
+      "statement": "A choir director must select a group of singers from among his $6$ tenors and $8$ basses. The only requirements are that the difference between the number of tenors and basses must be a multiple of $4$, and the group must have at least one singer. Let $N$ be the number of groups that can be selected. What is the remainder when $N$ is divided by $100$?",
+      "answer": "95",
+      "answerValue": 95.0,
+      "difficulty": 5,
+      "tier": "medium",
+      "removedReason": "Intended solution is a roots-of-unity filter; olympiad technique."
+    },
+    {
+      "id": "amc-2023-12A-21",
+      "source": "AMC 12",
+      "title": "2023 AMC 12A Problem 21",
+      "statement": "If $A$ and $B$ are vertices of a polyhedron, define the distance $d(A,B)$ to be the minimum number of edges of the polyhedron one must traverse in order to connect $A$ and $B$. For example, if $\\overline{AB}$ is an edge of the polyhedron, then $d(A,B)=1$, but if $\\overline{AC}$ and $\\overline{CB}$ are edges and $\\overline{AB}$ is not an edge, then $d(A,B)=2$. Let $Q$, $R$, and $S$ be randomly chosen distinct vertices of a regular icosahedron (regular polyhedron made up of $20$ equilateral triangles). What is the probability that $d(Q,R) > d(R,S)$?",
+      "answer": "7/22",
+      "answerValue": 0.318182,
+      "difficulty": 8,
+      "tier": "hard",
+      "removedReason": "Probability over icosahedron graph distances; the work is polyhedron geometry."
+    },
+    {
+      "id": "amc-2023-12B-14",
+      "source": "AMC 12",
+      "title": "2023 AMC 12B Problem 14",
+      "statement": "For how many ordered pairs $(a,b)$ of integers does the polynomial $x^3 + ax^2 + bx + 6$ have $3$ distinct integer roots?",
+      "answer": "5",
+      "answerValue": 5.0,
+      "difficulty": 5,
+      "tier": "medium",
+      "removedReason": "Non-probabilistic twin of 2024 AMC 12B P17 (same cubic); kept the version that asks for a probability."
+    },
+    {
+      "id": "amc-2023-12B-23",
+      "source": "AMC 12",
+      "title": "2023 AMC 12B Problem 23",
+      "statement": "When $n$ standard six-sided dice are rolled, the product of the numbers rolled can be any of $936$ possible values. What is $n$?",
+      "answer": "11",
+      "answerValue": 11.0,
+      "difficulty": 9,
+      "tier": "hard",
+      "removedReason": "Number theory: how many dice give 936 distinct products."
+    },
+    {
+      "id": "amc-2024-12A-25",
+      "source": "AMC 12",
+      "title": "2024 AMC 12A Problem 25",
+      "statement": "A graph is symmetric about a line if the graph remains unchanged after reflection in that line. For how many quadruples of integers $(a,b,c,d)$, where $|a|,|b|,|c|,|d| \\le 5$ and $c$ and $d$ are not both $0$, is the graph of $y = \\frac{ax+b}{cx+d}$ symmetric about the line $y=x$?",
+      "answer": "1292",
+      "answerValue": 1292.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Algebra: when a Mobius transformation is symmetric about y = x."
+    },
+    {
+      "id": "amc-2024-12B-24",
+      "source": "AMC 12",
+      "title": "2024 AMC 12B Problem 24",
+      "statement": "What is the number of ordered triples $(a,b,c)$ of positive integers, with $a \\le b \\le c \\le 9$, such that there exists a (non-degenerate) triangle $\\triangle ABC$ with an integer inradius for which $a$, $b$, and $c$ are the lengths of the altitudes from $A$ to $\\overline{BC}$, $B$ to $\\overline{AC}$, and $C$ to $\\overline{AB}$, respectively? (Recall that the inradius of a triangle is the radius of the largest possible circle that can be inscribed in the triangle.)",
+      "answer": "3",
+      "answerValue": 3.0,
+      "difficulty": 10,
+      "tier": "hard",
+      "removedReason": "Pure geometry: triangles with integer inradius given their altitudes. No probability."
     }
   ]
 }

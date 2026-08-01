@@ -30,6 +30,11 @@ Problems live in [`public/data/probability.json`](public/data/probability.json)
 (`{ id, source, title, statement, answer, answerValue, difficulty, tier }`). Each
 was read and graded 1–10 per the difficulty rubric above.
 
+The same file also has a `retired` array: problems that were once in `problems`
+and were pulled back out as off-target for quant-trading OA/interview prep. Each
+carries a one-line `removedReason`. The game only ever reads `problems` — the
+`retired` list exists so the history is visible and they don't get re-added.
+
 - **AIME** problems are verbatim from an open dataset, titled by year/part/number.
 - **Green Book** problems are transcribed from *A Practical Guide to Quantitative
   Finance Interviews* © Xinfeng Zhou (the repo owner's personal copy — the PDF is
