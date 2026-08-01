@@ -183,6 +183,9 @@ const game = {
   qi: 0,           // index into queue
   problemStartMs: 0, // when the current problem was shown (for the 30s skip lock)
   skips: [],       // titles of problems skipped this game
+  impressions: [], // one record per problem shown, with how it ended
+  impression: null, // the open record for the problem currently on screen
+  endMs: 0,
   tickTimer: null,
   onScore: null,   // callback(score)
   onEnd: null,     // callback(finalScore)
@@ -215,6 +218,32 @@ function updateSkip() {
   }
 }
 
+// A problem the player is shown stays "open" until it is solved, skipped, or
+// the clock runs out, so the run log accounts for every problem seen rather
+// than only the ones that were answered.
+function openImpression(p) {
+  if (!p) { game.impression = null; return; }
+  game.impression = {
+    problemId: p.id,
+    title: p.title,
+    source: p.source,
+    tier: p.tier,
+    difficulty: p.difficulty,
+    shownAtSec: Math.round((Date.now() - game.startMs) / 1000),
+    timeMs: 0,
+    outcome: null,
+  };
+  game.impressions.push(game.impression);
+}
+
+function closeImpression(outcome) {
+  const im = game.impression;
+  if (!im || im.outcome) return;
+  im.outcome = outcome;
+  im.timeMs = Date.now() - game.problemStartMs;
+  game.impression = null;
+}
+
 function newProblem() {
   if (game.mode === 'probability') {
     // Wrap around (reshuffle appended) if the tier pool is exhausted.
@@ -227,6 +256,7 @@ function newProblem() {
     renderMath($('problem'), p ? p.statement : '');
     $('answer').value = '';
     game.problemStartMs = Date.now();
+    openImpression(p);
     updateSkip();
     return;
   }
@@ -236,6 +266,7 @@ function newProblem() {
 }
 
 function registerSolve(label) {
+  if (game.mode === 'probability') closeImpression('solved');
   game.score += 1;
   game.events.push({ t: (Date.now() - game.startMs) / 1000, p: label });
   $('score').textContent = game.score;
@@ -264,6 +295,7 @@ function onAnswerInput() {
 function skipProblem() {
   if (game.mode !== 'probability' || !game.active || !game.current) return;
   if ((Date.now() - game.problemStartMs) / 1000 < SKIP_LOCK_SEC) return; // still locked
+  closeImpression('skipped');
   game.skips.push(game.current.title);
   newProblem();
   $('answer').focus();
@@ -286,6 +318,9 @@ function startGameEngine(settings, endAt, seed) {
   game.startMs = Date.now();
   game.events = [];
   game.skips = [];
+  game.impressions = [];
+  game.impression = null;
+  game.endMs = 0;
   // Same seed across a room => identical problem sequence for everyone.
   rng = (seed == null) ? Math.random : mulberry32(seed >>> 0);
 
@@ -319,10 +354,37 @@ function startGameEngine(settings, endAt, seed) {
 function endGame() {
   if (!game.active) return;
   game.active = false;
+  game.endMs = Date.now();
   if (game.tickTimer) { clearInterval(game.tickTimer); game.tickTimer = null; }
+  // Whatever was still on screen when time expired counts as unsolved.
+  if (game.mode === 'probability') closeImpression('timeout');
   $('answer').blur();
   const finalScore = game.score;
   if (game.onEnd) game.onEnd(finalScore);
+}
+
+// Persist the finished run. Fire-and-forget: a failed log must never get in the
+// way of showing results.
+function logRun(finalScore, roomCode) {
+  const body = {
+    clientId: clientId(),
+    name: myName(),
+    mode: game.mode,
+    score: finalScore,
+    durationSec: game.duration,
+    roomCode: roomCode || null,
+    startedAt: game.startMs,
+    endedAt: game.endMs || Date.now(),
+  };
+  if (game.mode === 'probability') {
+    body.difficulty = game.settings && game.settings.difficulty;
+    body.problems = game.impressions;
+  }
+  fetch('/api/runs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).catch(() => {});
 }
 
 $('answer').addEventListener('input', onAnswerInput);
@@ -527,6 +589,7 @@ function startSolo() {
   goto('game');
   game.onScore = null;
   game.onEnd = (finalScore) => {
+    logRun(finalScore, null);
     showSoloResults(finalScore);
   };
   startGameEngine(settings, Date.now() + settings.duration * 1000, null);
@@ -534,11 +597,12 @@ function startSolo() {
 
 function showSoloResults(finalScore) {
   goto('results');
-  $('results-body').innerHTML = `<tr><td>1</td><td>You</td><td>${finalScore}</td></tr>`;
+  $('results-body').innerHTML = `<tr><td>1</td><td class="rn"></td><td>${finalScore}</td></tr>`;
+  $('results-body').querySelector('.rn').textContent = myName();
   hide($('btn-back-lobby'));
   hide($('btn-play-again'));
   show($('solo-again'));
-  const me = { name: 'You', score: finalScore, events: game.events, skips: game.skips };
+  const me = { name: myName(), score: finalScore, events: game.events, skips: game.skips };
   renderPlayerCharts([me], game.duration, game.mode);
   if (game.mode === 'probability') renderSkipped([me]); else $('skipped-problems').innerHTML = '';
 }
@@ -737,9 +801,12 @@ function startMultiplayerRace(startAt, endAt, settings, seed) {
 
   // Countdown then start engine exactly at startAt.
   game.onScore = (sc) => socket.emit('race:score', { score: sc });
-  game.onEnd = (finalScore) => socket.emit('race:finish', {
-    score: finalScore, events: game.events, skips: game.skips,
-  });
+  game.onEnd = (finalScore) => {
+    logRun(finalScore, room && room.code);
+    socket.emit('race:finish', {
+      score: finalScore, events: game.events, skips: game.skips,
+    });
+  };
 
   runCountdown(startAt, () => {
     hide($('countdown'));

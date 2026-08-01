@@ -4,13 +4,15 @@ const path = require('path');
 const http = require('http');
 const express = require('express');
 const { Server } = require('socket.io');
+const { saveRun, storeStatus } = require('./store');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/healthz', (_req, res) => res.send('ok'));
+app.use(express.json({ limit: '256kb' }));
+app.get('/healthz', (_req, res) => res.json({ ok: true, store: storeStatus() }));
 
 const PORT = process.env.PORT || 3000;
 
@@ -123,6 +125,96 @@ function sanitizeSkips(skips) {
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// Run history
+// ---------------------------------------------------------------------------
+// Every finished run (solo or multiplayer) is POSTed here by the client.
+// Arithmetic runs record only the score; probability runs additionally record
+// every problem the player saw and how it ended. Answer checking happens in the
+// browser, so this is self-reported — fine for a personal practice log.
+const OUTCOMES = ['solved', 'skipped', 'timeout'];
+const MAX_PROBLEMS_PER_RUN = 500;
+
+function sanitizeImpressions(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const r of raw) {
+    if (!r || typeof r !== 'object') continue;
+    const problemId = String(r.problemId == null ? '' : r.problemId).slice(0, 80);
+    if (!problemId) continue;
+    const outcome = OUTCOMES.includes(r.outcome) ? r.outcome : 'timeout';
+    const int = (v, lo, hi) => {
+      const n = Math.round(Number(v));
+      return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : 0;
+    };
+    out.push({
+      seq: out.length,
+      problemId,
+      title: String(r.title == null ? '' : r.title).slice(0, 120),
+      source: String(r.source == null ? '' : r.source).slice(0, 40),
+      tier: ['easy', 'medium', 'hard'].includes(r.tier) ? r.tier : null,
+      difficulty: int(r.difficulty, 0, 10),
+      outcome,
+      timeMs: int(r.timeMs, 0, 60 * 60 * 1000),
+      shownAtSec: int(r.shownAtSec, 0, 24 * 3600),
+    });
+    if (out.length >= MAX_PROBLEMS_PER_RUN) break;
+  }
+  return out;
+}
+
+function buildRunRecord(body) {
+  const int = (v, lo, hi, fallback) => {
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+  };
+  const mode = body.mode === 'probability' ? 'probability' : 'arithmetic';
+  const when = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n > 0 ? new Date(n) : null;
+  };
+
+  const run = {
+    clientId: String(body.clientId == null ? '' : body.clientId).slice(0, 64),
+    name: cleanName(body.name),
+    mode,
+    score: int(body.score, 0, 100000, 0),
+    durationSec: int(body.durationSec, 0, 3600, 0),
+    roomCode: body.roomCode ? String(body.roomCode).slice(0, 8).toUpperCase() : null,
+    solo: !body.roomCode,
+    startedAt: when(body.startedAt),
+    endedAt: when(body.endedAt),
+    recordedAt: new Date(),
+  };
+  if (!run.clientId) return null;
+
+  if (mode !== 'probability') return run;
+
+  const problems = sanitizeImpressions(body.problems);
+  const ids = (o) => problems.filter((p) => p.outcome === o).map((p) => p.problemId);
+  const solved = ids('solved');
+  const failed = [...ids('skipped'), ...ids('timeout')];
+
+  run.difficulty = ['easy', 'medium', 'hard'].includes(body.difficulty) ? body.difficulty : null;
+  run.problems = problems;
+  // Flat id arrays so Firestore array-contains can answer "which runs did I
+  // miss problem X in?" without unpacking every `problems` entry.
+  run.seenProblemIds = problems.map((p) => p.problemId);
+  run.solvedProblemIds = solved;
+  run.failedProblemIds = failed;
+  run.seenCount = problems.length;
+  run.solvedCount = solved.length;
+  run.failedCount = failed.length;
+  return run;
+}
+
+app.post('/api/runs', async (req, res) => {
+  const run = buildRunRecord(req.body || {});
+  if (!run) return res.status(400).json({ error: 'Missing client id.' });
+  const id = await saveRun(run);
+  res.json({ ok: true, id, stored: id !== null });
+});
 
 // ---------------------------------------------------------------------------
 // Serialization for clients

@@ -3,6 +3,10 @@ npm-debug.log*
 .DS_Store
 .env
 
+# Firebase service-account credentials — never commit
+*serviceAccount*.json
+firebase-key*.json
+
 # Copyrighted source material (owner's personal copy) — never commit/redistribute
 a-practical-guide-to-quantitative-finance-interviews.pdf
 *.pdf

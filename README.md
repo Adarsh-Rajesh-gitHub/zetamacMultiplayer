@@ -59,6 +59,66 @@ To race a friend on the same machine/network you can open two browser tabs, but
 to play with someone remote you need to deploy (below) — WebSockets need a real
 host.
 
+## Run history (Firebase)
+
+Every finished run — solo or multiplayer, either mode — is POSTed to
+`/api/runs` and written to a Firestore collection called `runs`.
+
+- **Arithmetic** runs store just the name, score, duration and timestamps.
+- **Probability** runs additionally store **every problem the player saw**, in
+  order, each with an outcome of `solved`, `skipped`, or `timeout` (`timeout` is
+  whatever was still on screen when the clock ran out). Each entry carries the
+  problem's id, title, source, tier, difficulty and how long it was on screen.
+
+Each probability run doc also has flat `seenProblemIds` / `solvedProblemIds` /
+`failedProblemIds` arrays, so `array-contains` can answer "which runs did I miss
+the drunk-passenger problem in?" without unpacking every entry.
+
+Answer checking happens in the browser, so this is self-reported. That's fine
+for a personal practice log; don't treat it as tamper-proof.
+
+### Setup
+
+1. Create a project at <https://console.firebase.google.com> and enable
+   **Firestore Database** (production mode is fine — only the server writes).
+2. **Project settings → Service accounts → Generate new private key.** This
+   downloads a JSON file. Never commit it; `.gitignore` already covers the usual
+   filenames.
+3. Point the server at it:
+
+   ```bash
+   # locally — path to the file
+   export GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/serviceAccount.json
+   npm start
+   ```
+
+   ```bash
+   # hosted — paste the file's contents as one line into an env var
+   FIREBASE_SERVICE_ACCOUNT={"type":"service_account","project_id":"...",...}
+   ```
+
+   On Render: **Environment → Add Environment Variable**, key
+   `FIREBASE_SERVICE_ACCOUNT`, value the whole JSON blob.
+
+With neither variable set the app runs normally and simply doesn't persist
+anything — handy for local dev. `GET /healthz` reports which state you're in:
+
+```json
+{ "ok": true, "store": { "status": "ready", "detail": "project my-project" } }
+```
+
+### Reading it back
+
+In the Firestore console, or with any client:
+
+```js
+// every run for one player, newest first
+db.collection('runs').where('clientId', '==', id).orderBy('recordedAt', 'desc');
+
+// runs where a specific problem was missed
+db.collection('runs').where('failedProblemIds', 'array-contains', 'gb-drunk-passenger-p62');
+```
+
 ## Deploy (free) — Render
 
 1. Push this repo to GitHub (already at `Adarsh-Rajesh-gitHub/zetamacMultiplayer`).
@@ -68,8 +128,12 @@ host.
    - **Build command:** `npm install`
    - **Start command:** `node server.js`
    - **Plan:** Free
-4. Deploy. You'll get a URL like `https://zetamac-multiplayer.onrender.com`.
-5. Share that URL with a friend, click **Create room**, send them the invite link
+4. To keep run history, add the `FIREBASE_SERVICE_ACCOUNT` env var (see
+   [Run history](#run-history-firebase)). Without it the app still works, it
+   just doesn't record anything — Render's free tier has an ephemeral disk, so
+   there's nowhere local to write.
+5. Deploy. You'll get a URL like `https://zetamac-multiplayer.onrender.com`.
+6. Share that URL with a friend, click **Create room**, send them the invite link
    (or the 4-letter code), and race.
 
 > Note: Render's free tier sleeps after inactivity, so the first load after a
