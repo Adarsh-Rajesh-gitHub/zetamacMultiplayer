@@ -218,8 +218,8 @@ html, body {
 .answer:focus { outline: 2px solid #9cf; }
 
 /* ---------------- Probability mode ---------------- */
-#mode, #difficulty { padding: 2px 4px; font-size: 15px; }
-#probability-settings .hint { max-width: 540px; }
+#mode, #difficulty, #company { padding: 2px 4px; font-size: 15px; }
+#probability-settings .hint, #quant-settings .hint { max-width: 540px; }
 .prob-title {
   padding: 12px 20px 0;
   color: #06c;

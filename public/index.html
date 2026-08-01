@@ -27,6 +27,7 @@
           <select id="mode">
             <option value="arithmetic" selected>Arithmetic (zetamac)</option>
             <option value="probability">Probability (AMC / AIME / Green Book)</option>
+            <option value="quant">Quant (firm interview questions)</option>
           </select>
         </div>
 
@@ -82,6 +83,18 @@
           </div>
           <p class="hint">One problem at a time. Answers accept fractions, decimals, or integers.
             Stay on a problem 30s to unlock <b>Skip</b>. Each round is 5 minutes &mdash; most solved wins.</p>
+        </div>
+
+        <div id="quant-settings" class="hidden">
+          <div class="setting-row">
+            <label class="op-label" for="company">Company:</label>
+            <select id="company">
+              <option value="all" selected>All firms</option>
+            </select>
+          </div>
+          <p class="hint">Real interview and online-assessment questions from trading firms.
+            Answers can be a number, a multiple-choice letter, yes/no, or a short word.
+            Same rules as Probability: 5-minute round, 30s before <b>Skip</b> unlocks.</p>
         </div>
 
         <div class="setting-row start-row">

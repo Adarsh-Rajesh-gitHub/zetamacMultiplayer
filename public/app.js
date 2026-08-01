@@ -34,6 +34,10 @@ function clientId() {
 function savedName() { return localStorage.getItem('zm_name') || ''; }
 function saveName(n) { localStorage.setItem('zm_name', n); }
 
+// Both "one problem at a time" modes (probability and quant) share the queue,
+// skip lock, and impression-tracking code.
+function isProblemMode(mode) { return mode === 'probability' || mode === 'quant'; }
+
 // ---------------------------------------------------------------------------
 // Probability mode: pre-loaded competition problems (AMC / AIME / Green Book)
 // ---------------------------------------------------------------------------
@@ -45,6 +49,79 @@ fetch('data/probability.json')
 
 function problemsForTier(difficulty) {
   return (PROBLEMS || []).filter((p) => p.tier === difficulty);
+}
+
+// ---------------------------------------------------------------------------
+// Quant mode: firm-tagged interview / online-assessment questions
+// ---------------------------------------------------------------------------
+let QUANT = null; // loaded once from data/quant.json
+fetch('data/quant.json')
+  .then((r) => r.json())
+  .then((d) => { QUANT = Array.isArray(d.problems) ? d.problems : []; populateCompanyDropdown(); })
+  .catch(() => { QUANT = []; });
+
+// Derive everything the dropdown needs from the loaded data: per-firm counts,
+// display labels, the "big" firms (>=3 questions, each its own option, ordered
+// by count desc) and the "other" small-bucket set. Computed rather than
+// hardcoded so the dropdown self-heals when the question set changes.
+function quantCompanyInfo() {
+  const list = QUANT || [];
+  const counts = new Map();
+  const label = new Map();
+  const firstIdx = new Map();
+  list.forEach((p, i) => {
+    counts.set(p.companyKey, (counts.get(p.companyKey) || 0) + 1);
+    if (!label.has(p.companyKey)) { label.set(p.companyKey, p.company); firstIdx.set(p.companyKey, i); }
+  });
+  const big = [];
+  const smallKeys = new Set();
+  let smallCount = 0;
+  counts.forEach((n, key) => {
+    if (n >= 3) big.push(key);
+    else { smallKeys.add(key); smallCount += n; }
+  });
+  // Count descending; ties fall back to first appearance in the data.
+  big.sort((a, b) => (counts.get(b) - counts.get(a)) || (firstIdx.get(a) - firstIdx.get(b)));
+  return { counts, label, big, smallKeys, smallCount, total: list.length };
+}
+
+// all => everything; other => the small-bucket firms; else a single firm key.
+function problemsForCompany(key) {
+  const list = QUANT || [];
+  if (key === 'all') return list.slice();
+  if (key === 'other') {
+    const { smallKeys } = quantCompanyInfo();
+    return list.filter((p) => smallKeys.has(p.companyKey));
+  }
+  return list.filter((p) => p.companyKey === key);
+}
+
+// Human-readable label for a company key, matching the dropdown option text.
+function quantCompanyLabel(key) {
+  const info = quantCompanyInfo();
+  if (key === 'all') return `All firms (${info.total})`;
+  if (key === 'other') return `Other firms (${info.smallCount})`;
+  if (info.counts.has(key)) return `${info.label.get(key)} (${info.counts.get(key)})`;
+  return key;
+}
+
+// Populate the #company <select> from the data: "All firms (N)", then each firm
+// with >=3 questions (count desc), then one "Other firms (M)" bucket.
+function populateCompanyDropdown() {
+  const sel = $('company');
+  if (!sel || !QUANT) return;
+  const prev = sel.value;
+  const info = quantCompanyInfo();
+  const opts = [`<option value="all">All firms (${info.total})</option>`];
+  info.big.forEach((key) => {
+    opts.push(`<option value="${key}">${escapeHtml(info.label.get(key))} (${info.counts.get(key)})</option>`);
+  });
+  if (info.smallCount > 0) {
+    opts.push(`<option value="other">Other firms (${info.smallCount})</option>`);
+  }
+  sel.innerHTML = opts.join('');
+  // Keep the prior selection if it still exists, otherwise default to "all".
+  sel.value = [...sel.options].some((o) => o.value === prev) ? prev : 'all';
 }
 
 // Parse a free-response answer: integer, decimal, or simple fraction "a/b".
@@ -63,6 +140,40 @@ function answerMatches(val, target) {
   if (val == null || !Number.isFinite(target)) return false;
   const tol = Number.isInteger(target) ? 1e-9 : Math.max(1e-9, 0.01 * Math.abs(target));
   return Math.abs(val - target) <= tol;
+}
+
+// Grade a quant answer by its type. Numeric reuses the probability path; the
+// other three types compare a normalized string and only accept a *full* match,
+// so a partial like "e" for "Eva" never auto-advances.
+function quantMatches(input, p) {
+  if (!p) return false;
+  const s = String(input == null ? '' : input);
+  switch (p.answerType) {
+    case 'numeric': {
+      const val = parseNumeric(s);
+      return val !== null && answerMatches(val, p.answerValue);
+    }
+    case 'choice': {
+      // Uppercase; strip surrounding parens/spaces and trailing punctuation.
+      const norm = s.trim().toUpperCase().replace(/^[\s(]+/, '').replace(/[\s).,;:!?]+$/, '');
+      return norm !== '' && norm === String(p.answer).trim().toUpperCase();
+    }
+    case 'yesno': {
+      const norm = s.trim().toLowerCase();
+      const ans = String(p.answer).trim().toLowerCase();
+      if (ans === 'yes') return norm === 'y' || norm === 'yes';
+      if (ans === 'no') return norm === 'n' || norm === 'no';
+      return norm !== '' && norm === ans;
+    }
+    case 'text': {
+      // Lowercase, trim, strip trailing period, collapse internal whitespace.
+      const norm = (t) => String(t).toLowerCase().trim().replace(/\.+$/, '').replace(/\s+/g, ' ').trim();
+      const n = norm(s);
+      return n !== '' && n === norm(p.answer);
+    }
+    default:
+      return false;
+  }
 }
 
 // Render a problem statement (with LaTeX) into an element using KaTeX if present.
@@ -105,6 +216,9 @@ function readSettings() {
   const mode = $('mode').value;
   if (mode === 'probability') {
     return { mode, difficulty: $('difficulty').value, duration: 300 };
+  }
+  if (mode === 'quant') {
+    return { mode, company: $('company').value, duration: 300 };
   }
   return {
     mode,
@@ -193,10 +307,13 @@ const game = {
 
 const SKIP_LOCK_SEC = 30;
 
-// Build the seed-shuffled queue for a difficulty tier (Fisher–Yates via rng,
-// so every player in a room gets the identical problem order).
-function buildProblemQueue(difficulty) {
-  const arr = problemsForTier(difficulty).slice();
+// Build the seed-shuffled queue for the current mode/pool (Fisher–Yates via
+// rng, so every player in a room gets the identical problem order).
+function buildProblemQueue(settings) {
+  const pool = settings.mode === 'quant'
+    ? problemsForCompany(settings.company)
+    : problemsForTier(settings.difficulty);
+  const arr = pool.slice();
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -245,10 +362,10 @@ function closeImpression(outcome) {
 }
 
 function newProblem() {
-  if (game.mode === 'probability') {
-    // Wrap around (reshuffle appended) if the tier pool is exhausted.
+  if (isProblemMode(game.mode)) {
+    // Wrap around (reshuffle appended) if the pool is exhausted.
     if (game.qi >= game.queue.length) {
-      game.queue = game.queue.concat(buildProblemQueue(game.settings.difficulty));
+      game.queue = game.queue.concat(buildProblemQueue(game.settings));
     }
     const p = game.queue[game.qi++];
     game.current = p;
@@ -266,7 +383,7 @@ function newProblem() {
 }
 
 function registerSolve(label) {
-  if (game.mode === 'probability') closeImpression('solved');
+  if (isProblemMode(game.mode)) closeImpression('solved');
   game.score += 1;
   game.events.push({ t: (Date.now() - game.startMs) / 1000, p: label });
   $('score').textContent = game.score;
@@ -283,6 +400,12 @@ function onAnswerInput() {
     }
     return;
   }
+  if (game.mode === 'quant') {
+    if (quantMatches($('answer').value, game.current)) {
+      registerSolve(game.current.title);
+    }
+    return;
+  }
   const raw = $('answer').value.trim();
   if (raw === '' || raw === '-') return;
   const val = Number(raw);
@@ -293,7 +416,7 @@ function onAnswerInput() {
 }
 
 function skipProblem() {
-  if (game.mode !== 'probability' || !game.active || !game.current) return;
+  if (!isProblemMode(game.mode) || !game.active || !game.current) return;
   if ((Date.now() - game.problemStartMs) / 1000 < SKIP_LOCK_SEC) return; // still locked
   closeImpression('skipped');
   game.skips.push(game.current.title);
@@ -304,7 +427,7 @@ function skipProblem() {
 function gameTick() {
   const remaining = Math.max(0, Math.ceil((game.endAt - Date.now()) / 1000));
   $('time-left').textContent = remaining;
-  if (game.mode === 'probability' && game.active) updateSkip();
+  if (isProblemMode(game.mode) && game.active) updateSkip();
   if (remaining <= 0) endGame();
 }
 
@@ -326,14 +449,16 @@ function startGameEngine(settings, endAt, seed) {
 
   const box = $('game-box');
   const answer = $('answer');
-  if (game.mode === 'probability') {
-    game.queue = buildProblemQueue(settings.difficulty);
+  if (isProblemMode(game.mode)) {
+    game.queue = buildProblemQueue(settings);
     game.qi = 0;
     box.classList.add('mode-probability');
     show($('skip-row'));
     show($('prob-title'));
     answer.setAttribute('inputmode', 'text');
-    answer.placeholder = 'answer (e.g. 1/6, 0.5, 23)';
+    answer.placeholder = game.mode === 'quant'
+      ? 'answer (number, letter, yes/no, or word)'
+      : 'answer (e.g. 1/6, 0.5, 23)';
   } else {
     game.ops = buildOps(settings);
     box.classList.remove('mode-probability');
@@ -357,7 +482,7 @@ function endGame() {
   game.endMs = Date.now();
   if (game.tickTimer) { clearInterval(game.tickTimer); game.tickTimer = null; }
   // Whatever was still on screen when time expired counts as unsolved.
-  if (game.mode === 'probability') closeImpression('timeout');
+  if (isProblemMode(game.mode)) closeImpression('timeout');
   $('answer').blur();
   const finalScore = game.score;
   if (game.onEnd) game.onEnd(finalScore);
@@ -379,6 +504,9 @@ function logRun(finalScore, roomCode) {
   if (game.mode === 'probability') {
     body.difficulty = game.settings && game.settings.difficulty;
     body.problems = game.impressions;
+  } else if (game.mode === 'quant') {
+    body.company = game.settings && game.settings.company;
+    body.problems = game.impressions;
   }
   fetch('/api/runs', {
     method: 'POST',
@@ -392,9 +520,10 @@ $('btn-skip').addEventListener('click', skipProblem);
 
 // Mode selector: toggle which settings block is visible.
 function syncModeUI() {
-  const prob = $('mode').value === 'probability';
-  $('arithmetic-settings').classList.toggle('hidden', prob);
-  $('probability-settings').classList.toggle('hidden', !prob);
+  const mode = $('mode').value;
+  $('arithmetic-settings').classList.toggle('hidden', mode !== 'arithmetic');
+  $('probability-settings').classList.toggle('hidden', mode !== 'probability');
+  $('quant-settings').classList.toggle('hidden', mode !== 'quant');
 }
 $('mode').addEventListener('change', syncModeUI);
 syncModeUI(); // sync on load in case the browser restored a non-default selection
@@ -544,7 +673,7 @@ function renderPlayerCharts(players, duration, mode) {
   // Keep the score-over-time graph for every mode. The per-operation
   // fastest/slowest breakdown only makes sense for the arithmetic mode.
   host.innerHTML = raceChartHTML(players, duration) +
-    (mode === 'probability' ? '' : opBreakdownsHTML(players));
+    (isProblemMode(mode) ? '' : opBreakdownsHTML(players));
 }
 
 // Per-player list of problems skipped this game (probability mode).
@@ -581,9 +710,16 @@ function probabilityReady(difficulty) {
   return true;
 }
 
+function quantReady(company) {
+  if (QUANT === null) { alert('Still loading questions — try again in a moment.'); return false; }
+  if (!problemsForCompany(company).length) { alert('No questions available for that company yet.'); return false; }
+  return true;
+}
+
 function startSolo() {
   const settings = readSettings();
   if (settings.mode === 'probability' && !probabilityReady(settings.difficulty)) return;
+  if (settings.mode === 'quant' && !quantReady(settings.company)) return;
   hide($('mp-scoreboard'));
   hide($('countdown'));
   goto('game');
@@ -604,7 +740,7 @@ function showSoloResults(finalScore) {
   show($('solo-again'));
   const me = { name: myName(), score: finalScore, events: game.events, skips: game.skips };
   renderPlayerCharts([me], game.duration, game.mode);
-  if (game.mode === 'probability') renderSkipped([me]); else $('skipped-problems').innerHTML = '';
+  if (isProblemMode(game.mode)) renderSkipped([me]); else $('skipped-problems').innerHTML = '';
 }
 $('btn-solo-again').addEventListener('click', startSolo);
 $('btn-solo-home').addEventListener('click', () => goto('settings'));
@@ -683,6 +819,7 @@ $('btn-copy').addEventListener('click', () => {
 function hostStartRace() {
   const settings = readSettings();
   if (settings.mode === 'probability' && !probabilityReady(settings.difficulty)) return;
+  if (settings.mode === 'quant' && !quantReady(settings.company)) return;
   // Host may have tweaked the settings form; push them first.
   socket.emit('room:setSettings', { settings });
   socket.emit('race:start');
@@ -747,6 +884,13 @@ function renderSettingsView() {
     const grades = { easy: '1–3', medium: '4–6', hard: '7–10' }[s.difficulty] || '';
     parts.push(`Mode: Probability (AMC / AIME / Green Book)`);
     parts.push(`Difficulty: ${cap} (grades ${grades})`);
+    parts.push('Round: 5:00 · stay 30s on a problem to unlock Skip · most solved wins');
+    $('lobby-settings-view').innerHTML = parts.map((p) => `<div>${p}</div>`).join('');
+    return;
+  }
+  if (s.mode === 'quant') {
+    parts.push('Mode: Quant (firm interview questions)');
+    parts.push(`Company: ${quantCompanyLabel(s.company)}`);
     parts.push('Round: 5:00 · stay 30s on a problem to unlock Skip · most solved wins');
     $('lobby-settings-view').innerHTML = parts.map((p) => `<div>${p}</div>`).join('');
     return;
@@ -876,7 +1020,7 @@ function showMultiplayerResults(results, duration) {
     name: r.name, score: r.score, place: r.place, events: r.events, skips: r.skips || [],
   }));
   renderPlayerCharts(players, duration, mode);
-  if (mode === 'probability') renderSkipped(players); else $('skipped-problems').innerHTML = '';
+  if (isProblemMode(mode)) renderSkipped(players); else $('skipped-problems').innerHTML = '';
 }
 
 // If the socket reconnects while we thought we were in a room, the server will

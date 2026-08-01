@@ -54,6 +54,14 @@ function defaultSettings() {
   };
 }
 
+// A quant firm key: a short lowercase alphanumeric token (e.g. "sig", "5rings",
+// "all", "other"). No strict whitelist — just restrict the charset and cap the
+// length so it is always safe to store and query.
+function sanitizeCompany(raw) {
+  const s = String(raw == null ? '' : raw).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+  return s || 'all';
+}
+
 function sanitizeSettings(raw) {
   const d = defaultSettings();
   if (!raw || typeof raw !== 'object') return d;
@@ -62,6 +70,11 @@ function sanitizeSettings(raw) {
   if (raw.mode === 'probability') {
     const difficulty = ['easy', 'medium', 'hard'].includes(raw.difficulty) ? raw.difficulty : 'easy';
     return { mode: 'probability', difficulty, duration: 300 };
+  }
+
+  // Quant mode: firm-tagged interview questions, fixed 5-minute round.
+  if (raw.mode === 'quant') {
+    return { mode: 'quant', company: sanitizeCompany(raw.company), duration: 300 };
   }
 
   const clampInt = (v, lo, hi, fallback) => {
@@ -169,7 +182,8 @@ function buildRunRecord(body) {
     const n = Math.round(Number(v));
     return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
   };
-  const mode = body.mode === 'probability' ? 'probability' : 'arithmetic';
+  const ALLOWED_MODES = ['arithmetic', 'probability', 'quant'];
+  const mode = ALLOWED_MODES.includes(body.mode) ? body.mode : 'arithmetic';
   const when = (v) => {
     const n = Number(v);
     return Number.isFinite(n) && n > 0 ? new Date(n) : null;
@@ -189,14 +203,20 @@ function buildRunRecord(body) {
   };
   if (!run.clientId) return null;
 
-  if (mode !== 'probability') return run;
+  // Arithmetic stores only the score. Probability and quant additionally record
+  // every problem the player saw and how it ended (granular per-problem log).
+  if (mode === 'arithmetic') return run;
 
   const problems = sanitizeImpressions(body.problems);
   const ids = (o) => problems.filter((p) => p.outcome === o).map((p) => p.problemId);
   const solved = ids('solved');
   const failed = [...ids('skipped'), ...ids('timeout')];
 
-  run.difficulty = ['easy', 'medium', 'hard'].includes(body.difficulty) ? body.difficulty : null;
+  if (mode === 'quant') {
+    run.company = sanitizeCompany(body.company);
+  } else {
+    run.difficulty = ['easy', 'medium', 'hard'].includes(body.difficulty) ? body.difficulty : null;
+  }
   run.problems = problems;
   // Flat id arrays so Firestore array-contains can answer "which runs did I
   // miss problem X in?" without unpacking every `problems` entry.
