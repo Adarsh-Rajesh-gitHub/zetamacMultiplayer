@@ -176,18 +176,29 @@ function quantMatches(input, p) {
   }
 }
 
-// Render a problem statement (with LaTeX) into an element using KaTeX if present.
-function renderMath(el, text) {
+// KaTeX auto-render delimiters, chosen per mode. Probability statements use
+// single-$ inline LaTeX (AMC / AIME), so that mode keeps the full delimiter
+// set. Quant statements instead contain literal dollar amounts like "$120", so
+// quant drops the single-$ delimiter (keeping $$, \[, \() to render them
+// verbatim rather than mis-parsing "$120 ... $5" as an inline math span.
+function mathDelimiters(mode) {
+  const delims = [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '$', right: '$', display: false },
+    { left: '\\(', right: '\\)', display: false },
+  ];
+  return mode === 'quant' ? delims.filter((d) => d.left !== '$') : delims;
+}
+
+// Render a problem statement (with LaTeX) into an element using KaTeX if
+// present. `mode` selects the delimiter set (see mathDelimiters).
+function renderMath(el, text, mode) {
   el.textContent = text;
   if (window.renderMathInElement) {
     try {
       window.renderMathInElement(el, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '$', right: '$', display: false },
-          { left: '\\(', right: '\\)', display: false },
-        ],
+        delimiters: mathDelimiters(mode),
         throwOnError: false,
       });
     } catch (e) { /* leave raw text on failure */ }
@@ -370,7 +381,7 @@ function newProblem() {
     const p = game.queue[game.qi++];
     game.current = p;
     $('prob-title').textContent = p ? p.title : '';
-    renderMath($('problem'), p ? p.statement : '');
+    renderMath($('problem'), p ? p.statement : '', game.mode);
     $('answer').value = '';
     game.problemStartMs = Date.now();
     openImpression(p);
