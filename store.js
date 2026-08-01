@@ -40,6 +40,11 @@ function init() {
       projectId = projectId || parsed.project_id;
     } else {
       credential = appMod.applicationDefault();
+      // Pull the project id out of the key file so Firestore never has to guess.
+      try {
+        projectId = projectId
+          || JSON.parse(require('fs').readFileSync(keyPath, 'utf8')).project_id;
+      } catch (e) { /* fall back to whatever the SDK can infer */ }
     }
     const app = appMod.initializeApp({ credential, projectId });
     db = firestoreMod.getFirestore(app);
